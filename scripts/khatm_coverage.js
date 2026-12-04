@@ -15,7 +15,9 @@ function getJson(url, tries = 4) {
   }).catch(async (e) => { if (tries > 1) { await sleep(3000); return getJson(url, tries - 1); } throw e; });
 }
 (async () => {
-  const chapters = (await getJson('https://api.quran.com/api/v4/chapters?language=en')).chapters;
+  // KHATM_CHAPTERS (e.g. 1,2) limits the scan to some surahs (a re-plan inside one surah needs only that surah and Al-Fatiha for the Bismillah).
+  const ONLY = process.env.KHATM_CHAPTERS ? new Set(process.env.KHATM_CHAPTERS.split(',').map(Number)) : null;
+  const chapters = (await getJson('https://api.quran.com/api/v4/chapters?language=en')).chapters.filter((c) => !ONLY || ONLY.has(c.id));
   // Word counts from the API's word lists (one call per chapter, words only, no text kept).
   const words = {};
   for (const ch of chapters) {

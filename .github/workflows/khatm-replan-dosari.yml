@@ -1,0 +1,49 @@
+name: Khatm re-plan - Al-Baqarah from 2:165 with Yasser Al-Dosari (research only)
+
+# Owner, 2026-12-04: switch the Khatm reciter to Yasser Al-Dosari (97) from Part 113 (2:165). Parts 1-112 are kept
+# exactly (published or already rendered); the rest of Al-Baqarah is re-cut for his timings and pauses; surahs 3-114
+# stay as they are. Numbers only (references and durations); nothing is rendered, published or uploaded.
+on:
+  workflow_dispatch:
+  push:
+    branches: [replan/dosari-2-165]
+    paths: ['.github/workflows/khatm-replan-dosari.yml', 'scripts/khatm_splice_surah.js']
+
+env:
+  ROTATION: "97"
+  RESUME: "2:165"
+  PREFIX_DAYS: "112"
+
+jobs:
+  replan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - name: Coverage (reciter 97, surahs 1-2)
+        run: mkdir -p work logs && KHATM_RECITERS=97 KHATM_CHAPTERS=1,2 KHATM_COVERAGE_OUT=$PWD/work/coverage.json node scripts/khatm_coverage.js
+      - name: Sajdah list (Al-Baqarah has no sajdah ayah)
+        run: echo '{"sajdah":[]}' > work/scan_translation.json
+      - name: Long ayahs + pauses inside them
+        run: |
+          node scripts/khatm_long_ayahs.js work/coverage.json "$ROTATION" "$RESUME" work/long_ayahs.json
+          SPLIT_LIST_FILE=$PWD/work/long_ayahs.json node scripts/khatm_split_pauses.js | grep -v '^SPLIT_PAUSES_JSON' | tee logs/research_log_97.txt
+      - name: Plan v1
+        run: |
+          KHATM_COVERAGE=$PWD/work/coverage.json KHATM_SCAN=$PWD/work/scan_translation.json KHATM_LOGS=$PWD/logs \
+          KHATM_ROTATION="$ROTATION" KHATM_PREFIX_PLAN=$PWD/data/khatm_plan.json KHATM_PREFIX_DAYS=$PREFIX_DAYS KHATM_RESUME=$RESUME \
+          KHATM_PLAN_OUT=$PWD/work/plan_v1.json KHATM_RECITERS_JSON=$PWD/data/reciters.json node scripts/khatm_build_plan.js
+      - name: Ayah-end pauses (Al-Baqarah, Al-Dosari)
+        run: KHATM_PLAN_FILE=$PWD/work/plan_v1.json node scripts/khatm_ayah_end_pauses.js 2 2 && cp out/ayah_end_pauses_2_2.json logs/
+      - name: Final plan for Al-Baqarah
+        run: |
+          KHATM_COVERAGE=$PWD/work/coverage.json KHATM_SCAN=$PWD/work/scan_translation.json KHATM_LOGS=$PWD/logs \
+          KHATM_ROTATION="$ROTATION" KHATM_PREFIX_PLAN=$PWD/data/khatm_plan.json KHATM_PREFIX_DAYS=$PREFIX_DAYS KHATM_RESUME=$RESUME \
+          KHATM_PLAN_OUT=$PWD/work/plan_surah2.json KHATM_RECITERS_JSON=$PWD/data/reciters.json node scripts/khatm_build_plan.js
+      - name: Splice (surahs 3-114 unchanged)
+        run: node scripts/khatm_splice_surah.js data/khatm_plan.json work/plan_surah2.json 2 work/khatm_plan_new.json work/plan_string.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: replan-dosari, path: "work/\nlogs/", retention-days: 14 }
