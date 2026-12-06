@@ -38,9 +38,38 @@ function wordSpans(words, hi, styleFor) {
   return words.map((w, i) => `<span style="${styleFor(i === hi, i, hi)}">${String(w).replace(/ /g, ' ')}</span>`).join(' ');
 }
 
-// Fit Arabic + translation together (same method as production: binary search, one reflow per step).
-function fitScript({ arMax, arMin, arW, arH, enMax, enMin, avail, gap }) {
+// Line balance for the Arabic (Phase 2B refinement): after the fit, if the last line holds a single word (or is very short)
+// while another arrangement with the SAME number of lines exists, narrow the block step by step and keep the most even
+// arrangement. Font size, words and their order never change; only where the lines break. Same result for every highlight
+// state of a screen because widths do not depend on the highlight colour.
+const LINES_JS = `function __lines(el){ var sp=el.querySelectorAll('span'), rows=[], fs=parseFloat(getComputedStyle(el).fontSize)||40;
+  for(var i=0;i<sp.length;i++){ var r=sp[i].getBoundingClientRect(); if(!r.width) continue; var row=null;
+    for(var k=0;k<rows.length;k++){ if(Math.abs(rows[k].y-(r.top+r.bottom)/2)<fs*0.45){row=rows[k];break;} }
+    if(!row){ row={y:(r.top+r.bottom)/2,n:0,l:1e9,r:-1e9}; rows.push(row);} row.n++; row.l=Math.min(row.l,r.left); row.r=Math.max(row.r,r.right); }
+  rows.sort(function(a,b){return a.y-b.y;}); return rows.map(function(x){return {n:x.n,w:x.r-x.l};}); }`;
+function balanceScript(arH) {
   return `
+function __balance(){
+  var ar=document.getElementById('arabic'); if(!ar) return;
+  var L=__lines(ar); if(L.length<2) return;
+  var bad=function(L){ var last=L[L.length-1], mx=Math.max.apply(null,L.map(function(x){return x.w;})); return last.n<2 || last.w<0.38*mx; };
+  if(!bad(L)) return;
+  var full=ar.getBoundingClientRect().width, best=null;
+  for(var f=0.97; f>=0.62; f-=0.015){
+    ar.style.maxWidth=Math.round(full*f)+'px'; void ar.offsetHeight;
+    var M=__lines(ar); if(M.length!==L.length || ar.scrollHeight>${arH}) continue;
+    var ws=M.map(function(x){return x.w;}), mean=ws.reduce(function(a,b){return a+b;},0)/ws.length;
+    var score=ws.reduce(function(a,b){return a+(b-mean)*(b-mean);},0) + (bad(M)?1e9:0);
+    if(!best||score<best.score) best={f:f,score:score};
+  }
+  if(best && best.score<1e9) ar.style.maxWidth=Math.round(full*best.f)+'px'; else ar.style.maxWidth='';
+  void ar.offsetHeight;
+}`;
+}
+
+// Fit Arabic + translation together (same method as production: binary search, one reflow per step).
+function fitScript({ arMax, arMin, arW, arH, enMax, enMin, avail, gap, balance }) {
+  return `${balance ? balanceScript(arH) : 'function __balance(){}'}
 function __fit(){
   var ar=document.getElementById('arabic'), tr=document.getElementById('translation');
   if(!ar) return;
@@ -85,6 +114,7 @@ function __qa(safe){
   }
   probe.remove();
   document.querySelectorAll('[data-qa-box]').forEach(function(el){ if(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1) out.overflow.push({box:el.getAttribute('data-qa-box'),scroll:[el.scrollWidth,el.scrollHeight],client:[el.clientWidth,el.clientHeight]}); });
+  var arEl=document.getElementById('arabic'); if(arEl && typeof __lines==='function'){ var LL=__lines(arEl); out.arLines=LL.map(function(x){return x.n;}); out.widow=LL.length>1 && LL[LL.length-1].n<2; }
   ['arabic','translation'].forEach(function(id){ var el=document.getElementById(id); if(el&&el.textContent.trim()){ var r=el.getBoundingClientRect(); out.boxes[id]=[r.left,r.top,r.width,r.height].map(Math.round);} });
   document.body.setAttribute('data-qa', JSON.stringify(out));
 }`;
@@ -103,9 +133,10 @@ ${css}
 ${body}
 <script>
 ${fit ? fitScript(fit) : 'function __fit(){}'}
+${LINES_JS}
 ${QA_SCRIPT}
 Promise.all(${JSON.stringify(families)}.map(function(f){ return document.fonts.load('400 40px "'+f+'"', 'بصائر Ab1'); })).then(function(){ return document.fonts.ready; }).then(function(){
-  __fit(); __qa(${JSON.stringify(safe || null)});
+  __fit(); if(typeof __balance==='function') __balance(); __qa(${JSON.stringify(safe || null)});
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.setAttribute('data-fonts-ready','1'); }); });
 });
 </script>

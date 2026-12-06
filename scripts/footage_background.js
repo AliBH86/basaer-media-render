@@ -33,13 +33,14 @@ const GRADE = process.env.FOOTAGE_GRADE ? ',' + process.env.FOOTAGE_GRADE : '';
 // The shade dissolves with the shots. Unset = production, unchanged.
 const ADAPT = process.env.FOOTAGE_ADAPTIVE === '1';
 const ADAPT_BOX = (process.env.ADAPT_BOX || '80,440,920,720').split(',').map(Number); // x,y,w,h of the text area
-const ADAPT_TARGET = Number(process.env.ADAPT_TARGET || 5.6), ADAPT_MIN = Number(process.env.ADAPT_MIN || 0.12), ADAPT_MAX = Number(process.env.ADAPT_MAX || 0.82);
+const ADAPT_DARK = Number(process.env.ADAPT_DARK || 0.03);
+const ADAPT_TARGET = Number(process.env.ADAPT_TARGET || 5.6), ADAPT_MIN = Number(process.env.ADAPT_MIN || 0.06), ADAPT_MAX = Number(process.env.ADAPT_MAX || 0.82);
 const TEXT_LUM = 0.87, SHADE_LUM = 0.006; // ivory #F7F2E8 and midnight #0C141A, relative luminance
 const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-function measure(file, len) {
+function measure(file, len, pre = '') {
   // worst sampled frame decides (one bright second is enough to fail the text), at 1/4 resolution so small lights count
   const [x, y, w, h] = ADAPT_BOX, sw = 230, shh = Math.round(h * sw / w), N = 12;
-  const buf = execSync(`ffmpeg -nostdin -loglevel error -i "${file}" -vf "fps=${(N / len).toFixed(4)},crop=${w}:${h}:${x}:${y},scale=${sw}:${shh}" -f rawvideo -pix_fmt rgb24 -`, { maxBuffer: 256 << 20, shell: '/bin/bash' });
+  const buf = execSync(`ffmpeg -nostdin -loglevel error -i "${file}" -vf "${pre}fps=${(N / len).toFixed(4)},crop=${w}:${h}:${x}:${y},scale=${sw}:${shh}" -f rawvideo -pix_fmt rgb24 -`, { maxBuffer: 256 << 20, shell: '/bin/bash' });
   const fsz = sw * shh * 3, frames = [];
   for (let o = 0; o + fsz <= buf.length; o += fsz) {
     const L = [];
@@ -135,12 +136,22 @@ for (const [i, p] of pieces.entries()) {
     `-t ${len.toFixed(3)} -c:v libx264 -crf 17 -preset veryfast "${seg}"`);
   if (ADAPT) {
     // alpha a so that (1-a)*p90 + a*SHADE_LUM <= limit, where limit is the background luminance giving ADAPT_TARGET:1
-    const m = measure(seg, len), limit = (TEXT_LUM + 0.05) / ADAPT_TARGET - 0.05;
+    let m = measure(seg, len);
+    const limit = (TEXT_LUM + 0.05) / ADAPT_TARGET - 0.05;
+    // night shots (2B refinement): a dark shot is lifted (gamma, midtones only) instead of being left murky; the lift is
+    // reduced if it would push the text area past what a light shade can protect.
+    let lift = 0;
+    if (m.median < ADAPT_DARK) {
+      for (const g of [1.22, 1.14, 1.07]) {
+        const ml = measure(seg, len, `eq=gamma=${g},`);
+        if (ml.p90 <= limit * 1.6 || g === 1.07) { m = ml; lift = g; break; }
+      }
+    }
     const need = m.p90 > limit ? (m.p90 - limit) / (m.p90 - SHADE_LUM) : 0;
     const a = Math.min(ADAPT_MAX, Math.max(ADAPT_MIN, need));
     const shaded = path.join(work, `segA_${i}.mp4`);
-    ff(`-i "${seg}" -loop 1 -i "${shadePng()}" -filter_complex "[1:v]format=rgba,colorchannelmixer=aa=${a.toFixed(3)}[s];[0:v][s]overlay=shortest=1,format=yuv420p" -t ${len.toFixed(3)} -c:v libx264 -crf 17 -preset veryfast "${shaded}"`);
-    adaptLog.push({ shot: i, what: s._what, p90: +m.p90.toFixed(4), median: +m.median.toFixed(4), shade: +a.toFixed(3), contrastBefore: +((TEXT_LUM + 0.05) / (m.p90 + 0.05)).toFixed(2) });
+    ff(`-i "${seg}" -loop 1 -i "${shadePng()}" -filter_complex "[0:v]${lift ? `eq=gamma=${lift}:saturation=1.04` : 'null'}[b];[1:v]format=rgba,colorchannelmixer=aa=${a.toFixed(3)}[s];[b][s]overlay=shortest=1,format=yuv420p" -t ${len.toFixed(3)} -c:v libx264 -crf 17 -preset veryfast "${shaded}"`);
+    adaptLog.push({ shot: i, what: s._what, lift, p90: +m.p90.toFixed(4), median: +m.median.toFixed(4), shade: +a.toFixed(3), contrastBefore: +((TEXT_LUM + 0.05) / (m.p90 + 0.05)).toFixed(2) });
     console.log(`adaptive shot ${i}: p90 ${m.p90.toFixed(3)} -> shade ${a.toFixed(2)}`);
     segs.push(shaded);
   } else segs.push(seg);
