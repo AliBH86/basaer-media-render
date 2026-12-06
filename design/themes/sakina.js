@@ -145,7 +145,7 @@ function story(d) {
   }
   const css = `${markCss}
 body{background:${C.paper};}
-.top{position:absolute;top:268px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;direction:rtl;}
+.top{position:absolute;top:284px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;direction:rtl;}
 .lab{font-family:'PlexAr';font-weight:500;font-size:30px;color:${C.green};}
 .plate{position:absolute;top:360px;left:70px;width:940px;height:780px;background:url(${d.bg}) center/cover;}
 .sur{position:absolute;top:1180px;left:70px;right:70px;direction:rtl;font-family:'Amiri';font-weight:700;font-size:120px;line-height:1.1;color:${C.ink};}
