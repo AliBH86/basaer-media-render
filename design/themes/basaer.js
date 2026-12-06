@@ -131,7 +131,7 @@ body{background:${C.ivory};color:${C.ink};}
 .en .title{font-family:'Newsreader';font-weight:500;}
 .sub{font-family:'PlexAr';font-weight:500;font-size:26px;color:${C.em};margin-top:6px;}
 .tbl{margin-top:22px;}
-.tr{display:grid;grid-template-columns:196px repeat(6,1fr);align-items:center;border-bottom:1px solid ${C.rule};padding:27px 0 25px;}
+.tr{display:grid;grid-template-columns:196px repeat(6,1fr);align-items:center;border-bottom:1px solid ${C.rule};padding:21px 0 19px;}
 .tr.th{background:${C.em};border:0;padding:12px 0;}
 .th .c{font-family:'PlexAr';font-weight:500;font-size:22px;text-align:center;color:${C.lt};}
 .th .c.d{text-align:start;padding-inline-start:14px;}
