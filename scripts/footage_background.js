@@ -99,12 +99,12 @@ console.log(`footage: ${pieces.length} shots over ${TOTAL.toFixed(2)}s, cuts at 
     return { src: lib.base + c.id + '-vertical.mp4', _what: c.what + ' [' + pool + ']', at: 0.3 + ((seed + i) % 3) };
   });
 }
-// the local shade: a soft ellipse centred on the text area, full strength (per-shot opacity applied in ffmpeg)
+// the local shade: a soft band over the text area (text block + reference lines), feathered top/bottom and at the sides, full strength (per-shot opacity applied in ffmpeg)
 let _shade = null;
 function shadePng() {
   if (_shade) return _shade;
   const [x, y, w, h] = ADAPT_BOX, f = path.join(work, 'shade.html'); _shade = path.join(work, 'shade.png');
-  fs.writeFileSync(f, `<html><body style="margin:0;width:${W}px;height:${H}px;background:transparent"><div style="position:absolute;inset:0;background:radial-gradient(${Math.round(w * 0.83)}px ${Math.round(h * 0.92)}px at ${x + w / 2}px ${y + h / 2}px, rgba(12,20,26,1) 0%, rgba(12,20,26,.9) 55%, rgba(12,20,26,0) 100%)"></div></body></html>`);
+  fs.writeFileSync(f, `<html><body style="margin:0;width:${W}px;height:${H}px;background:transparent"><div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(12,20,26,0) ${y - 170}px, rgba(12,20,26,.92) ${y - 20}px, rgba(12,20,26,1) ${y + 80}px, rgba(12,20,26,1) ${y + h - 40}px, rgba(12,20,26,.9) ${y + h + 20}px, rgba(12,20,26,0) ${y + h + 190}px);-webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.55) 0%, #000 ${Math.round(x / W * 100)}%, #000 ${Math.round((x + w) / W * 100)}%, rgba(0,0,0,.55) 100%)"></div></body></html>`);
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'chrome-'));
   sh(`"${CHROME}" --headless --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=${W},${H} --user-data-dir="${prof}" --screenshot="${_shade}" "file://${f}" 2>&1 | tail -1`);
   return _shade;
