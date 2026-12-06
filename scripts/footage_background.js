@@ -103,7 +103,7 @@ let _shade = null;
 function shadePng() {
   if (_shade) return _shade;
   const [x, y, w, h] = ADAPT_BOX, f = path.join(work, 'shade.html'); _shade = path.join(work, 'shade.png');
-  fs.writeFileSync(f, `<html><body style="margin:0;width:${W}px;height:${H}px;background:transparent"><div style="position:absolute;left:0;width:${W}px;top:${y - 80}px;height:${h + 160}px;background:radial-gradient(140% 60% at 50% 50%, rgba(12,20,26,1) 0%, rgba(12,20,26,.9) 55%, rgba(12,20,26,0) 100%)"></div></body></html>`);
+  fs.writeFileSync(f, `<html><body style="margin:0;width:${W}px;height:${H}px;background:transparent"><div style="position:absolute;inset:0;background:radial-gradient(${Math.round(w * 0.83)}px ${Math.round(h * 0.92)}px at ${x + w / 2}px ${y + h / 2}px, rgba(12,20,26,1) 0%, rgba(12,20,26,.9) 55%, rgba(12,20,26,0) 100%)"></div></body></html>`);
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'chrome-'));
   sh(`"${CHROME}" --headless --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=${W},${H} --user-data-dir="${prof}" --screenshot="${_shade}" "file://${f}" 2>&1 | tail -1`);
   return _shade;
