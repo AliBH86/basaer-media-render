@@ -39,7 +39,7 @@ const ADAPT_DARK = Number(process.env.ADAPT_DARK || 0.03);
 const ADAPT_TARGET = Number(process.env.ADAPT_TARGET || 5.6), ADAPT_MIN = Number(process.env.ADAPT_MIN || 0.06), ADAPT_MAX = Number(process.env.ADAPT_MAX || 0.82);
 const TEXT_LUM = 0.87, SHADE_LUM = 0.006; // ivory #F7F2E8 and midnight #0C141A, relative luminance
 const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-function measure(file, len, pre = '', box = ADAPT_BOX) {
+function measure(file, len, pre = '', box = ADAPT_BOX, pct = 0.9) {
   // worst sampled frame decides (one bright second is enough to fail the text), at 1/4 resolution so small lights count
   const [x, y, w, h] = box, sw = 230, shh = Math.round(h * sw / w), N = 12;
   const buf = execSync(`ffmpeg -nostdin -loglevel error -i "${file}" -vf "${pre}fps=${(N / len).toFixed(4)},crop=${w}:${h}:${x}:${y},scale=${sw}:${shh}" -f rawvideo -pix_fmt rgb24 -`, { maxBuffer: 256 << 20, shell: '/bin/bash' });
@@ -48,7 +48,7 @@ function measure(file, len, pre = '', box = ADAPT_BOX) {
     const L = [];
     for (let i = o; i < o + fsz; i += 3) L.push(0.2126 * lin(buf[i]) + 0.7152 * lin(buf[i + 1]) + 0.0722 * lin(buf[i + 2]));
     L.sort((a, b) => a - b);
-    frames.push({ p90: L[Math.floor(L.length * 0.9)], median: L[Math.floor(L.length / 2)] });
+    frames.push({ p90: L[Math.floor(L.length * pct)], median: L[Math.floor(L.length / 2)] });
   }
   if (!frames.length) return { p90: 0, median: 0 };
   return { p90: Math.max(...frames.map((f) => f.p90)), median: frames.map((f) => f.median).sort((a, b) => a - b)[frames.length >> 1] };
@@ -151,7 +151,7 @@ for (const [i, p] of pieces.entries()) {
     }
     const needOf = (p) => (p > limit ? (p - limit) / (p - SHADE_LUM) : 0);
     let need = needOf(m.p90);
-    if (ADAPT_BOX2) { const m2 = measure(seg, len, lift ? `eq=gamma=${lift},` : '', ADAPT_BOX2); m.p90ref = m2.p90; need = Math.max(need, needOf(m2.p90)); }
+    if (ADAPT_BOX2) { const m2 = measure(seg, len, lift ? `eq=gamma=${lift},` : '', ADAPT_BOX2, 0.97); m.p90ref = m2.p90; need = Math.max(need, needOf(m2.p90)); }
     const a = Math.min(ADAPT_MAX, Math.max(ADAPT_MIN, need));
     const shaded = path.join(work, `segA_${i}.mp4`);
     ff(`-i "${seg}" -loop 1 -i "${shadePng()}" -filter_complex "[0:v]${lift ? `eq=gamma=${lift}:saturation=1.04` : 'null'}[b];[1:v]format=rgba,colorchannelmixer=aa=${a.toFixed(3)}[s];[b][s]overlay=shortest=1,format=yuv420p" -t ${len.toFixed(3)} -c:v libx264 -crf 17 -preset veryfast "${shaded}"`);
