@@ -101,15 +101,20 @@ console.log(`footage: ${pieces.length} shots over ${TOTAL.toFixed(2)}s, cuts at 
     return { src: lib.base + c.id + '-vertical.mp4', _what: c.what + ' [' + pool + ']', at: 0.3 + ((seed + i) % 3) };
   });
 }
-// the local shade: a soft band over the text area (text block + reference lines), full width (no side edges), feathered top and bottom, full strength (per-shot opacity applied in ffmpeg)
-let _shade = null;
-function shadePng() {
-  if (_shade) return _shade;
-  const [x, y, w, h] = ADAPT_BOX, f = path.join(work, 'shade.html'); _shade = path.join(work, 'shade.png');
-  fs.writeFileSync(f, `<html><body style="margin:0;width:${W}px;height:${H}px;background:transparent"><div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(12,20,26,0) ${y - 170}px, rgba(12,20,26,.92) ${y - 20}px, rgba(12,20,26,1) ${y + 80}px, rgba(12,20,26,1) ${y + h - 40}px, rgba(12,20,26,.9) ${y + h + 20}px, rgba(12,20,26,0) ${y + h + 190}px)"></div></body></html>`);
+// the local shades (2B): (1) a soft full-width band over the Arabic + translation, feathered top and bottom;
+// (2) a separate, narrower soft strip behind the reference/reciter lines, so a bright object low in the frame (a floodlit
+// minaret) only darkens where those thin lines sit, not the whole text area. Opacity of each is set per shot in ffmpeg.
+const _shades = {};
+function shadePng(box, kind) {
+  if (_shades[kind]) return _shades[kind];
+  const [x, y, w, h] = box, f = path.join(work, `shade_${kind}.html`), png = path.join(work, `shade_${kind}.png`);
+  const bg = kind === 'band'
+    ? `linear-gradient(180deg, rgba(12,20,26,0) ${y - 170}px, rgba(12,20,26,.92) ${y - 20}px, rgba(12,20,26,1) ${y + 80}px, rgba(12,20,26,1) ${y + h - 40}px, rgba(12,20,26,.9) ${y + h + 10}px, rgba(12,20,26,0) ${y + h + 120}px)`
+    : `radial-gradient(${Math.round(w * 0.72)}px ${Math.round(h * 1.05)}px at ${x + w / 2}px ${y + h / 2}px, rgba(12,20,26,1) 0%, rgba(12,20,26,.9) 55%, rgba(12,20,26,0) 100%)`;
+  fs.writeFileSync(f, `<html><body style="margin:0;width:${W}px;height:${H}px;background:transparent"><div style="position:absolute;inset:0;background:${bg}"></div></body></html>`);
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'chrome-'));
-  sh(`"${CHROME}" --headless --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=${W},${H} --user-data-dir="${prof}" --screenshot="${_shade}" "file://${f}" 2>&1 | tail -1`);
-  return _shade;
+  sh(`"${CHROME}" --headless --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=${W},${H} --user-data-dir="${prof}" --screenshot="${png}" "file://${f}" 2>&1 | tail -1`);
+  return (_shades[kind] = png);
 }
 // 2. one segment per piece
 const segs = [];
@@ -150,12 +155,16 @@ for (const [i, p] of pieces.entries()) {
       }
     }
     const needOf = (p) => (p > limit ? (p - limit) / (p - SHADE_LUM) : 0);
-    let need = needOf(m.p90);
-    if (ADAPT_BOX2) { const m2 = measure(seg, len, lift ? `eq=gamma=${lift},` : '', ADAPT_BOX2, 0.97); m.p90ref = m2.p90; need = Math.max(need, needOf(m2.p90)); }
-    const a = Math.min(ADAPT_MAX, Math.max(ADAPT_MIN, need));
+    const a = Math.min(ADAPT_MAX, Math.max(ADAPT_MIN, needOf(m.p90)));
+    // reference strip: only what the band does not already give (conservative: the strip's own need when it is higher)
+    let a2 = 0;
+    if (ADAPT_BOX2) { const m2 = measure(seg, len, lift ? `eq=gamma=${lift},` : '', ADAPT_BOX2, 0.97); m.p90ref = m2.p90; const n2 = needOf(m2.p90); if (n2 > a) a2 = Math.min(ADAPT_MAX, n2); }
     const shaded = path.join(work, `segA_${i}.mp4`);
-    ff(`-i "${seg}" -loop 1 -i "${shadePng()}" -filter_complex "[0:v]${lift ? `eq=gamma=${lift}:saturation=1.04` : 'null'}[b];[1:v]format=rgba,colorchannelmixer=aa=${a.toFixed(3)}[s];[b][s]overlay=shortest=1,format=yuv420p" -t ${len.toFixed(3)} -c:v libx264 -crf 17 -preset veryfast "${shaded}"`);
-    adaptLog.push({ shot: i, what: s._what, lift, p90: +m.p90.toFixed(4), p90ref: m.p90ref !== undefined ? +m.p90ref.toFixed(4) : null, median: +m.median.toFixed(4), shade: +a.toFixed(3), contrastBefore: +((TEXT_LUM + 0.05) / (m.p90 + 0.05)).toFixed(2) });
+    const strip = a2 > 0 ? ` -loop 1 -i "${shadePng(ADAPT_BOX2, 'ref')}"` : '';
+    const fc = `[0:v]${lift ? `eq=gamma=${lift}:saturation=1.04` : 'null'}[b];[1:v]format=rgba,colorchannelmixer=aa=${a.toFixed(3)}[s];[b][s]overlay=shortest=1[c]` +
+      (a2 > 0 ? `;[2:v]format=rgba,colorchannelmixer=aa=${a2.toFixed(3)}[s2];[c][s2]overlay=shortest=1,format=yuv420p` : ';[c]format=yuv420p');
+    ff(`-i "${seg}" -loop 1 -i "${shadePng(ADAPT_BOX, 'band')}"${strip} -filter_complex "${fc}" -t ${len.toFixed(3)} -c:v libx264 -crf 17 -preset veryfast "${shaded}"`);
+    adaptLog.push({ shot: i, what: s._what, lift, p90: +m.p90.toFixed(4), p90ref: m.p90ref !== undefined ? +m.p90ref.toFixed(4) : null, median: +m.median.toFixed(4), shade: +a.toFixed(3), refStrip: +a2.toFixed(3), contrastBefore: +((TEXT_LUM + 0.05) / (m.p90 + 0.05)).toFixed(2) });
     console.log(`adaptive shot ${i}: p90 ${m.p90.toFixed(3)} -> shade ${a.toFixed(2)}`);
     segs.push(shaded);
   } else segs.push(seg);
