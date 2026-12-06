@@ -95,8 +95,8 @@ body{background:radial-gradient(110% 80% at 50% 0%, #1A1712 0%, ${C.night} 70%);
 .en .title{font-family:'Cormorant';font-style:italic;font-weight:500;}
 .sub{font-family:'Amiri';font-size:26px;color:${C.dim};text-align:center;}
 .en .sub{font-family:'Cormorant';font-style:italic;font-size:29px;}
-.tbl{margin-top:24px;}
-.tr{display:grid;grid-template-columns:190px repeat(6,1fr);align-items:center;padding:13px 0 10px;border-bottom:1px solid rgba(251,243,228,.10);}
+.tbl{margin-top:16px;}
+.tr{display:grid;grid-template-columns:190px repeat(6,1fr);align-items:center;padding:9px 0 7px;border-bottom:1px solid rgba(251,243,228,.10);}
 .tr.th{padding:0 0 10px;border-bottom:1px solid rgba(255,226,176,.45);}
 .th .c{font-family:'Amiri';font-size:23px;text-align:center;color:${C.ember};}
 .en .th .c{font-family:'Cormorant';font-weight:600;font-size:25px;}
@@ -105,7 +105,7 @@ body{background:radial-gradient(110% 80% at 50% 0%, #1A1712 0%, ${C.night} 70%);
 .en .c.d b{font-family:'Cormorant';font-weight:600;}
 .pw:not(.en) .c.d span{font-family:'Amiri' !important;}
 .c.d span.hj{display:block;opacity:.85;}
-.c.d span{display:block;font-family:'Cormorant';font-size:22px;color:${C.dim};}
+.c.d span{display:block;line-height:1.2;font-family:'Cormorant';font-size:21px;color:${C.dim};}
 .c.t{font-family:'Cormorant';font-weight:600;font-size:36px;text-align:center;direction:ltr;font-variant-numeric:lining-nums;}
 .c.t small{display:block;font-family:'Amiri';font-size:17px;color:${C.dim};line-height:1;}
 .en .c.t small{font-family:'Cormorant';font-size:19px;}
@@ -131,7 +131,7 @@ body{background:radial-gradient(100% 70% at 50% 40%, #241D14 0%, ${C.night} 72%)
 
 function story(d) {
   if (d.kind === 'prayer') {
-    const css = prayerCss + `.pd{inset:280px 80px 320px;} .cals{grid-template-columns:1fr;row-gap:34px;} .cal-t{min-height:0;}`;
+    const css = prayerCss + `.pd{inset:300px 80px 280px;}`;
     return page({ families: FAM, css, body: prayerDailyBody(d, mark(44)), safe: [40, 250, 1040, 1670] });
   }
   const css = `${markCss}

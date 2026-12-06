@@ -32,6 +32,9 @@ jobs:
           if printf '%s' "$MSG" | grep -q '\[only:'; then
             printf '%s' "$MSG" | grep -qE "\[only:[^]]*${{ matrix.passage.id }}" || echo "SKIP=1" >> "$GITHUB_ENV"
           fi
+          if printf '%s' "$MSG" | grep -q '\[themes:'; then
+            printf '%s' "$MSG" | grep -qE "\[themes:[^]]*${{ matrix.theme }}" || echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
       - uses: actions/checkout@v4
         if: env.SKIP != '1'
       - name: Install ffmpeg

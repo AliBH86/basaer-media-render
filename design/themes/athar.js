@@ -145,7 +145,7 @@ body{background:${C.em};color:${C.bone};}
 
 function story(d) {
   if (d.kind === 'prayer') {
-    const css = prayerCss + `.pd{inset:280px 66px 320px;} .cals{grid-template-columns:1fr;row-gap:20px;} .cal-t{min-height:0;}`;
+    const css = prayerCss + `.pd{inset:300px 66px 280px;}`;
     return page({ families: FAM, css, body: prayerDailyBody(d, mark(44, true)), safe: [40, 250, 1040, 1670] });
   }
   const css = `${markCss}

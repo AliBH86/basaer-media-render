@@ -140,12 +140,12 @@ body{background:${C.paper};color:${C.ink};}
 
 function story(d) {
   if (d.kind === 'prayer') {
-    const css = prayerCss + `.pd{inset:290px 70px 330px;} .cals{grid-template-columns:1fr;row-gap:36px;} .cal-t{min-height:0;}`;
+    const css = prayerCss + `.pd{inset:300px 70px 280px;}`;
     return page({ families: FAM, css, body: prayerDailyBody(d, mark(52)), safe: [40, 250, 1040, 1670] });
   }
   const css = `${markCss}
 body{background:${C.paper};}
-.top{position:absolute;top:260px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;direction:rtl;}
+.top{position:absolute;top:268px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;direction:rtl;}
 .lab{font-family:'PlexAr';font-weight:500;font-size:30px;color:${C.green};}
 .plate{position:absolute;top:360px;left:70px;width:940px;height:780px;background:url(${d.bg}) center/cover;}
 .sur{position:absolute;top:1180px;left:70px;right:70px;direction:rtl;font-family:'Amiri';font-weight:700;font-size:120px;line-height:1.1;color:${C.ink};}
