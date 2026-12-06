@@ -86,13 +86,18 @@ async function verse(key) {
     const cal = await getJson('https://api.aladhan.com/v1/calendarByCity/2026/12?city=Manama&country=Bahrain&method=0');
     const rows = cal.data.filter((d) => { const g = Number(d.date.gregorian.day); return g >= 5 && g <= 11; });
     const hm = (s) => s.slice(0, 5);
-    const ald6 = rows.find((d) => Number(d.date.gregorian.day) === 6);
-    const offset = 25 - Number(ald6.date.hijri.day); // align to the published Al-Hadi date (25 Jumada al-Akhirah on 6 Dec)
+    const MONTHS = { 6: { ar: 'جمادى الآخرة', en: 'Jumada al-Akhirah' }, 7: { ar: 'رجب', en: 'Rajab' } };
+    sources.MONTHS = MONTHS;
+    // Hijri dates as production builds them: the official Bahrain calendar (published weekly card, 5-11 Dec 2026 =
+    // 25 Jumada al-Akhirah - 2 Rajab 1448, so Jumada al-Akhirah has 29 days) and the Al-Hadi offset of -1 day.
+    const OFFICIAL = { 4: [24, 6], 5: [25, 6], 6: [26, 6], 7: [27, 6], 8: [28, 6], 9: [29, 6], 10: [1, 7], 11: [2, 7] };
+    const offset = -1;
     const WD = { ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
     week = rows.map((d) => {
       const g = Number(d.date.gregorian.day), wd = new Date(Date.UTC(2026, 11, g)).getUTCDay();
       const t = { fajr: hm(d.timings.Fajr), sunrise: hm(d.timings.Sunrise), dhuhr: hm(d.timings.Dhuhr), asr: hm(d.timings.Asr), maghrib: hm(d.timings.Maghrib), isha: hm(d.timings.Isha) };
-      return { g, wd, t, hijriDay: Number(d.date.hijri.day) + offset };
+      const [hd, hmn] = OFFICIAL[g + offset];
+      return { g, wd, t, hijriDay: hd, hijriMonth: hmn };
     });
     const crossCheck = KEYS.map((k) => ({ prayer: k, published: DAY.shia.times[k], aladhan: week.find((x) => x.g === 6).t[k] }));
     sources.prayerWeekly = { source: 'api.aladhan.com calendarByCity Manama, method 0 (Jafari), Dec 2026', hijriOffsetApplied: offset, crossCheck6Dec: crossCheck, week };
@@ -100,9 +105,9 @@ async function verse(key) {
   } catch (e) { sources.notes.push('weekly prayer data failed: ' + e.message); }
   const weekly = (L) => week && ({
     lang: L, kind: L === 'ar' ? 'مواقيت الأسبوع' : 'This week', hlMaghrib: true,
-    title: TITLE[L].shia, sub: L === 'ar' ? `السبت 5 – الجمعة 11 ديسمبر 2026 · ${week[0].hijriDay}–${week[6].hijriDay} جمادى الآخرة 1448` : `Saturday 5 – Friday 11 December 2026 · ${week[0].hijriDay}–${week[6].hijriDay} Jumada al-Akhirah 1448`,
+    title: TITLE[L].shia, sub: L === 'ar' ? `السبت 5 – الجمعة 11 ديسمبر 2026 · ${week[0].hijriDay} ${sources.MONTHS[week[0].hijriMonth].ar} – ${week[6].hijriDay} ${sources.MONTHS[week[6].hijriMonth].ar} 1448` : `Saturday 5 – Friday 11 December 2026 · ${week[0].hijriDay} ${sources.MONTHS[week[0].hijriMonth].en} – ${week[6].hijriDay} ${sources.MONTHS[week[6].hijriMonth].en} 1448`,
     heads: NAMES[L],
-    days: week.map((x) => ({ name: sources.prayerWeekly.WD[L][x.wd], date: L === 'ar' ? `${x.g} ديسمبر · ${x.hijriDay} جمادى الآخرة` : `${x.g} Dec · ${x.hijriDay} Jumada II`, fri: x.wd === 5, times: KEYS.map((k) => f12(x.t[k], L === 'ar')) })),
+    days: week.map((x) => ({ name: sources.prayerWeekly.WD[L][x.wd], date: L === 'ar' ? `${x.g} ديسمبر · ${x.hijriDay} ${sources.MONTHS[x.hijriMonth].ar}` : `${x.g} Dec · ${x.hijriDay} ${x.hijriMonth === 6 ? 'Jumada II' : 'Rajab'}`, fri: x.wd === 5, times: KEYS.map((k) => f12(x.t[k], L === 'ar')) })),
     src: L === 'ar' ? 'المصدر: تقويم الهادي (حساب جعفري)' : 'Source: Al-Hadi Calendar (Jafari method)',
   });
 

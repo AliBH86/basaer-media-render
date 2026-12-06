@@ -25,18 +25,30 @@ jobs:
           - { id: long, surah: 2, from: 187, to: 187, part: "121" }
           - { id: multi, surah: 2, from: 165, to: 166, part: "113" }
     steps:
+      - name: Select (a commit message with [only:<passage>] renders just that passage)
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if printf '%s' "$MSG" | grep -q '\[only:'; then
+            printf '%s' "$MSG" | grep -qE "\[only:[^]]*${{ matrix.passage.id }}" || echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
       - uses: actions/checkout@v4
+        if: env.SKIP != '1'
       - name: Install ffmpeg
+        if: env.SKIP != '1'
         run: sudo apt-get update -y && sudo apt-get install -y ffmpeg age
       - name: Locate Chrome
+        if: env.SKIP != '1'
         id: chrome
         run: |
           for bin in google-chrome google-chrome-stable chromium-browser chromium; do
             if command -v "$bin" >/dev/null 2>&1; then echo "path=$(command -v $bin)" >> "$GITHUB_OUTPUT"; exit 0; fi
           done; exit 1
       - name: Fonts (OFL)
+        if: env.SKIP != '1'
         run: bash design/fetch_fonts.sh
       - name: Render
+        if: env.SKIP != '1'
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.path }}
           R2_BASAER_ENDPOINT: ${{ secrets.R2_BASAER_ENDPOINT }}
@@ -60,14 +72,16 @@ jobs:
           echo "{\"nproc\":$(nproc),\"memTotalKb\":$(awk '/MemTotal/{print $2}' /proc/meminfo),\"cpu\":\"$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)\"}" > out/runner.json
           /usr/bin/time -v -o out/time.txt node scripts/render_reel.js ${{ matrix.passage.surah }} ${{ matrix.passage.from }} 97 footage out ${{ matrix.passage.to }}
       - name: Preview encode, poster, review frames
+        if: env.SKIP != '1'
         run: |
           R=$(ls out/reel_*.mp4)
           ffmpeg -v error -nostdin -y -i "$R" -vf scale=720:1280 -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out/preview.mp4
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$R")
-          for p in 10 35 60 85; do ffmpeg -v error -nostdin -y -ss $(echo "$D*$p/100" | bc -l) -i "$R" -frames:v 1 -vf scale=540:960 -q:v 3 out/frame_$p.jpg; done
+          for p in 10 35 60 85; do ffmpeg -v error -nostdin -y -ss $(awk -v d="$D" -v p=$p 'BEGIN{printf "%.3f", d*p/100}') -i "$R" -frames:v 1 -vf scale=540:960 -q:v 3 out/frame_$p.jpg; done
           ffmpeg -v error -nostdin -y -ss 0.5 -i "$R" -frames:v 1 -q:v 3 out/poster.jpg
           node design/meta.js out ${{ matrix.theme }} ${{ matrix.passage.id }}
       - name: Encrypt and store on R2
+        if: env.SKIP != '1'
         env:
           R2_BASAER_ENDPOINT: ${{ secrets.R2_BASAER_ENDPOINT }}
           R2_BASAER_ACCESS_KEY_ID: ${{ secrets.R2_BASAER_ACCESS_KEY_ID }}
