@@ -1,4 +1,4 @@
-name: Design lab (Phase 2 previews, never published)
+name: Design lab (Phase 2B previews, never published)
 
 # Renders the redesign candidates next to the current template, from the same real content, for the private review
 # dashboard. Isolated from production: own branch (design-lab), own R2 prefix, no n8n callback, no publishing, no
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        theme: [current, sakina, nur, athar]
+        theme: [current, basaer]
         passage:
           - { id: short, surah: 2, from: 242, to: 242, part: "" }
           - { id: long, surah: 2, from: 187, to: 187, part: "121" }
@@ -120,6 +120,7 @@ jobs:
           R2_BASAER_ENDPOINT: ${{ secrets.R2_BASAER_ENDPOINT }}
           R2_BASAER_ACCESS_KEY_ID: ${{ secrets.R2_BASAER_ACCESS_KEY_ID }}
           R2_BASAER_SECRET_ACCESS_KEY: ${{ secrets.R2_BASAER_SECRET_ACCESS_KEY }}
+          STILLS_THEMES: basaer
         run: /usr/bin/time -v -o time_stills.txt node design/render_stills.js out/stills && grep -E "Elapsed|Maximum resident" time_stills.txt | tee out/stills/time.txt
       - name: Encrypt and store on R2
         env:

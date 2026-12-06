@@ -26,7 +26,7 @@ function prayerWeeklyBody(d, mark) {
   <div class="sub">${esc(d.sub)}</div>
   <div class="tbl">
     <div class="tr th"><div class="c d">${d.lang === 'ar' ? 'اليوم' : 'Day'}</div>${d.heads.map((h) => `<div class="c">${esc(h)}</div>`).join('')}</div>
-    ${d.days.map((x) => `<div class="tr${x.fri ? ' fri' : ''}"><div class="c d"><b>${esc(x.name)}</b><span>${esc(x.date)}</span><span class="hj">${esc(x.hijri)}</span></div>${x.times.map((t, i) => `<div class="c t${i === 4 && d.hlMaghrib ? ' hl' : ''}">${esc(t[0])}<small>${esc(t[1])}</small></div>`).join('')}</div>`).join('')}
+    ${d.days.map((x) => `<div class="tr${x.fri ? ' fri' : ''}"><div class="c d"><b>${esc(x.name)}</b><span>${esc(x.date)}</span><span class="hj">${esc(x.hijri)}</span>${x.occ ? `<span class="oc">${esc(x.occ)}</span>` : ''}</div>${x.times.map((t, i) => `<div class="c t${i === 4 && d.hlMaghrib ? ' hl' : ''}">${esc(t[0])}<small>${esc(t[1])}</small></div>`).join('')}</div>`).join('')}
   </div>
   <div class="foot"><div class="src">${esc(d.src)}</div><div class="handle">@basaer.media.bh</div></div>
 </div>`;

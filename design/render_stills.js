@@ -14,7 +14,7 @@ const { shot, dumpQa } = require('./qa');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || 'out/stills');
-const THEMES = ['sakina', 'nur', 'athar'].map((t) => require(`./themes/${t}`));
+const THEMES = (process.env.STILLS_THEMES || 'basaer').split(',').map((t) => require(`./themes/${t.trim()}`));
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'stills-'));
 const sh = (c) => execSync(c, { shell: '/bin/bash', stdio: ['ignore', 'pipe', 'inherit'] }).toString();
 const getJson = async (u) => { for (let k = 0; k < 4; k++) { try { const r = await fetch(u); if (r.ok) return r.json(); } catch (e) { /* retry */ } await new Promise((s) => setTimeout(s, 1500 * (k + 1))); } throw new Error('fetch failed ' + u); };
@@ -64,53 +64,36 @@ async function verse(key) {
   const duaCard = { labelAr: 'دعاء من القرآن', labelEn: 'A dua from the Quran', ayahs: dua.map((v) => ({ n: v.n, words: v.words })), translation: dua.map((v) => v.english).join(' '), refAr: 'سورة البقرة · ٢٠١', refEn: 'Al-Baqarah 2:201' };
   const dhikrCard = { labelAr: 'ذكر من القرآن', labelEn: 'Remembrance from the Quran', ayahs: dhikr.map((v) => ({ n: v.n, words: v.words })), translation: dhikr.map((v) => v.english).join(' '), refAr: 'سورة الأحزاب · ٤١–٤٢', refEn: 'Al-Ahzab 33:41-42' };
 
-  // daily prayer data: as published on Instagram for Sunday 6 Dec 2026 (both calendars)
-  const DAY = {
-    date: '2026-12-06', weekday_ar: 'الأحد', weekday_en: 'Sunday',
-    sunni: { times: { fajr: '04:49', sunrise: '06:11', dhuhr: '11:30', asr: '14:26', maghrib: '16:46', isha: '18:07' }, hijri: { day: 26, month_ar: 'جمادى الآخرة', month_en: 'Jumada al-Akhirah', year: 1448, month: 6 } },
-    shia: { times: { fajr: '04:49', sunrise: '06:11', dhuhr: '11:30', asr: '14:26', maghrib: '17:02', isha: '18:07' }, hijri: { day: 25, month_ar: 'جمادى الآخرة', month_en: 'Jumada al-Akhirah', year: 1448, month: 6 } },
-  };
-  sources.prayerDaily = { source: 'Published Basaer daily card, 6 Dec 2026 (instagram.com/basaer.media.bh)', day: DAY };
+  // prayer data: the exact record production used for the 5-11 Dec 2026 weekly cards and the 6 Dec daily cards
+  // (n8n 'Basaer - Prayer Times' execution 175818, node 'Prayer Data Ready'), both calendars, Hijri dates and occasions.
+  const WEEK = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'week_2026-12-05.json'), 'utf8'));
+  const days = WEEK.days, DAY = days.find((d) => d.date === '2026-12-06');
+  sources.prayer = { source: WEEK.source, days };
   const KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
   const NAMES = { ar: ['الفجر', 'الشروق', 'الظهر', 'العصر', 'المغرب', 'العشاء'], en: ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'] };
   const f12 = (t, isAr) => { const [h24, m] = t.split(':').map(Number); const pm = h24 >= 12; return [(h24 % 12 || 12) + ':' + String(m).padStart(2, '0'), isAr ? (pm ? 'م' : 'ص') : (pm ? 'PM' : 'AM')]; };
   const TITLE = { ar: { sunni: 'التقويم البحريني وفق روزنامة الزبارة والبحرين', shia: 'التقويم الهادي' }, en: { sunni: 'Bahrain Calendar (Zubarah & Bahrain)', shia: 'Al-Hadi Calendar' } };
+  const SRC = { ar: { sunni: 'المصدر: التقويم البحريني (الزبارة والبحرين)', shia: 'المصدر: تقويم الهادي' }, en: { sunni: 'Source: Bahrain Calendar (Zubarah & Bahrain)', shia: 'Source: Al-Hadi Calendar' } };
+  const MON = { ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+  const gdate = (d, L) => { const [y, m, dd] = d.date.split('-').map(Number); return `${L === 'ar' ? d.weekday_ar : d.weekday_en} ${dd} ${MON[L][m - 1]} ${y}`; };
+  const hij = (h, L) => `${h.day} ${L === 'ar' ? h.month_ar : h.month_en} ${h.year}`;
+  const occ = (d, cal, L) => [].concat(d.occasions.both || [], d.occasions[cal] || []).map((o) => o[L]).filter(Boolean);
   const daily = (L) => ({
-    lang: L, date1: L === 'ar' ? 'الأحد 6 ديسمبر 2026' : 'Sunday 6 December 2026', date2: L === 'ar' ? 'Sunday 6 December 2026' : '',
-    cals: ['sunni', 'shia'].map((cal) => ({ title: TITLE[L][cal], hijri: `${DAY[cal].hijri.day} ${L === 'ar' ? DAY[cal].hijri.month_ar : DAY[cal].hijri.month_en} ${DAY[cal].hijri.year}`, rows: KEYS.map((k, i) => [NAMES[L][i], ...f12(DAY[cal].times[k], L === 'ar'), cal === 'shia' && k === 'maghrib']) })),
+    lang: L, date1: gdate(DAY, L), date2: L === 'ar' ? gdate(DAY, 'en') : '',
+    cals: ['sunni', 'shia'].map((cal) => ({ title: TITLE[L][cal], hijri: hij(DAY[cal].hijri, L), rows: KEYS.map((k, i) => [NAMES[L][i], ...f12(DAY[cal].times[k], L === 'ar'), cal === 'shia' && k === 'maghrib']) })),
     src: L === 'ar' ? 'المصدر: التقويم البحريني (الزبارة والبحرين) · تقويم الهادي' : 'Source: Bahrain Calendar (Zubarah & Bahrain) · Al-Hadi Calendar',
   });
-
-  // weekly Al-Hadi: Aladhan method 0 (Jafari), Manama, Sat 5 - Fri 11 Dec 2026
-  let week = null;
-  try {
-    const cal = await getJson('https://api.aladhan.com/v1/calendarByCity/2026/12?city=Manama&country=Bahrain&method=0');
-    const rows = cal.data.filter((d) => { const g = Number(d.date.gregorian.day); return g >= 5 && g <= 11; });
-    const hm = (s) => s.slice(0, 5);
-    const MONTHS = { 6: { ar: 'جمادى الآخرة', en: 'Jumada al-Akhirah' }, 7: { ar: 'رجب', en: 'Rajab' } };
-    sources.MONTHS = MONTHS;
-    // Hijri dates as production builds them: the official Bahrain calendar (published weekly card, 5-11 Dec 2026 =
-    // 25 Jumada al-Akhirah - 2 Rajab 1448, so Jumada al-Akhirah has 29 days) and the Al-Hadi offset of -1 day.
-    const OFFICIAL = { 4: [24, 6], 5: [25, 6], 6: [26, 6], 7: [27, 6], 8: [28, 6], 9: [29, 6], 10: [1, 7], 11: [2, 7] };
-    const offset = -1;
-    const WD = { ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
-    week = rows.map((d) => {
-      const g = Number(d.date.gregorian.day), wd = new Date(Date.UTC(2026, 11, g)).getUTCDay();
-      const t = { fajr: hm(d.timings.Fajr), sunrise: hm(d.timings.Sunrise), dhuhr: hm(d.timings.Dhuhr), asr: hm(d.timings.Asr), maghrib: hm(d.timings.Maghrib), isha: hm(d.timings.Isha) };
-      const [hd, hmn] = OFFICIAL[g + offset];
-      return { g, wd, t, hijriDay: hd, hijriMonth: hmn };
-    });
-    const crossCheck = KEYS.map((k) => ({ prayer: k, published: DAY.shia.times[k], aladhan: week.find((x) => x.g === 6).t[k] }));
-    sources.prayerWeekly = { source: 'api.aladhan.com calendarByCity Manama, method 0 (Jafari), Dec 2026', hijriOffsetApplied: offset, crossCheck6Dec: crossCheck, week };
-    sources.prayerWeekly.WD = WD;
-  } catch (e) { sources.notes.push('weekly prayer data failed: ' + e.message); }
-  const weekly = (L) => week && ({
-    lang: L, kind: L === 'ar' ? 'مواقيت الأسبوع' : 'This week', hlMaghrib: true,
-    title: TITLE[L].shia, sub: L === 'ar' ? `السبت 5 – الجمعة 11 ديسمبر 2026 · ${week[0].hijriDay} ${sources.MONTHS[week[0].hijriMonth].ar} – ${week[6].hijriDay} ${sources.MONTHS[week[6].hijriMonth].ar} 1448` : `Saturday 5 – Friday 11 December 2026 · ${week[0].hijriDay} ${sources.MONTHS[week[0].hijriMonth].en} – ${week[6].hijriDay} ${sources.MONTHS[week[6].hijriMonth].en} 1448`,
-    heads: NAMES[L],
-    days: week.map((x) => ({ name: sources.prayerWeekly.WD[L][x.wd], date: L === 'ar' ? `${x.g} ديسمبر` : `${x.g} December`, hijri: `${x.hijriDay} ${L === 'ar' ? sources.MONTHS[x.hijriMonth].ar : sources.MONTHS[x.hijriMonth].en}`, fri: x.wd === 5, times: KEYS.map((k) => f12(x.t[k], L === 'ar')) })),
-    src: L === 'ar' ? 'المصدر: تقويم الهادي (حساب جعفري)' : 'Source: Al-Hadi Calendar (Jafari method)',
-  });
+  const weekly = (L, cal) => {
+    const a = days[0], b = days[6], ga = a.date.split('-').map(Number), gb = b.date.split('-').map(Number);
+    return {
+      lang: L, kind: L === 'ar' ? 'مواقيت الأسبوع' : 'This week', hlMaghrib: true, title: TITLE[L][cal],
+      sub: L === 'ar' ? `${a.weekday_ar} ${ga[2]} – ${b.weekday_ar} ${gb[2]} ${MON.ar[gb[1] - 1]} ${gb[0]} · ${hij(a[cal].hijri, 'ar').replace(/ \d+$/, '')} – ${hij(b[cal].hijri, 'ar')}`
+        : `${a.weekday_en} ${ga[2]} – ${b.weekday_en} ${gb[2]} ${MON.en[gb[1] - 1]} ${gb[0]} · ${hij(a[cal].hijri, 'en').replace(/ \d+$/, '')} – ${hij(b[cal].hijri, 'en')}`,
+      heads: NAMES[L],
+      days: days.map((x) => { const g = x.date.split('-').map(Number); return { name: L === 'ar' ? x.weekday_ar : x.weekday_en, date: `${g[2]} ${MON[L][g[1] - 1]}`, hijri: `${x[cal].hijri.day} ${L === 'ar' ? x[cal].hijri.month_ar : x[cal].hijri.month_en}`, occ: occ(x, cal, L).join(' · '), fri: x.weekday_en === 'Friday', times: KEYS.map((k) => f12(x[cal].times[k], L === 'ar')) }; }),
+      src: SRC[L][cal],
+    };
+  };
 
   const qa = {};
   const emit = (dir, name, html, w, h) => {
@@ -128,24 +111,32 @@ async function verse(key) {
     coverData.forEach((c) => emit(T.id, `cover-${c.partNo}`, T.cover(c), 1080, 1920));
     emit(T.id, 'cover-short-2-242', T.cover(shortCover), 1080, 1920);
     for (const L of ['ar', 'en']) emit(T.id, `prayer-daily-${L}`, T.prayerDaily(daily(L)), 1080, 1350);
-    if (week) for (const L of ['ar', 'en']) emit(T.id, `prayer-weekly-hadi-${L}`, T.prayerWeekly(weekly(L)), 1080, 1350);
+    for (const L of ['ar', 'en']) for (const cal of ['sunni', 'shia']) emit(T.id, `prayer-weekly-${cal === 'shia' ? 'hadi' : 'bahrain'}-${L}`, T.prayerWeekly(weekly(L, cal)), 1080, 1350);
     emit(T.id, 'dua-2-201', T.verseCard(duaCard), 1080, 1350);
     emit(T.id, 'dhikr-33-41', T.verseCard(dhikrCard), 1080, 1350);
     emit(T.id, 'story-reel-113', T.story({ kind: 'reel', ...coverData[0] }), 1080, 1920);
     emit(T.id, 'story-prayer-ar', T.story({ kind: 'prayer', ...daily('ar') }), 1080, 1920);
-    emit(T.id, 'avatar', T.avatar(), 1080, 1080);
+    if (T.AVATARS) for (const k of Object.keys(T.AVATARS)) emit(T.id, k, T.avatar(k), 1080, 1080);
+    else emit(T.id, 'avatar', T.avatar(), 1080, 1080);
   }
 
-  // current production prayer cards, from the production builders with the same day record
-  for (const file of ['build_daily_cards.js']) {
+  // current production prayer cards: the LIVE Code-node builders (copied from n8n 'Basaer - Prayer Times' on
+  // 2026-12-06), fed the same record; fonts come from R2 exactly as in production.
+  const runBuilder = async (file, record) => {
     const code = fs.readFileSync(path.join(__dirname, 'current', file), 'utf8');
     const fn = new Function('$', 'return (async function(){' + code + '}).call(this);');
     const htmls = [];
-    const ctx = { helpers: { prepareBinaryData: async (buf) => { htmls.push(buf.toString('utf8')); return {}; } } };
-    await fn.call(ctx, () => ({ first: () => ({ json: { days: [DAY] } }) }));
-    emit('current', 'prayer-daily-ar', htmls[0], 1080, 1350);
-    emit('current', 'prayer-daily-en', htmls[1], 1080, 1350);
-  }
+    const ctx = { helpers: {
+      httpRequest: async (o) => { const r = await fetch(o.url); if (!r.ok) throw new Error(o.url + ' ' + r.status); return Buffer.from(await r.arrayBuffer()); },
+      prepareBinaryData: async (buf) => { htmls.push(buf.toString('utf8')); return {}; } } };
+    await fn.call(ctx, () => ({ first: () => ({ json: record }) }));
+    return htmls;
+  };
+  const cd = await runBuilder('build_daily_cards.js', { days: [DAY] });
+  emit('current', 'prayer-daily-ar', cd[0], 1080, 1350);
+  emit('current', 'prayer-daily-en', cd[1], 1080, 1350);
+  const cw = await runBuilder('build_weekly_cards.js', { mode: 'weekly', days });
+  ['prayer-weekly-bahrain-ar', 'prayer-weekly-hadi-ar', 'prayer-weekly-bahrain-en', 'prayer-weekly-hadi-en'].forEach((n, i) => cw[i] && emit('current', n, cw[i], 1080, 1350));
 
   fs.writeFileSync(path.join(OUT, 'stills_qa.json'), JSON.stringify(qa, null, 2));
   fs.writeFileSync(path.join(OUT, 'data_sources.json'), JSON.stringify(sources, null, 2));

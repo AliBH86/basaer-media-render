@@ -1,8 +1,10 @@
 // Prayer-times daily cards (ar + en) from the real day record. Template: prayer-times/build_cards.js
+const fontB64 = async (name) => Buffer.from(await this.helpers.httpRequest({ url: 'https://basaer-media.ahbrandsbh.com/basaer/fonts/v4/' + name + '.woff2', encoding: 'arraybuffer' })).toString('base64');
+// Fonts are inlined because the R2 bucket sends no CORS header: a cross-origin @font-face would silently fall back to a system font.
 const FONTS = `
-@font-face { font-family: 'Scheherazade'; src: url('https://res.cloudinary.com/b72gfdzx/raw/upload/v1790960346/fonts/scheherazade-regular.woff2') format('woff2'); font-weight: 400; }
-@font-face { font-family: 'Scheherazade'; src: url('https://res.cloudinary.com/b72gfdzx/raw/upload/v1790960348/fonts/scheherazade-bold.woff2') format('woff2'); font-weight: 700; }
-@font-face { font-family: 'Inter'; src: url('https://res.cloudinary.com/b72gfdzx/raw/upload/v1790955379/fonts/inter-regular.woff2') format('woff2'); font-weight: 400; }`;
+@font-face { font-family: 'Scheherazade'; src: url('data:font/woff2;base64,${await fontB64('scheherazade-regular')}') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Scheherazade'; src: url('data:font/woff2;base64,${await fontB64('scheherazade-bold')}') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Inter'; src: url('data:font/woff2;base64,${await fontB64('inter-regular')}') format('woff2'); font-weight: 400; }`;
 
 const PATTERN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23C9A24B' stroke-opacity='0.09' stroke-width='1.5'><rect x='30' y='30' width='60' height='60'/><rect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/><circle cx='60' cy='60' r='9'/></g></svg>")`;
 
@@ -135,6 +137,6 @@ if (document.fonts && document.fonts.load) {
 const out = [];
 for (const lang of ['ar', 'en']) {
   const bin = await this.helpers.prepareBinaryData(Buffer.from(build(L[lang]), 'utf8'), 'index.html', 'text/html');
-  out.push({ json: { lang, for_date: day.date }, binary: { data: bin } });
+  out.push({ json: { lang, for_date: day.date, objkey: 'basaer/prayer/daily-' + day.date + '-' + lang + '.png' }, binary: { data: bin } });
 }
 return out;
