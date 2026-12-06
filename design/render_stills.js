@@ -24,7 +24,8 @@ async function verse(key) {
   const r = await getJson(`https://api.quran.com/api/v4/verses/by_key/${key}?language=en&words=true&word_fields=text_uthmani&fields=text_uthmani&translations=20`);
   const v = r.verse;
   const words = v.words.filter((w) => w.char_type_name === 'word').map((w) => w.text_uthmani);
-  const same = words.join(' ') === v.text_uthmani.trim();
+  // The word-level text carries U+06ED (small low meem, tanween before ba) that the verse-level string omits; nothing else may differ.
+  const same = words.join(' ').replace(/ۭ/g, '') === v.text_uthmani.trim();
   return { key, n: v.verse_number, words, text: v.text_uthmani, english: strip(v.translations[0].text), wordsMatchText: same };
 }
 
