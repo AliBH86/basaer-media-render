@@ -47,7 +47,7 @@ function overlay(a) {
   const ayahAr = ayahs ? (ayahs.includes('-') ? 'الآيات ' : 'الآية ') + ayahs.split('-').map(ar).join('–') : '';
   const css = `${markCss}
 .vig{position:absolute;inset:0;background:${vignette};}
-.shade{position:absolute;left:0;right:0;top:420px;height:880px;background:radial-gradient(84% 52% at 50% 50%, rgba(12,20,26,.73) 0%, rgba(12,20,26,.62) 60%, rgba(12,20,26,0) 100%);}
+.shade{display:none;} /* text protection is adaptive per shot (FOOTAGE_ADAPTIVE in footage_background.js) */
 .top{position:absolute;top:300px;left:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;${shadow};}
 .series{font-family:'PlexAr';font-size:26px;color:${C.ltSoft};direction:rtl;}
 .content{position:absolute;top:448px;left:80px;width:920px;height:668px;display:flex;flex-direction:column;justify-content:center;align-items:center;}
@@ -209,6 +209,6 @@ function avatar(key = 'avatar-emerald') {
 
 module.exports = {
   id: 'basaer', nameAr: 'بصائر', nameEn: 'Basaer (unified)', textColor: C.lt, darkText: false,
-  env: { WAVE: '0', FOOTAGE_SCRIM: '0', FOOTAGE_GRADE: "eq=brightness=-0.05:contrast=1.04:saturation=0.92,colorbalance=rs=0.02:bs=-0.02,curves=all='0/0 0.5/0.47 0.8/0.64 1/0.72'" },
+  env: { WAVE: '0', FOOTAGE_SCRIM: '0', FOOTAGE_GRADE: 'eq=brightness=-0.03:contrast=1.04:saturation=0.94,colorbalance=rs=0.02:bs=-0.02', FOOTAGE_ADAPTIVE: '1' },
   overlay, cover, prayerDaily, prayerWeekly, verseCard, story, avatar, AVATARS,
 };

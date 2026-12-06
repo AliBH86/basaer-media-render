@@ -63,6 +63,7 @@ jobs:
           MAX_CAP_SEC: "95"
           TOTAL_BUDGET_SEC: "1500"
           BG_BUDGET_SEC: "400"
+          ADAPT_LOG: ${{ github.workspace }}/out/footage_adaptive.json
           BISMILLAH: "auto"
           TRANSLATION_ID: "20"
           TRANSLATION_NAME: "Saheeh International"
@@ -93,7 +94,7 @@ jobs:
         run: |
           N="${{ matrix.theme }}-${{ matrix.passage.id }}"
           mkdir -p pack/$N && cp out/reel_*.mp4 pack/$N/master.mp4 && cp out/preview.mp4 out/poster.jpg out/frame_*.jpg pack/$N/
-          for f in meta.json design_qa.json render_stats.json integrity_report.json; do [ -f out/$f ] && cp out/$f pack/$N/ || true; done
+          for f in meta.json design_qa.json render_stats.json integrity_report.json footage_adaptive.json; do [ -f out/$f ] && cp out/$f pack/$N/ || true; done
           tar -C pack -cf $N.tar $N && age -R design/lab_recipient.txt -o $N.tar.age $N.tar
           node scripts/upload_r2.js $N.tar.age "basaer/design-lab/run-${{ github.run_id }}/$N.tar.age" application/octet-stream out x
           ls -la $N.tar.age
