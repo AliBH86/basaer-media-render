@@ -209,6 +209,6 @@ function avatar(key = 'avatar-emerald') {
 
 module.exports = {
   id: 'basaer', nameAr: 'بصائر', nameEn: 'Basaer (unified)', textColor: C.lt, darkText: false, supportBox: [150, 1112, 780, 116],
-  env: { WAVE: '0', FOOTAGE_SCRIM: '0', FOOTAGE_GRADE: 'eq=brightness=-0.03:contrast=1.04:saturation=0.94,colorbalance=rs=0.02:bs=-0.02', FOOTAGE_ADAPTIVE: '1', ADAPT_BOX: '80,440,920,820' },
+  env: { WAVE: '0', FOOTAGE_SCRIM: '0', FOOTAGE_GRADE: 'eq=brightness=-0.03:contrast=1.04:saturation=0.94,colorbalance=rs=0.02:bs=-0.02', FOOTAGE_ADAPTIVE: '1', ADAPT_BOX: '80,440,920,820', ADAPT_BOX2: '150,1112,780,116' },
   overlay, cover, prayerDaily, prayerWeekly, verseCard, story, avatar, AVATARS,
 };

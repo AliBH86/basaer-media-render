@@ -33,13 +33,15 @@ const GRADE = process.env.FOOTAGE_GRADE ? ',' + process.env.FOOTAGE_GRADE : '';
 // The shade dissolves with the shots. Unset = production, unchanged.
 const ADAPT = process.env.FOOTAGE_ADAPTIVE === '1';
 const ADAPT_BOX = (process.env.ADAPT_BOX || '80,440,920,720').split(',').map(Number); // x,y,w,h of the text area
+// ADAPT_BOX2: the thin reference/reciter lines, measured on their own so small lights behind them are not averaged away
+const ADAPT_BOX2 = process.env.ADAPT_BOX2 ? process.env.ADAPT_BOX2.split(',').map(Number) : null;
 const ADAPT_DARK = Number(process.env.ADAPT_DARK || 0.03);
 const ADAPT_TARGET = Number(process.env.ADAPT_TARGET || 5.6), ADAPT_MIN = Number(process.env.ADAPT_MIN || 0.06), ADAPT_MAX = Number(process.env.ADAPT_MAX || 0.82);
 const TEXT_LUM = 0.87, SHADE_LUM = 0.006; // ivory #F7F2E8 and midnight #0C141A, relative luminance
 const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-function measure(file, len, pre = '') {
+function measure(file, len, pre = '', box = ADAPT_BOX) {
   // worst sampled frame decides (one bright second is enough to fail the text), at 1/4 resolution so small lights count
-  const [x, y, w, h] = ADAPT_BOX, sw = 230, shh = Math.round(h * sw / w), N = 12;
+  const [x, y, w, h] = box, sw = 230, shh = Math.round(h * sw / w), N = 12;
   const buf = execSync(`ffmpeg -nostdin -loglevel error -i "${file}" -vf "${pre}fps=${(N / len).toFixed(4)},crop=${w}:${h}:${x}:${y},scale=${sw}:${shh}" -f rawvideo -pix_fmt rgb24 -`, { maxBuffer: 256 << 20, shell: '/bin/bash' });
   const fsz = sw * shh * 3, frames = [];
   for (let o = 0; o + fsz <= buf.length; o += fsz) {
@@ -147,11 +149,13 @@ for (const [i, p] of pieces.entries()) {
         if (ml.p90 <= limit * 1.6 || g === 1.07) { m = ml; lift = g; break; }
       }
     }
-    const need = m.p90 > limit ? (m.p90 - limit) / (m.p90 - SHADE_LUM) : 0;
+    const needOf = (p) => (p > limit ? (p - limit) / (p - SHADE_LUM) : 0);
+    let need = needOf(m.p90);
+    if (ADAPT_BOX2) { const m2 = measure(seg, len, lift ? `eq=gamma=${lift},` : '', ADAPT_BOX2); m.p90ref = m2.p90; need = Math.max(need, needOf(m2.p90)); }
     const a = Math.min(ADAPT_MAX, Math.max(ADAPT_MIN, need));
     const shaded = path.join(work, `segA_${i}.mp4`);
     ff(`-i "${seg}" -loop 1 -i "${shadePng()}" -filter_complex "[0:v]${lift ? `eq=gamma=${lift}:saturation=1.04` : 'null'}[b];[1:v]format=rgba,colorchannelmixer=aa=${a.toFixed(3)}[s];[b][s]overlay=shortest=1,format=yuv420p" -t ${len.toFixed(3)} -c:v libx264 -crf 17 -preset veryfast "${shaded}"`);
-    adaptLog.push({ shot: i, what: s._what, lift, p90: +m.p90.toFixed(4), median: +m.median.toFixed(4), shade: +a.toFixed(3), contrastBefore: +((TEXT_LUM + 0.05) / (m.p90 + 0.05)).toFixed(2) });
+    adaptLog.push({ shot: i, what: s._what, lift, p90: +m.p90.toFixed(4), p90ref: m.p90ref !== undefined ? +m.p90ref.toFixed(4) : null, median: +m.median.toFixed(4), shade: +a.toFixed(3), contrastBefore: +((TEXT_LUM + 0.05) / (m.p90 + 0.05)).toFixed(2) });
     console.log(`adaptive shot ${i}: p90 ${m.p90.toFixed(3)} -> shade ${a.toFixed(2)}`);
     segs.push(shaded);
   } else segs.push(seg);
