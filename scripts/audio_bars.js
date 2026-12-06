@@ -7,7 +7,7 @@
 //   1 mirrored bars   2 bars from a baseline   3 smooth wave   4 fine mirrored bars
 const DEFAULT = '3'; // owner's pick, 2026-10-13: smooth wave
 const X = 140, Y = 1256;
-const GOLD = '0xF0CB6E';
+const GOLD = process.env.BARS_COLOR || '0xF0CB6E'; // BARS_COLOR: design lab only; unset = production gold
 const gaps = (period, gap) => `geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lt(mod(X,${period}),${gap}),0,alpha(X,Y))'`;
 const eq = (bins, h) => `aformat=channel_layouts=mono,aresample=8000,volume=9,showfreqs=s=${bins}x${h}:mode=bar:ascale=cbrt:fscale=log:win_size=1024:colors=${GOLD}:averaging=3,scale=800:${h}:flags=neighbor,format=rgba`;
 const STYLES = {

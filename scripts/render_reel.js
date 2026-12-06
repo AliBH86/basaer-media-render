@@ -12,6 +12,10 @@ const { audioBarsLines } = require('./audio_bars');
 const { ctaPillPageHtml } = require('./yt_cta');
 
 const REPO_ROOT = path.join(__dirname, '..');
+// DESIGN LAB (Phase 2, 2026-12-06): DESIGN_THEME=<sakina|nur|athar> draws the overlays with a candidate identity from
+// design/themes/ and applies that theme's footage/wave settings. Unset (production) = this file's own template, unchanged.
+const THEME = process.env.DESIGN_THEME ? require(path.join(REPO_ROOT, 'design', 'themes', process.env.DESIGN_THEME + '.js')) : null;
+if (THEME) for (const [k, v] of Object.entries(THEME.env || {})) if (process.env[k] === undefined) process.env[k] = v;
 const CHROME = process.env.CHROME_BIN || 'google-chrome';
 const W = 1080, H = 1920, FPS = 30;
 const TOTAL_BUDGET_SEC = Number(process.env.TOTAL_BUDGET_SEC || 180); // Khatm Reels (up to 90 s) get a larger budget via env
@@ -172,7 +176,7 @@ function renderOverlayPng(html, outPath) {
   // --virtual-time-budget as a small safety margin and the shared --user-data-dir since
   // reusing one Chrome profile across the ~15 invocations is still a bit faster to launch.
   if (!chromeUserDataDir) chromeUserDataDir = fs.mkdtempSync('/tmp/chrome-profile-');
-  sh(`"${CHROME}" --headless --disable-gpu --disable-software-rasterizer --hide-scrollbars --default-background-color=00000000 --window-size=${W},${H} --user-data-dir="${chromeUserDataDir}" --virtual-time-budget=1200 --screenshot="${outPath}" "file://${htmlPath}" 2>&1 | tail -3`);
+  sh(`"${CHROME}" --headless --disable-gpu --disable-software-rasterizer --hide-scrollbars --default-background-color=00000000 --window-size=${W},${H} --user-data-dir="${chromeUserDataDir}" --virtual-time-budget=${THEME ? 3000 : 1200} --screenshot="${outPath}" "file://${htmlPath}" 2>&1 | tail -3`);
 }
 
 // Mean/max volume (dB) of a time window of an audio/video file, via ffmpeg volumedetect.
@@ -600,7 +604,7 @@ async function main() {
   console.log('Pages:', JSON.stringify(timeline.ayahs.map((a) => ({ ayah: a.number, pages: a.pages, english: a.showTranslation }))));
 
   overlaySpecs.forEach((spec, i) => {
-    const html = buildOverlayHtml({
+    const html = (THEME ? (args) => THEME.overlay({ ...args, partNo: process.env.PART_NO || '' }) : buildOverlayHtml)({
       surahNameArabic: timeline.surahNameArabic,
       surahNameEnglish: timeline.surahNameEnglish,
       reciterNameEnglish: reciterName,
@@ -657,7 +661,7 @@ async function main() {
   // Audio bars of the recitation under the @handle, on to the end (scripts/audio_bars.js; owner, 2026-10-13).
   // WAVE=0 turns them off.
   if (process.env.WAVE !== '0') {
-    filterLines.push(...audioBarsLines(audioInputIdx, prev, 'vout'));
+    filterLines.push(...audioBarsLines(audioInputIdx, prev, 'vout', Number(process.env.BARS_Y) || undefined));
   } else {
     filterLines.push(`[${prev}]null[vout]`);
   }
@@ -715,6 +719,31 @@ async function main() {
   console.log('Audio envelope (peak dBFS per 20 ms):', JSON.stringify(envelope));
   console.log('Audio levels (final file):', JSON.stringify(audioLevels));
   console.log('Audio levels (source around the cut):', JSON.stringify(sourceLevels));
+
+  // DESIGN LAB QA (DESIGN_QA=1): per distinct screen, the in-page record (fonts, safe zone, overflow); contrast of the
+  // text colour against the real moving background; word-timing figures. Writes out/design_qa.json; never fails a render.
+  if (process.env.DESIGN_QA === '1') {
+    try {
+      const qa = require(path.join(REPO_ROOT, 'design', 'qa.js'));
+      const firstOf = new Map();
+      overlaySpecs.forEach((s, i) => { const k = JSON.stringify(s.screen); if (!firstOf.has(k)) firstOf.set(k, i); });
+      const screens = [...firstOf.entries()].map(([k, i]) => ({ screen: JSON.parse(k), overlay: i, ...(THEME ? qa.dumpQa(overlaySpecs[i].pngPath.replace(/\.png$/, '.html')) : {}) }));
+      let best = null;
+      for (const r of screens) {
+        const b = r.boxes && r.boxes.arabic; if (!b) continue;
+        const t = r.boxes.translation;
+        const u = t ? [Math.min(b[0], t[0]), b[1], Math.max(b[0] + b[2], t[0] + t[2]) - Math.min(b[0], t[0]), t[1] + t[3] - b[1]] : b;
+        if (!best || u[2] * u[3] > best.box[2] * best.box[3]) best = { box: u, overlay: r.overlay };
+      }
+      if (!THEME) best = { box: [108, 556, 864, 604], overlay: firstOf.values().next().value }; // production template text area
+      const contrastRes = best ? qa.contrast(bgPath, overlaySpecs[best.overlay].pngPath.replace(/\.png$/, '.html'), best.box, THEME ? THEME.textColor : '#F2ECE1', THEME ? THEME.darkText : false, workDir) : null;
+      const words = overlaySpecs.filter((s) => s.highlightIndex >= 0 && s.screen && s.screen.kind !== undefined).slice(0, timeline.ayahs.reduce((n, a) => n + a.wordTimings.length, 0) + (timeline.bismillah && timeline.bismillah.wordTimings ? timeline.bismillah.wordTimings.length : 0));
+      const durs = words.map((s) => s.endSec - s.startSec);
+      const timing = { highlightedWords: words.length, shortestWordSec: durs.length ? +Math.min(...durs).toFixed(3) : null, wordsUnder2Frames: durs.filter((d) => d < 2 / FPS).length, frameStepMs: Math.round(1000 / FPS), voiceOnset: onsetInfo, source: 'Quran.com word segments (same timing engine as production)' };
+      fs.writeFileSync(path.join(outDir, 'design_qa.json'), JSON.stringify({ theme: THEME ? THEME.id : 'current', screens, contrast: contrastRes, timing }, null, 2));
+      console.log('Design QA:', JSON.stringify({ screens: screens.length, fallback: screens.reduce((n, r) => n + ((r.fallback || []).length), 0), outside: screens.reduce((n, r) => n + ((r.outside || []).length), 0), overflow: screens.reduce((n, r) => n + ((r.overflow || []).length), 0), contrast: contrastRes && contrastRes.worstRatio, timing }));
+    } catch (e) { console.error('Design QA failed (render kept):', e.message); }
+  }
 
   const fileBytes = fs.statSync(outPath).size;
   fs.writeFileSync(path.join(outDir, 'timeline.json'), JSON.stringify(timeline, null, 2));

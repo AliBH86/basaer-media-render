@@ -22,7 +22,10 @@ const ENERGETIC = process.env.FOOTAGE_STYLE === 'energetic';
 const WARM = process.env.FOOTAGE_STYLE === 'warm';
 const W = 1080, H = 1920, FPS = 30, XF = ENERGETIC ? 0.35 : 0.6, MAX_SHOT = Number(process.env.FOOTAGE_MAX_SHOT) || (ENERGETIC ? 3.4 : WARM ? 5 : 6.5); // FOOTAGE_MAX_SHOT: calmer, longer shots for a slow item
 const CHROME = process.env.CHROME_BIN || 'google-chrome';
-const cfg = { scrim: 1.15 };
+// FOOTAGE_SCRIM / FOOTAGE_GRADE (design lab only, 2026-12-06): scrim strength (0 = none) and an extra ffmpeg grade.
+// Unset = the production look, unchanged.
+const cfg = { scrim: process.env.FOOTAGE_SCRIM !== undefined && process.env.FOOTAGE_SCRIM !== '' ? Number(process.env.FOOTAGE_SCRIM) : 1.15 };
+const GRADE = process.env.FOOTAGE_GRADE ? ',' + process.env.FOOTAGE_GRADE : '';
 const tl = JSON.parse(fs.readFileSync(tlPath, 'utf8'));
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'cine-bg-'));
 const sh = (cmd) => { console.log('+ ' + cmd.slice(0, 240)); return execSync(cmd, { stdio: ['ignore', 'pipe', 'inherit'], shell: '/bin/bash' }).toString(); };
@@ -93,7 +96,7 @@ for (const [i, p] of pieces.entries()) {
     : WARM
     ? `scale=w='trunc(${W}*${zw}/2)*2':h=-2:eval=frame,crop=${W}:${H}:(iw-${W})/2:(ih-${H})/2,eq=brightness=0.02:saturation=1.1:contrast=1.04,colorbalance=rs=0.05:gs=0.015:bs=-0.05:rm=0.04:bm=-0.03`
     : `scale=-2:${H + 110},crop=${W}:${H}:x='(iw-${W})/2+${drift}*(t/${len.toFixed(3)}-0.5)':y='(ih-${H})/2+24*(t/${len.toFixed(3)}-0.5)'`;
-  ff(`-ss ${s.at || 0} -i "${src}" -an -vf "setpts=${slow.toFixed(4)}*PTS,${move},fps=${FPS},format=yuv420p,setsar=1" ` +
+  ff(`-ss ${s.at || 0} -i "${src}" -an -vf "setpts=${slow.toFixed(4)}*PTS,${move}${GRADE},fps=${FPS},format=yuv420p,setsar=1" ` +
     `-t ${len.toFixed(3)} -c:v libx264 -crf 17 -preset veryfast "${seg}"`);
   segs.push(seg);
   console.log(`shot ${i}: ${s._what} ${len.toFixed(2)}s${slow > 1 ? ` (slowed x${slow.toFixed(2)})` : ''}`);
@@ -101,7 +104,7 @@ for (const [i, p] of pieces.entries()) {
 
 // 3. scrim behind the text area (same gradient as the 9 s cinematic tests)
 const scrimHtml = path.join(work, 'scrim.html'), scrim = path.join(work, 'scrim.png');
-const k = (cfg.scrim || 1) * (ENERGETIC ? 0.72 : 1), al = (x) => Math.min(0.92, x * k).toFixed(2);
+const k = cfg.scrim * (ENERGETIC ? 0.72 : 1), al = (x) => Math.min(0.92, x * k).toFixed(2);
 fs.writeFileSync(scrimHtml, `<html><body style="margin:0;width:${W}px;height:${H}px;background:linear-gradient(180deg,
   rgba(11,31,42,${al(0.20)}) 0px, rgba(11,31,42,${al(0.38)}) 280px, rgba(11,31,42,${al(0.55)}) 560px, rgba(11,31,42,${al(0.55)}) 1180px,
   rgba(11,31,42,${al(0.18)}) 1420px, rgba(11,31,42,0.0) 1650px, rgba(11,31,42,${al(0.35)}) 1920px)"></body></html>`);
