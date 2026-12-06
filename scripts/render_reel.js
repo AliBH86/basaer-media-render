@@ -737,6 +737,8 @@ async function main() {
       }
       if (!THEME) best = { box: [108, 556, 864, 604], overlay: firstOf.values().next().value }; // production template text area
       const contrastRes = best ? qa.contrast(bgPath, overlaySpecs[best.overlay].pngPath.replace(/\.png$/, '.html'), best.box, THEME ? THEME.textColor : '#F2ECE1', THEME ? THEME.darkText : false, workDir) : null;
+      // 2B: the supporting lines (reference, reciter) are measured too, every second, when the theme declares their box
+      if (contrastRes && THEME && THEME.supportBox) contrastRes.support = qa.contrast(bgPath, overlaySpecs[best.overlay].pngPath.replace(/\.png$/, '.html'), THEME.supportBox, THEME.textColor, THEME.darkText, workDir);
       const words = overlaySpecs.filter((s) => s.highlightIndex >= 0 && s.screen && s.screen.kind !== undefined).slice(0, timeline.ayahs.reduce((n, a) => n + a.wordTimings.length, 0) + (timeline.bismillah && timeline.bismillah.wordTimings ? timeline.bismillah.wordTimings.length : 0));
       const durs = words.map((s) => s.endSec - s.startSec);
       const timing = { highlightedWords: words.length, shortestWordSec: durs.length ? +Math.min(...durs).toFixed(3) : null, wordsUnder2Frames: durs.filter((d) => d < 2 / FPS).length, frameStepMs: Math.round(1000 / FPS), voiceOnset: onsetInfo, source: 'Quran.com word segments (same timing engine as production)' };
