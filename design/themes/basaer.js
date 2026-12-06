@@ -47,8 +47,8 @@ function overlay(a) {
   const ayahAr = ayahs ? (ayahs.includes('-') ? 'الآيات ' : 'الآية ') + ayahs.split('-').map(ar).join('–') : '';
   const css = `${markCss}
 .vig{position:absolute;inset:0;background:${vignette};}
-.shade{position:absolute;left:0;right:0;top:420px;height:880px;background:radial-gradient(78% 50% at 50% 50%, rgba(12,20,26,.56) 0%, rgba(12,20,26,.44) 58%, rgba(12,20,26,0) 100%);}
-.top{position:absolute;top:290px;left:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;${shadow};}
+.shade{position:absolute;left:0;right:0;top:420px;height:880px;background:radial-gradient(84% 52% at 50% 50%, rgba(12,20,26,.73) 0%, rgba(12,20,26,.62) 60%, rgba(12,20,26,0) 100%);}
+.top{position:absolute;top:300px;left:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;${shadow};}
 .series{font-family:'PlexAr';font-size:26px;color:${C.ltSoft};direction:rtl;}
 .content{position:absolute;top:448px;left:80px;width:920px;height:668px;display:flex;flex-direction:column;justify-content:center;align-items:center;}
 .arabic{font-family:'Q';direction:rtl;text-align:center;line-height:1.9;}
@@ -66,7 +66,7 @@ function overlay(a) {
   <div class="translation" id="translation">${a.translation}</div>
 </div>
 <div class="ref">سورة ${esc(a.surahNameArabic)}${ayahAr ? RH + ayahAr : ''}${a.sajdah ? RH + '۩ آية سجدة' : ''}</div>
-<div class="ref2">${esc(a.surahNameEnglish)}${ref ? ' ' + esc(ref) : ''} · ${esc(a.reciterNameEnglish)} · ${esc(a.reciterNameArabic)}</div>
+<div class="ref2">${esc(a.surahNameEnglish)}${ref ? ' ' + esc(ref) : ''} · ${esc(a.reciterNameEnglish)} · <span style="font-family:'PlexAr'">${esc(a.reciterNameArabic)}</span></div>
 <div class="bar"><i></i><b></b></div>`;
   return page({ families: FAM, css, body, safe: REEL_SAFE, fit: { arMax: 116, arMin: 44, arW: 920, arH: 470, enMax: 40, enMin: 30, avail: 668, gap: 30 } });
 }
@@ -118,9 +118,9 @@ body{background:${C.ivory};color:${C.ink};}
 .cal-t{background:${C.em};color:${C.lt};font-family:'PlexAr';font-weight:500;font-size:24px;line-height:1.35;padding:16px 22px 4px;min-height:96px;display:flex;align-items:center;}
 .en .cal-t{font-size:24px;}
 .cal-h{background:${C.em};color:${C.goldL};font-family:'PlexAr';font-size:23px;padding:0 22px 16px;margin-bottom:6px;}
-.row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid ${C.rule};padding:17px 8px 15px;}
-.nm{font-family:'PlexAr';font-weight:500;font-size:35px;display:flex;align-items:center;gap:12px;}
-.tm{font-family:'PlexAr';font-weight:500;font-size:60px;line-height:1.05;font-variant-numeric:tabular-nums lining-nums;direction:ltr;}
+.row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid ${C.rule};padding:34px 8px 30px;}
+.nm{font-family:'PlexAr';font-weight:500;font-size:37px;display:flex;align-items:center;gap:12px;}
+.tm{font-family:'PlexAr';font-weight:500;font-size:64px;line-height:1.05;font-variant-numeric:tabular-nums lining-nums;direction:ltr;}
 .sfx{font-family:'PlexAr';font-size:22px;color:${C.inkSoft};margin-left:6px;}
 .row.df .nm::after{content:'';width:12px;height:12px;background:${C.gold};transform:rotate(45deg);}
 .row.df .tm{color:${C.em};}
@@ -131,7 +131,7 @@ body{background:${C.ivory};color:${C.ink};}
 .en .title{font-family:'Newsreader';font-weight:500;}
 .sub{font-family:'PlexAr';font-size:24px;color:${C.em};margin-top:6px;}
 .tbl{margin-top:22px;}
-.tr{display:grid;grid-template-columns:196px repeat(6,1fr);align-items:center;border-bottom:1px solid ${C.rule};padding:11px 0 9px;}
+.tr{display:grid;grid-template-columns:196px repeat(6,1fr);align-items:center;border-bottom:1px solid ${C.rule};padding:27px 0 25px;}
 .tr.th{background:${C.em};border:0;padding:12px 0;}
 .th .c{font-family:'PlexAr';font-weight:500;font-size:22px;text-align:center;color:${C.lt};}
 .th .c.d{text-align:start;padding-inline-start:14px;}
@@ -142,7 +142,7 @@ body{background:${C.ivory};color:${C.ink};}
 .c.d span.oc{color:#8A6A2C;font-size:17px;}
 .pw.en .tr{grid-template-columns:250px repeat(6,1fr);}
 .pw.en .c.d span{font-size:17px;}
-.c.t{font-family:'PlexAr';font-weight:500;font-size:37px;text-align:center;font-variant-numeric:tabular-nums lining-nums;direction:ltr;line-height:1.05;}
+.c.t{font-family:'PlexAr';font-weight:500;font-size:40px;text-align:center;font-variant-numeric:tabular-nums lining-nums;direction:ltr;line-height:1.05;}
 .c.t small{display:block;font-size:16px;color:${C.inkSoft};font-weight:400;}
 .c.t.hl{color:${C.em};}
 .tr.fri{background:rgba(181,154,95,.13);}`;
@@ -173,7 +173,7 @@ body{background:${C.ivory};color:${C.ink};}
 }
 
 function story(d) {
-  if (d.kind === 'prayer') return dailyHtml(d, `.pd{inset:300px 64px 270px;} .cals{margin-top:48px;} .row{padding:25px 8px 22px;} .tm{font-size:66px;} .nm{font-size:38px;} .date{font-size:64px;}`, [40, 250, 1040, 1670]);
+  if (d.kind === 'prayer') return dailyHtml(d, `.pd{inset:300px 64px 270px;} .cals{margin-top:48px;} .row{padding:33px 8px 29px;} .tm{font-size:66px;} .nm{font-size:38px;} .date{font-size:64px;}`, [40, 250, 1040, 1670]);
   const css = `${markCss}${epCss}
 body{background:${C.mid} url(${d.bg}) center/cover;}
 .grade{position:absolute;inset:0;background:rgba(12,20,26,.30);}
