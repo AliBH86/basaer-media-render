@@ -110,7 +110,7 @@ function shadePng(box, kind) {
   const [x, y, w, h] = box, f = path.join(work, `shade_${kind}.html`), png = path.join(work, `shade_${kind}.png`);
   const bg = kind === 'band'
     ? `linear-gradient(180deg, rgba(12,20,26,0) ${y - 170}px, rgba(12,20,26,.92) ${y - 20}px, rgba(12,20,26,1) ${y + 80}px, rgba(12,20,26,1) ${y + h - 40}px, rgba(12,20,26,.9) ${y + h + 10}px, rgba(12,20,26,0) ${y + h + 120}px)`
-    : `radial-gradient(${Math.round(w * 0.72)}px ${Math.round(h * 1.05)}px at ${x + w / 2}px ${y + h / 2}px, rgba(12,20,26,1) 0%, rgba(12,20,26,.9) 55%, rgba(12,20,26,0) 100%)`;
+    : `linear-gradient(180deg, rgba(12,20,26,0) ${y - 70}px, rgba(12,20,26,1) ${y}px, rgba(12,20,26,1) ${y + h}px, rgba(12,20,26,0) ${y + h + 70}px);-webkit-mask-image:linear-gradient(90deg, transparent ${Math.max(0, x - 110)}px, #000 ${x}px, #000 ${x + w}px, transparent ${x + w + 110}px)`;
   fs.writeFileSync(f, `<html><body style="margin:0;width:${W}px;height:${H}px;background:transparent"><div style="position:absolute;inset:0;background:${bg}"></div></body></html>`);
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'chrome-'));
   sh(`"${CHROME}" --headless --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=${W},${H} --user-data-dir="${prof}" --screenshot="${png}" "file://${f}" 2>&1 | tail -1`);
@@ -158,7 +158,7 @@ for (const [i, p] of pieces.entries()) {
     const a = Math.min(ADAPT_MAX, Math.max(ADAPT_MIN, needOf(m.p90)));
     // reference strip: only what the band does not already give (conservative: the strip's own need when it is higher)
     let a2 = 0;
-    if (ADAPT_BOX2) { const m2 = measure(seg, len, lift ? `eq=gamma=${lift},` : '', ADAPT_BOX2, 0.97); m.p90ref = m2.p90; const n2 = needOf(m2.p90); if (n2 > a) a2 = Math.min(ADAPT_MAX, n2); }
+    if (ADAPT_BOX2) { const m2 = measure(seg, len, lift ? `eq=gamma=${lift},` : '', ADAPT_BOX2, 0.97); m.p90ref = m2.p90; const n2 = needOf(m2.p90); if (n2 > a) a2 = Math.min(0.9, n2); }
     const shaded = path.join(work, `segA_${i}.mp4`);
     const strip = a2 > 0 ? ` -loop 1 -i "${shadePng(ADAPT_BOX2, 'ref')}"` : '';
     const fc = `[0:v]${lift ? `eq=gamma=${lift}:saturation=1.04` : 'null'}[b];[1:v]format=rgba,colorchannelmixer=aa=${a.toFixed(3)}[s];[b][s]overlay=shortest=1[c]` +
