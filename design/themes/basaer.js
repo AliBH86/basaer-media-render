@@ -197,11 +197,14 @@ const AVATARS = {
   'avatar-emerald': { bg: C.em, tone: 'lt', note: 'Ivory wordmark on emerald, gold nuqta' },
   'avatar-ivory': { bg: C.ivory, tone: 'em', note: 'Emerald wordmark on ivory, gold nuqta' },
   'avatar-midnight': { bg: C.mid, tone: 'lt', note: 'Ivory wordmark on midnight, gold nuqta' },
+  'avatar-emerald-ring': { bg: C.em, tone: 'lt', ring: true, note: 'Emerald, with a fine gold ring inside the circular crop' },
 };
 function avatar(key = 'avatar-emerald') {
   const v = AVATARS[key];
-  const css = `${markCss} body{background:${v.bg};display:flex;align-items:center;justify-content:center;} .wm{transform:translateY(-4%);}`;
-  return page({ families: FAM, css, body: mark(330, v.tone), width: 1080, height: 1080 });
+  // wordmark sized to ~76% of the circle so it still reads at 32 px (tested at 320/150/110/56/32/22 px)
+  const css = `${markCss} body{background:${v.bg};display:flex;align-items:center;justify-content:center;} .wm{transform:translateY(-4%);}
+.ring{position:absolute;left:64px;top:64px;width:952px;height:952px;border-radius:50%;border:5px solid ${C.gold};opacity:.85;}`;
+  return page({ families: FAM, css, body: (v.ring ? '<div class="ring"></div>' : '') + mark(v.ring ? 380 : 410, v.tone), width: 1080, height: 1080 });
 }
 
 module.exports = {
