@@ -52,14 +52,14 @@ ${a.sajdah ? '<div class="sj"><span>۩ آية سجدة</span></div>' : ''}
   return page({ families: FAM, css, body, safe: REEL_SAFE, fit: { arMax: 120, arMin: 44, arW: 870, arH: 560, enMax: 38, enMin: 26, avail: 700, gap: 30 } });
 }
 
-const duo = (url) => `background:${C.emD} url(${url}) center/cover;filter:grayscale(1) contrast(1.15) brightness(.95);`;
+const duo = (url) => `background:${C.emD} url(${url}) center/cover;filter:grayscale(1) contrast(1.1) brightness(1.25);`;
 
 function cover(d) {
   const short = d.words && d.words.length;
   const css = `${markCss}
 body{background:${C.em};}
 .img{position:absolute;left:0;right:0;top:1060px;bottom:0;${duo(d.bg)}}
-.tint{position:absolute;left:0;right:0;top:1060px;bottom:0;background:${C.em};mix-blend-mode:multiply;opacity:.85;}
+.tint{position:absolute;left:0;right:0;top:1060px;bottom:0;background:${C.em};mix-blend-mode:multiply;opacity:.62;}
 .tint2{position:absolute;left:0;right:0;top:1060px;bottom:0;background:${C.saf};mix-blend-mode:screen;opacity:.10;}
 .mk{position:absolute;top:300px;right:65px;}
 .kick{position:absolute;top:318px;left:65px;font-family:'NotoKufi';font-weight:600;font-size:30px;color:${C.boneDim};}
@@ -67,8 +67,8 @@ body{background:${C.em};}
 .sur{position:absolute;top:800px;right:65px;left:65px;direction:rtl;font-family:'NotoKufi';font-weight:800;font-size:96px;line-height:1.15;color:${C.bone};}
 .rng{position:absolute;top:935px;right:65px;direction:rtl;font-family:'NotoKufi';font-weight:500;font-size:44px;color:${C.boneDim};}
 .strip{position:absolute;top:1520px;left:65px;background:${C.bone};color:${C.ink};font-family:'Inter';font-weight:700;font-size:32px;padding:14px 24px;}
-.content{position:absolute;top:420px;left:65px;width:950px;height:520px;display:flex;align-items:center;}
-.arabic{font-family:'Q';font-size:84px;line-height:1.8;color:${C.bone};direction:rtl;text-align:right;width:100%;}`;
+.content{position:absolute;top:410px;left:65px;width:950px;height:370px;display:flex;align-items:flex-start;}
+.arabic{font-family:'Q';font-size:70px;line-height:1.8;color:${C.bone};direction:rtl;text-align:right;width:100%;}`;
   const rng = d.from === d.to ? `الآية ${ar(d.from)}` : `الآيات ${ar(d.from)}–${ar(d.to)}`;
   const body = `<div class="img"></div><div class="tint"></div><div class="tint2"></div>
 <div class="mk">${mark(50, true)}</div><div class="kick">${d.partNo ? 'ختمة بصائر' : 'تلاوة'}</div>
@@ -117,7 +117,9 @@ body{background:${C.em};color:${C.bone};}
 .th .c.d{text-align:start;}
 .c.d b{display:block;font-family:'NotoKufi';font-weight:700;font-size:27px;line-height:1.2;}
 .en .c.d b{font-family:'Inter';}
-.c.d span{font-family:'Inter';font-size:19px;color:${C.boneDim};}
+.pw:not(.en) .c.d span{font-family:'NotoKufi' !important;}
+.c.d span.hj{display:block;opacity:.85;}
+.c.d span{display:block;font-family:'Inter';font-size:19px;color:${C.boneDim};}
 .c.t{font-family:'Inter';font-weight:700;font-size:32px;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:-.5px;}
 .c.t small{display:block;font-family:'NotoKufi';font-weight:500;font-size:15px;color:${C.boneDim};line-height:1.1;letter-spacing:0;}
 .en .c.t small{font-family:'Inter';}
@@ -149,7 +151,7 @@ function story(d) {
   const css = `${markCss}
 body{background:${C.em};}
 .img{position:absolute;left:0;right:0;top:980px;bottom:0;${duo(d.bg)}}
-.tint{position:absolute;left:0;right:0;top:980px;bottom:0;background:${C.em};mix-blend-mode:multiply;opacity:.85;}
+.tint{position:absolute;left:0;right:0;top:980px;bottom:0;background:${C.em};mix-blend-mode:multiply;opacity:.62;}
 .mk{position:absolute;top:280px;right:66px;}
 .lab{position:absolute;top:410px;right:66px;background:${C.saf};color:${C.ink};font-family:'NotoKufi';font-weight:700;font-size:30px;padding:4px 16px;}
 .num{position:absolute;top:500px;right:60px;font-family:'NotoKufi';font-weight:900;font-size:260px;line-height:1;color:${C.saf};}

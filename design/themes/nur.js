@@ -24,17 +24,17 @@ function overlay(a) {
   const ayahAr = ref ? ar(ref.split(' ')[0].split(':')[1] || '') : '';
   const css = `${markCss}
 .vig{position:absolute;inset:0;background:${vignette};}
-.shade{position:absolute;left:0;right:0;top:470px;height:760px;background:radial-gradient(90% 60% at 50% 50%, rgba(7,9,11,.42), rgba(7,9,11,0) 75%);}
+.shade{position:absolute;left:0;right:0;top:400px;height:900px;background:radial-gradient(85% 55% at 50% 50%, rgba(7,9,11,.66) 0%, rgba(7,9,11,.58) 55%, rgba(7,9,11,0) 100%);}
 .mk{position:absolute;top:292px;left:0;width:100%;display:flex;justify-content:center;}
 .content{position:absolute;top:520px;left:90px;width:900px;height:600px;display:flex;flex-direction:column;justify-content:center;align-items:center;}
 .arabic{font-family:'Q';direction:rtl;text-align:center;line-height:1.95;}
 .translation{font-family:'Cormorant';font-style:italic;font-weight:500;color:${C.dim};text-align:center;line-height:1.32;margin-top:34px;max-width:820px;text-shadow:0 2px 12px rgba(0,0,0,.7);}
-.ref{position:absolute;top:1140px;left:0;width:100%;text-align:center;font-family:'Amiri';font-size:30px;color:${C.dim};direction:rtl;}
+.ref{position:absolute;top:1136px;text-shadow:0 1px 10px rgba(0,0,0,.8);left:0;width:100%;text-align:center;font-family:'Amiri';font-size:30px;color:${C.dim};direction:rtl;}
 .ref b{font-weight:400;color:${C.ember};}
-.ref2{position:absolute;top:1192px;left:0;width:100%;text-align:center;font-family:'Cormorant';font-weight:500;font-size:25px;letter-spacing:2px;color:rgba(251,243,228,.55);}`;
+.ref2{position:absolute;top:1190px;left:0;width:100%;text-align:center;font-family:'Cormorant';font-weight:600;font-size:26px;letter-spacing:1px;color:rgba(251,243,228,.72);text-shadow:0 1px 10px rgba(0,0,0,.8);}`;
   const body = `
 <div class="vig"></div><div class="shade"></div>
-<div class="mk">${mark(50)}</div>
+<div class="mk">${mark(62)}</div>
 <div class="content" data-qa-box="content">
   <div class="arabic" id="arabic">${spans}</div>
   <div class="translation" id="translation">${a.translation}</div>
@@ -103,7 +103,9 @@ body{background:radial-gradient(110% 80% at 50% 0%, #1A1712 0%, ${C.night} 70%);
 .th .c.d{text-align:start;}
 .c.d b{display:block;font-family:'Amiri';font-weight:400;font-size:30px;line-height:1.1;}
 .en .c.d b{font-family:'Cormorant';font-weight:600;}
-.c.d span{font-family:'Cormorant';font-size:22px;color:${C.dim};}
+.pw:not(.en) .c.d span{font-family:'Amiri' !important;}
+.c.d span.hj{display:block;opacity:.85;}
+.c.d span{display:block;font-family:'Cormorant';font-size:22px;color:${C.dim};}
 .c.t{font-family:'Cormorant';font-weight:600;font-size:36px;text-align:center;direction:ltr;font-variant-numeric:lining-nums;}
 .c.t small{display:block;font-family:'Amiri';font-size:17px;color:${C.dim};line-height:1;}
 .en .c.t small{font-family:'Cormorant';font-size:19px;}
@@ -124,7 +126,7 @@ body{background:radial-gradient(100% 70% at 50% 40%, #241D14 0%, ${C.night} 72%)
 .arabic .end{color:${C.ember};}
 .translation{font-family:'Cormorant';font-style:italic;font-weight:500;color:${C.dim};text-align:center;line-height:1.35;margin-top:30px;}
 .ref{position:absolute;bottom:0;left:0;right:0;text-align:center;font-family:'Amiri';font-size:28px;color:${C.dim};direction:rtl;}`;
-  return page({ families: FAM, css, body: verseCardBody(d, mark(34), `${esc(d.refAr)} · <span style="font-family:'Cormorant';font-style:italic">${esc(d.refEn)}</span>`), width: 1080, height: 1350, fit: { arMax: 100, arMin: 40, arW: 900, arH: 620, enMax: 40, enMin: 28, avail: 800, gap: 30 } });
+  return page({ families: FAM, css, body: verseCardBody(d, mark(34), `${esc(d.refAr)} · <span style="font-family:'Cormorant';font-style:italic">${esc(d.refEn)}</span>`), width: 1080, height: 1350, fit: { arMax: 100, arMin: 40, arW: 920, arH: 620, enMax: 40, enMin: 28, avail: 800, gap: 30 } });
 }
 
 function story(d) {
@@ -152,6 +154,6 @@ function avatar() {
 
 module.exports = {
   id: 'nur', nameAr: 'نور', nameEn: 'Nur', textColor: C.light, darkText: false,
-  env: { WAVE: '0', FOOTAGE_SCRIM: '0', FOOTAGE_GRADE: 'eq=brightness=-0.07:contrast=1.08:saturation=0.78,colorbalance=rs=0.05:gs=0.01:bs=-0.06:rh=0.03:bh=-0.04' },
+  env: { WAVE: '0', FOOTAGE_SCRIM: '0', FOOTAGE_GRADE: 'eq=brightness=-0.13:contrast=1.1:saturation=0.75,colorbalance=rs=0.05:gs=0.01:bs=-0.06:rh=0.03:bh=-0.04' },
   overlay, cover, prayerDaily, prayerWeekly, verseCard, story, avatar,
 };

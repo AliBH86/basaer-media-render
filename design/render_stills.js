@@ -107,7 +107,7 @@ async function verse(key) {
     lang: L, kind: L === 'ar' ? 'مواقيت الأسبوع' : 'This week', hlMaghrib: true,
     title: TITLE[L].shia, sub: L === 'ar' ? `السبت 5 – الجمعة 11 ديسمبر 2026 · ${week[0].hijriDay} ${sources.MONTHS[week[0].hijriMonth].ar} – ${week[6].hijriDay} ${sources.MONTHS[week[6].hijriMonth].ar} 1448` : `Saturday 5 – Friday 11 December 2026 · ${week[0].hijriDay} ${sources.MONTHS[week[0].hijriMonth].en} – ${week[6].hijriDay} ${sources.MONTHS[week[6].hijriMonth].en} 1448`,
     heads: NAMES[L],
-    days: week.map((x) => ({ name: sources.prayerWeekly.WD[L][x.wd], date: L === 'ar' ? `${x.g} ديسمبر · ${x.hijriDay} ${sources.MONTHS[x.hijriMonth].ar}` : `${x.g} Dec · ${x.hijriDay} ${x.hijriMonth === 6 ? 'Jumada II' : 'Rajab'}`, fri: x.wd === 5, times: KEYS.map((k) => f12(x.t[k], L === 'ar')) })),
+    days: week.map((x) => ({ name: sources.prayerWeekly.WD[L][x.wd], date: L === 'ar' ? `${x.g} ديسمبر` : `${x.g} December`, hijri: `${x.hijriDay} ${L === 'ar' ? sources.MONTHS[x.hijriMonth].ar : sources.MONTHS[x.hijriMonth].en}`, fri: x.wd === 5, times: KEYS.map((k) => f12(x.t[k], L === 'ar')) })),
     src: L === 'ar' ? 'المصدر: تقويم الهادي (حساب جعفري)' : 'Source: Al-Hadi Calendar (Jafari method)',
   });
 

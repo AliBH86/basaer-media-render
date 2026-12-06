@@ -63,6 +63,7 @@ function __fit(){
 //  - boxes: rects of #arabic / #translation, used by the contrast check
 const QA_SCRIPT = `
 function __qa(safe){
+  var CW=document.body.offsetWidth, CH=document.body.offsetHeight;
   var out={fallback:[],outside:[],overflow:[],boxes:{},fit:document.body.getAttribute('data-fit')||''};
   var probe=document.createElement('span'); probe.style.cssText='position:absolute;left:-9999px;top:0;white-space:pre;font-size:48px;visibility:hidden'; document.body.appendChild(probe);
   var walker=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
@@ -79,7 +80,7 @@ function __qa(safe){
     if(Math.abs(a-b)>0.5) out.fallback.push({font:fam, text:t.trim().slice(0,60)});
     var r=document.createRange(); r.selectNodeContents(n); var rc=r.getBoundingClientRect();
     if(rc.width===0) continue;
-    if(rc.left<-0.5||rc.top<-0.5||rc.right>innerWidth+0.5||rc.bottom>innerHeight+0.5) out.outside.push({where:'canvas',text:t.trim().slice(0,40),rect:[rc.left,rc.top,rc.right,rc.bottom].map(Math.round)});
+    if(rc.left<-0.5||rc.top<-0.5||rc.right>CW+0.5||rc.bottom>CH+0.5) out.outside.push({where:'canvas',text:t.trim().slice(0,40),rect:[rc.left,rc.top,rc.right,rc.bottom].map(Math.round)});
     else if(safe && !el.closest('[data-qa-free]') && (rc.left<safe[0]-0.5||rc.top<safe[1]-0.5||rc.right>safe[2]+0.5||rc.bottom>safe[3]+0.5)) out.outside.push({where:'safe',text:t.trim().slice(0,40),rect:[rc.left,rc.top,rc.right,rc.bottom].map(Math.round)});
   }
   probe.remove();
