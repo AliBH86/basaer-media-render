@@ -156,9 +156,10 @@ for (const [i, p] of pieces.entries()) {
     }
     const needOf = (p) => (p > limit ? (p - limit) / (p - SHADE_LUM) : 0);
     const a = Math.min(ADAPT_MAX, Math.max(ADAPT_MIN, needOf(m.p90)));
-    // reference strip: only what the band does not already give (conservative: the strip's own need when it is higher)
+    // reference strip: the band fades out over the reference lines (about 40% of its strength left there), so the strip adds
+    // only the remaining opacity the lines need: (1-0.4a)(1-a2) <= 1-n2
     let a2 = 0;
-    if (ADAPT_BOX2) { const m2 = measure(seg, len, lift ? `eq=gamma=${lift},` : '', ADAPT_BOX2, 0.97); m.p90ref = m2.p90; const n2 = needOf(m2.p90); if (n2 > a) a2 = Math.min(0.9, n2); }
+    if (ADAPT_BOX2) { const m2 = measure(seg, len, lift ? `eq=gamma=${lift},` : '', ADAPT_BOX2, 0.97); m.p90ref = m2.p90; const n2 = needOf(m2.p90); if (n2 > 0) a2 = Math.min(0.9, 1 - (1 - n2) / Math.max(0.1, 1 - 0.4 * a)); }
     const shaded = path.join(work, `segA_${i}.mp4`);
     const strip = a2 > 0 ? ` -loop 1 -i "${shadePng(ADAPT_BOX2, 'ref')}"` : '';
     const fc = `[0:v]${lift ? `eq=gamma=${lift}:saturation=1.04` : 'null'}[b];[1:v]format=rgba,colorchannelmixer=aa=${a.toFixed(3)}[s];[b][s]overlay=shortest=1[c]` +
