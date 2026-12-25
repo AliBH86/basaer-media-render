@@ -17,6 +17,8 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       # Public repo (2026-10-21): the n8n return link and the YouTube upload link are read from the event file (never written
       # into a printed command) and masked, so they never appear in the public run log.
@@ -93,3 +95,15 @@ jobs:
           path: out/
           retention-days: 7
 
+
+      - name: Put stills and a small preview on this test branch
+        run: |
+          V=$(ls out/reel_*.mp4); mkdir -p preview
+          ffmpeg -nostdin -loglevel error -y -i "$V" -vf "fps=1,crop=1080:700:0:500,scale=540:-2,tile=4x7" -q:v 3 preview/text_%d.jpg
+          for t in 3 12 30 46; do ffmpeg -nostdin -loglevel error -y -ss $t -i "$V" -frames:v 1 -q:v 3 preview/full_$t.jpg; done
+          ffmpeg -nostdin -loglevel error -y -i "$V" -vf scale=540:-2 -c:v libx264 -crf 27 -preset fast -c:a aac -b:a 128k -movflags +faststart preview/part325-preview.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height -of json "$V" > preview/probe.json
+          ffmpeg -nostdin -i "$V" -af volumedetect -vn -f null - 2>&1 | grep volume > preview/volume.txt
+          cp out/*.json preview/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f preview && git commit -qm "TEST ONLY: preview of part 325" && git push origin HEAD:claude/test-5-52-render
