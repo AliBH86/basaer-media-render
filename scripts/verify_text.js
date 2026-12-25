@@ -37,6 +37,26 @@ const ARABIC_OK = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\
 const ANNOTATIONS = new RegExp('[' + String.fromCharCode(0x06ED, 0x06E2) + ']', 'g');
 const norm = (t) => String(t).replace(HIZB, '').replace(ANNOTATIONS, '').replace(/\s+/g, ' ').trim().normalize('NFC');
 
+// The API's word list sometimes has a stray space INSIDE a word that its own verse text does not have (5:52 word 12:
+// the final letter is cut off). When the two differ ONLY in spaces, the words are cut out of the VERSE TEXT itself, one
+// per API word, so the screen shows the verse text exactly and the word timings still fit. Any other difference (a
+// letter, a mark) returns null and the render stays blocked. Both arguments: hizb/annotation marks already removed.
+function wordsFromVerse(words, verseText) {
+  const verse = [...verseText.replace(/\s+/g, ' ').trim()];
+  const bare = (t) => t.replace(/\s+/g, '');
+  if (words.map(bare).join('') !== bare(verseText)) return null;
+  const out = [];
+  let i = 0;
+  for (const w of words) {
+    let left = [...bare(w)].length, cut = '';
+    while (left > 0) { if (verse[i] !== ' ') left--; cut += verse[i++]; }
+    if (i < verse.length && verse[i] !== ' ') return null; // a word would end in the middle of a verse word
+    i++;
+    out.push(cut);
+  }
+  return out.join(' ') === verse.join('') ? out : null;
+}
+
 function same(issues, label, expected, actual) {
   if (typeof actual !== 'string' || actual.length === 0) { issues.push(`${label}: text is missing`); return; }
   if (expected === actual) return;
@@ -104,7 +124,8 @@ async function freshAyah(surah, number, translationId = 20) {
   const r = await getJson(`https://api.quran.com/api/v4/verses/by_key/${surah}:${number}?language=en&words=true&word_fields=text_uthmani&fields=text_uthmani&translations=${translationId}`);
   const v = r.verse;
   if (v.text_uthmani.includes('\uFFFD')) throw new Error(`API response for ${surah}:${number} itself contains U+FFFD`);
-  const words = v.words.filter((w) => w.char_type_name === 'word').map((w) => norm(w.text_uthmani)).filter(Boolean);
+  let words = v.words.filter((w) => w.char_type_name === 'word').map((w) => norm(w.text_uthmani)).filter(Boolean);
+  if (words.join(' ') !== norm(v.text_uthmani)) words = wordsFromVerse(words, norm(v.text_uthmani)) || words;
   const issues = [];
   if (words.join(' ') !== norm(v.text_uthmani)) issues.push(`${surah}:${number}: the API's word list does not reconstruct the API's verse text`);
   return { arabic: v.text_uthmani, words, english: strip(v.translations[0].text), apiIssues: issues };
@@ -197,7 +218,21 @@ function selftest() {
   cases.push(['page with a wrong word', { ...drawn([w[1], w[3]], fresh.english), opts: { from: 1, to: 2 } }, true]);
   cases.push(['Arabic-only screen without English', { ...drawn(w.slice(), ''), opts: { hideEnglish: true } }, false]);
   cases.push(['Arabic-only screen that still shows English', { ...drawn(w.slice(), fresh.english), opts: { hideEnglish: true } }, true]);
+  // Stray space inside an API word: repaired from the verse text only; still blocked for any other difference.
+  const split = [w[0], w[1], w[2], '\u0623\u064E\u062D\u064E \u062F\u064C'];
+  cases.push(['stray space in the API word: the verse text is drawn', { words: wordsFromVerse(split, ar) || split, translation: fresh.english }, false]);
+  cases.push(['stray space drawn on screen', drawn(split, fresh.english), true]);
   let failed = 0;
+  for (const [name, bad] of [
+    ['a letter differs from the verse text', [w[0], w[1], w[2], w[3].replace('\u0623', '\u0627')]],
+    ['a mark is missing from the word list', [w[0], w[1], w[2], w[3].replace('\u064C', '')]],
+    ['a word is missing from the word list', w.slice(0, 3)],
+    ['one word cut into two list entries', [w[0], w[1], w[2], '\u0623\u064E\u062D\u064E', '\u062F\u064C']],
+  ]) {
+    const pass = wordsFromVerse(bad, ar) === null;
+    if (!pass) failed++;
+    console.log(`${pass ? 'PASS' : 'FAIL'}  not repaired: ${name}`);
+  }
   for (const [name, d, shouldFail] of cases) {
     const issues = checkOverlay('selftest', d, fresh, d.opts || {});
     const caught = issues.length > 0;
@@ -218,7 +253,7 @@ function selftest() {
   console.log('integrity guard self-test: all cases behave correctly');
 }
 
-module.exports = { checkOverlay, checkTimings, readOverlay, verifyRender, selftest };
+module.exports = { wordsFromVerse, checkOverlay, checkTimings, readOverlay, verifyRender, selftest };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

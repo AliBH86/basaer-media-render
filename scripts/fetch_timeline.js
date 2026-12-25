@@ -14,6 +14,7 @@
 // Usage: node fetch_timeline.js <surah> <ayahStart> <reciterId> <outFile> [ayahEnd]
 const https = require('https');
 const fs = require('fs');
+const { wordsFromVerse } = require('./verify_text');
 
 const REPLACEMENT_CHAR = String.fromCharCode(0xFFFD);
 // Translation resource id: ONE config value (n8n Config.TRANSLATION_ID -> workflow input -> env). 20 = Saheeh International.
@@ -80,11 +81,13 @@ function cleanTranslation(text) {
 }
 
 // One display word per API word. The hizb marker is hidden (display only; the guard applies the same rule).
+// If the word list has a stray space inside a word (5:52), the words are cut from the API's verse text instead; the
+// guard proves that the result equals the verse text.
 function wordsFromApi(verse) {
-  return verse.words
-    .filter(w => w.char_type_name === 'word')
-    .map(w => [...w.text_uthmani].filter(c => c !== HIZB_MARKER && !WORD_ANNOTATIONS.includes(c)).join('').replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
+  const clean = (t) => [...t].filter(c => c !== HIZB_MARKER && !WORD_ANNOTATIONS.includes(c)).join('').replace(/\s+/g, ' ').trim();
+  const words = verse.words.filter(w => w.char_type_name === 'word').map(w => clean(w.text_uthmani)).filter(Boolean);
+  if (!verse.text_uthmani || words.join(' ').normalize('NFC') === clean(verse.text_uthmani).normalize('NFC')) return words;
+  return wordsFromVerse(words, clean(verse.text_uthmani)) || words;
 }
 
 // AL-AJMI (reciter 900, owner 2026-10-10): not on Quran.com, so his audio comes from alquran.cloud, one file per ayah,
