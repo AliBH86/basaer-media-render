@@ -1,0 +1,337 @@
+{
+  "bismillah": null,
+  "partEndsMidAyah": false,
+  "surah": 5,
+  "surahNameArabic": "المائدة",
+  "surahNameEnglish": "Al-Ma'idah",
+  "translationId": 20,
+  "reciterId": 5,
+  "audioUrl": "https://download.quranicaudio.com/qdc/hani_ar_rifai/murattal/5.mp3",
+  "explicitRange": true,
+  "ayahStart": 52,
+  "ayahEnd": 53,
+  "clipStartSec": 1573.386,
+  "clipEndSec": 1622.501,
+  "durationSec": 49.115,
+  "softCapExceeded": false,
+  "requestedLeadInMs": 200,
+  "availableLeadInMs": 200,
+  "fadeInMs": 0,
+  "stoppedBySurahEnd": false,
+  "ayahs": [
+    {
+      "number": 52,
+      "arabicWords": [
+        "فَتَرَى",
+        "ٱلَّذِينَ",
+        "فِى",
+        "قُلُوبِهِم",
+        "مَّرَضٌ",
+        "يُسَـٰرِعُونَ",
+        "فِيهِمْ",
+        "يَقُولُونَ",
+        "نَخْشَىٰٓ",
+        "أَن",
+        "تُصِيبَنَا",
+        "دَآئِرَةٌ ۚ",
+        "فَعَسَى",
+        "ٱللَّهُ",
+        "أَن",
+        "يَأْتِىَ",
+        "بِٱلْفَتْحِ",
+        "أَوْ",
+        "أَمْرٍ",
+        "مِّنْ",
+        "عِندِهِۦ",
+        "فَيُصْبِحُوا۟",
+        "عَلَىٰ",
+        "مَآ",
+        "أَسَرُّوا۟",
+        "فِىٓ",
+        "أَنفُسِهِمْ",
+        "نَـٰدِمِينَ"
+      ],
+      "translation": "So you see those in whose hearts is disease [i.e., hypocrisy] hastening into [association with] them, saying, \"We are afraid a misfortune may strike us.\" But perhaps Allāh will bring conquest or a decision from Him, and they will become, over what they have been concealing within themselves, regretful.",
+      "ayahStartMs": 200,
+      "ayahEndMs": 30339,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 200,
+          "endMs": 700
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 700,
+          "endMs": 1770
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 1770,
+          "endMs": 2180
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 2180,
+          "endMs": 3270
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 3270,
+          "endMs": 4340
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 4340,
+          "endMs": 6130
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 6130,
+          "endMs": 6950
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 6950,
+          "endMs": 9240
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 9240,
+          "endMs": 10530
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 10530,
+          "endMs": 11400
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 11400,
+          "endMs": 12130
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 12130,
+          "endMs": 13400
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 13400,
+          "endMs": 15690
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 15690,
+          "endMs": 16390
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 16390,
+          "endMs": 17070
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 17070,
+          "endMs": 17720
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 17720,
+          "endMs": 18500
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 18500,
+          "endMs": 19510
+        },
+        {
+          "wordIndex": 17,
+          "startMs": 19510,
+          "endMs": 19850
+        },
+        {
+          "wordIndex": 18,
+          "startMs": 19850,
+          "endMs": 20430
+        },
+        {
+          "wordIndex": 19,
+          "startMs": 20430,
+          "endMs": 21640
+        },
+        {
+          "wordIndex": 20,
+          "startMs": 21640,
+          "endMs": 23280
+        },
+        {
+          "wordIndex": 21,
+          "startMs": 23280,
+          "endMs": 24560
+        },
+        {
+          "wordIndex": 22,
+          "startMs": 24560,
+          "endMs": 25120
+        },
+        {
+          "wordIndex": 23,
+          "startMs": 25120,
+          "endMs": 25550
+        },
+        {
+          "wordIndex": 24,
+          "startMs": 25550,
+          "endMs": 26420
+        },
+        {
+          "wordIndex": 25,
+          "startMs": 26420,
+          "endMs": 26920
+        },
+        {
+          "wordIndex": 26,
+          "startMs": 26920,
+          "endMs": 28450
+        },
+        {
+          "wordIndex": 27,
+          "startMs": 28450,
+          "endMs": 30125
+        }
+      ],
+      "pages": [
+        [
+          0,
+          11
+        ],
+        [
+          12,
+          27
+        ]
+      ],
+      "showTranslation": false
+    },
+    {
+      "number": 53,
+      "arabicWords": [
+        "وَيَقُولُ",
+        "ٱلَّذِينَ",
+        "ءَامَنُوٓا۟",
+        "أَهَـٰٓؤُلَآءِ",
+        "ٱلَّذِينَ",
+        "أَقْسَمُوا۟",
+        "بِٱللَّهِ",
+        "جَهْدَ",
+        "أَيْمَـٰنِهِمْ ۙ",
+        "إِنَّهُمْ",
+        "لَمَعَكُمْ ۚ",
+        "حَبِطَتْ",
+        "أَعْمَـٰلُهُمْ",
+        "فَأَصْبَحُوا۟",
+        "خَـٰسِرِينَ"
+      ],
+      "translation": "And those who believe will say, \"Are these the ones who swore by Allāh their strongest oaths that indeed they were with you?\" Their deeds have become worthless, and they have become losers.",
+      "ayahStartMs": 30346,
+      "ayahEndMs": 49115,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 30346,
+          "endMs": 31406
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 31406,
+          "endMs": 32326
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 32326,
+          "endMs": 33416
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 33416,
+          "endMs": 35406
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 35406,
+          "endMs": 36286
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 36286,
+          "endMs": 37406
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 37406,
+          "endMs": 38346
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 38346,
+          "endMs": 38966
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 38966,
+          "endMs": 40306
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 40306,
+          "endMs": 41536
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 41536,
+          "endMs": 42756
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 42756,
+          "endMs": 44076
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 44076,
+          "endMs": 45416
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 45416,
+          "endMs": 46696
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 46696,
+          "endMs": 48951
+        }
+      ],
+      "pages": [
+        [
+          0,
+          14
+        ]
+      ],
+      "showTranslation": true
+    }
+  ],
+  "fadeOutMs": 100,
+  "restScreens": [
+    {
+      "overlayIndex": 44,
+      "startSec": 0,
+      "endSec": 0.2,
+      "kind": "ayah",
+      "ayah": 52,
+      "from": 0,
+      "to": 11,
+      "hideEnglish": true
+    }
+  ]
+}
