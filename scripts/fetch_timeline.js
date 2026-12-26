@@ -102,7 +102,7 @@ async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS
   const { execSync } = require('child_process');
   const os = require('os');
   const { AJMI_ID, surahAudio, measure, bismillahCut } = require('./ajmi_audio');
-  const { GHAMDI_ID, ayahFiles } = require('./ghamdi_audio');
+  const { GHAMDI_ID, OPENING, ayahFiles } = require('./ghamdi_audio');
   const ghamdi = reciterId === GHAMDI_ID;
   const who = ghamdi ? 'al-Ghamdi' : 'al-Ajmi';
   if (explicitEnd === null) throw new Error('al-Ajmi Reels need an explicit ayah range');
@@ -114,10 +114,10 @@ async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS
   const chapterInfo = await getJson(`https://api.quran.com/api/v4/chapters/${surah}?language=en`);
   const urls = ghamdi ? {} : await surahAudio(s);
   const own = ghamdi ? await ayahFiles(s, ayahStart, explicitEnd, dir) : null;
-  const f11 = ghamdi ? (await ayahFiles(1, 1, 1, dir))[1] : `${dir}/b11.mp3`;
+  const f11 = `${dir}/b11.mp3`;
   if (!ghamdi) run(`curl -sSL --fail -o "${f11}" "https://cdn.islamic.network/quran/audio/128/ar.ahmedajamy/1.mp3"`);
-  const m11 = measure(f11);
-  const bismSec = m11.speechEnd - m11.speechStart;
+  const m11 = ghamdi ? null : measure(f11);
+  const bismSec = ghamdi ? null : m11.speechEnd - m11.speechStart;
   const pieces = [];
   let bismillah = null;
   for (let n = ayahStart; n <= explicitEnd; n++) {
@@ -129,12 +129,14 @@ async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS
     // Al-Ghamdi's pieces are cut from one recording: joined whole, his own pauses and echo stay exactly as recited.
     let from = ghamdi ? 0 : Math.max(0, m.speechStart - LEAD);
     if (n === 1 && ![1, 9].includes(s)) {
-      const p = bismillahCut(file, m, bismSec);
+      const open = ghamdi ? OPENING[s] : null;
+      if (ghamdi && !open) throw new Error(`Al-Ghamdi surah ${s}: the opening (Bismillah) has no checked times`);
+      const p = ghamdi ? [open[1] - 0.02, open[1] + LEAD] : bismillahCut(file, m, bismSec); // LEAD is taken off again below
       if (p) {
         if (process.env.BISMILLAH === 'auto') {
           const b = (await getJson(`https://api.quran.com/api/v4/verses/by_key/1:1?language=en&words=true&word_fields=text_uthmani&fields=text_uthmani&translations=${TRANSLATION_ID}`)).verse;
           const words = wordsFromApi(b);
-          const b0 = m.speechStart * 1000, b1 = p[0] * 1000, len = words.reduce((t, w) => t + w.length, 0);
+          const b0 = (ghamdi ? open[0] : m.speechStart) * 1000, b1 = p[0] * 1000, len = words.reduce((t, w) => t + w.length, 0);
           let c = 0;
           bismillah = { audioUrl: 'file://' + file, fromMs: Math.round(b0), toMs: Math.round(b1), words,
             wordTimingsAbs: words.map((w, i) => { const a = b0 + (b1 - b0) * c / len; c += w.length; return { wordIndex: i, startMs: Math.round(a), endMs: Math.round(b0 + (b1 - b0) * c / len) }; }) };

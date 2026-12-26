@@ -55,4 +55,9 @@ async function ayahFiles(surah, from, to, dir) {
   return files;
 }
 
-module.exports = { GHAMDI_ID, ayahFiles };
+// His surah files open with "A'udhu billah" (most of them) and the Bismillah before ayah 1. On screen only the Bismillah is
+// shown, so the opening is cut by hand-checked times: surah -> [Bismillah starts, ayah 1 starts] in seconds. A surah that is
+// not listed here cannot be rendered from ayah 1, and data/youtube_reciters.json has no length for such a part.
+const OPENING = { 5: [3.76, 9.06] };
+
+module.exports = { GHAMDI_ID, OPENING, ayahFiles };
