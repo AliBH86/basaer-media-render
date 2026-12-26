@@ -1,23 +1,11 @@
-// READ-ONLY: lengths of the YouTube Shorts parts whose reciter is replaced, for candidate reciters; and how well
-// Al-Ghamdi's (13) ayah times land in real pauses. Numbers only.
-const fs = require('fs'); const { execSync } = require('child_process'); const { getJson } = require('./ajmi_audio');
-const { plan } = JSON.parse(fs.readFileSync('data/khatm_plan.json', 'utf8'));
-const parts = plan.filter((e) => e.reciterId === 5 && !e.parts);
+const { execSync } = require('child_process'); const { getJson } = require('./ajmi_audio');
 (async () => {
-  const cache = {};
-  const file = async (r, s) => (cache[r + '/' + s] = cache[r + '/' + s] || (await getJson(`https://api.qurancdn.com/api/qdc/audio/reciters/${r}/audio_files?chapter=${s}&segments=true`)).audio_files[0]);
-  for (const r of [13, 9]) {
-    const out = {};
-    for (const e of parts) {
-      const T = (await file(r, e.surah)).verse_timings; const a = T.find((v) => v.verse_key === `${e.surah}:${e.ayahStart}`), b = T.find((v) => v.verse_key === `${e.surah}:${e.ayahEnd}`);
-      out[e.day] = +((b.timestamp_to - a.timestamp_from) / 1000).toFixed(1);
-    }
-    console.log(`OUT LEN ${r} ${JSON.stringify(out)}`);
+  const f = (await getJson('https://api.qurancdn.com/api/qdc/audio/reciters/13/audio_files?chapter=5&segments=true')).audio_files[0];
+  execSync(`curl -sSL --fail -o /tmp/s5.mp3 "${f.audio_url}"`);
+  const pcm = execSync('ffmpeg -nostdin -loglevel error -i /tmp/s5.mp3 -vn -map 0:a:0 -ac 1 -ar 8000 -f s16le -', { maxBuffer: 2e9 });
+  const N = 400, env = []; for (let i = 0; i + N <= pcm.length / 2; i += N) { let s = 0; for (let j = 0; j < N; j++) { const v = pcm.readInt16LE((i + j) * 2); s += v * v; } env.push(Math.round(10 * Math.log10(Math.max(s / N, 1) / 1073741824))); }
+  for (const v of f.verse_timings.filter((v) => { const n = +v.verse_key.split(':')[1]; return [1, 6, 7, 8, 9, 10, 11, 14, 15, 16, 32, 33, 34, 41, 42, 43, 51, 52, 53, 84, 85, 86, 87, 88].includes(n); })) {
+    const k = Math.round(v.timestamp_to / 50); console.log(`OUT ${v.verse_key} end ${v.timestamp_to} : ${env.slice(k - 24, k).join(' ')} | ${env.slice(k, k + 24).join(' ')}`);
   }
-  const f = await file(13, 5); execSync(`curl -sSL --fail -o /tmp/s5.mp3 "${f.audio_url}"`);
-  const o = execSync(`ffmpeg -nostdin -hide_banner -t 1500 -i /tmp/s5.mp3 -af silencedetect=noise=-35dB:d=0.2 -f null - 2>&1`, { encoding: 'utf8', maxBuffer: 1e8 });
-  const st = [...o.matchAll(/silence_start: ([\d.]+)/g)].map((m) => +m[1]), en = [...o.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]);
-  const S = st.map((s, i) => [s, en[i]]).filter((x) => x[1]);
-  console.log('OUT first pauses of surah 5: ' + S.slice(0, 6).map((x) => x.map((y) => y.toFixed(2)).join('-')).join(' '));
-  for (const v of f.verse_timings.slice(0, 54)) { const t = v.timestamp_to / 1000; const n = S.map((x) => [t >= x[0] && t <= x[1] ? 0 : Math.min(Math.abs(t - x[0]), Math.abs(t - x[1])), x]).sort((p, q) => p[0] - q[0])[0]; console.log(`OUT end ${v.verse_key} ${t.toFixed(2)} off ${n[0].toFixed(2)} pause ${n[1][0].toFixed(2)}-${n[1][1].toFixed(2)} (${(n[1][1] - n[1][0]).toFixed(2)})`); }
-})().catch((e) => { console.error(e); process.exit(1); });
+  console.log('OUT start ' + env.slice(0, 200).join(' '));
+})();
