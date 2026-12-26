@@ -12,7 +12,19 @@ const MAX_EST = Number(process.env.SHORT_MAX_EST || 55);
 const start = Number(startArg || 1);
 const { plan } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'khatm_plan.json'), 'utf8'));
 
-const fits = (e) => e.estSec <= MAX_EST && !e.parts;
+// Reciters replaced on YouTube only (owner, 2026-12-26: YouTube blocks Hani Ar-Rifai). The Khatm plan and the Instagram
+// Reels are untouched. A part read by the new reciter has a different length, so his own measured length decides whether
+// it fits (data/youtube_reciters.json); a part without a measured length is never picked.
+const yt = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'youtube_reciters.json'), 'utf8'));
+for (const e of plan) {
+  const to = yt.replace[e.reciterId];
+  if (!to) continue;
+  e.estSec = (yt.lengths[to] || {})[e.day] || Infinity;
+  e.maxSec = yt.maxMeasuredSec;
+  e.reciterId = to;
+}
+
+const fits = (e) => e.estSec <= (e.maxSec || MAX_EST) && !e.parts;
 const pick = plan.find((e) => e.day >= start && fits(e));
 if (!pick) throw new Error(`no Khatm part from ${start} on is estimated at ${MAX_EST} s or less`);
 

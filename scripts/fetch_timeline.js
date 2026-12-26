@@ -96,10 +96,15 @@ function wordsFromApi(verse) {
 // file starts with his Bismillah, which is cut off at his pause and handed to render_reel.js as the Bismillah. Word
 // "timings" are only an even spread over the ayah so the renderer can page long ayahs; timeline.ayahLevel tells it to
 // highlight no word.
-async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS }) {
+// Saad Al-Ghamdi (13, YouTube Shorts only, 2026-12-26) takes the same path: ayah times but no word times
+// (scripts/ghamdi_audio.js cuts his surah file into one file per ayah at his own pauses).
+async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS, reciterId }) {
   const { execSync } = require('child_process');
   const os = require('os');
   const { AJMI_ID, surahAudio, measure, bismillahCut } = require('./ajmi_audio');
+  const { GHAMDI_ID, ayahFiles } = require('./ghamdi_audio');
+  const ghamdi = reciterId === GHAMDI_ID;
+  const who = ghamdi ? 'al-Ghamdi' : 'al-Ajmi';
   if (explicitEnd === null) throw new Error('al-Ajmi Reels need an explicit ayah range');
   if (process.env.WORD_START) throw new Error('al-Ajmi has no word timings: an ayah cannot be split into parts');
   const LEAD = 0.15, TAIL = 0.45;
@@ -107,18 +112,19 @@ async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS
   const dir = fs.mkdtempSync(require('path').join(os.tmpdir(), 'ajmi-'));
   const run = (c) => execSync(c, { shell: '/bin/bash', stdio: ['ignore', 'pipe', 'inherit'] }).toString();
   const chapterInfo = await getJson(`https://api.quran.com/api/v4/chapters/${surah}?language=en`);
-  const urls = await surahAudio(s);
-  const f11 = `${dir}/b11.mp3`;
-  run(`curl -sSL --fail -o "${f11}" "https://cdn.islamic.network/quran/audio/128/ar.ahmedajamy/1.mp3"`);
+  const urls = ghamdi ? {} : await surahAudio(s);
+  const own = ghamdi ? await ayahFiles(s, ayahStart, explicitEnd, dir) : null;
+  const f11 = ghamdi ? (await ayahFiles(1, 1, 1, dir))[1] : `${dir}/b11.mp3`;
+  if (!ghamdi) run(`curl -sSL --fail -o "${f11}" "https://cdn.islamic.network/quran/audio/128/ar.ahmedajamy/1.mp3"`);
   const m11 = measure(f11);
   const bismSec = m11.speechEnd - m11.speechStart;
   const pieces = [];
   let bismillah = null;
   for (let n = ayahStart; n <= explicitEnd; n++) {
     const key = `${s}:${n}`;
-    if (!urls[key]) throw new Error(`alquran.cloud has no al-Ajmi audio for ${key}`);
-    const file = `${dir}/a${n}.mp3`;
-    run(`curl -sSL --fail -o "${file}" "${urls[key]}"`);
+    if (!ghamdi && !urls[key]) throw new Error(`alquran.cloud has no al-Ajmi audio for ${key}`);
+    const file = ghamdi ? own[n] : `${dir}/a${n}.mp3`;
+    if (!ghamdi) run(`curl -sSL --fail -o "${file}" "${urls[key]}"`);
     const m = measure(file);
     let from = Math.max(0, m.speechStart - LEAD);
     if (n === 1 && ![1, 9].includes(s)) {
@@ -134,7 +140,7 @@ async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS
         }
         from = Math.max(0, p[1] - LEAD); // the ayah itself starts after his Bismillah
       } else {
-        console.warn(`NOTE: ${key}: no pause after al-Ajmi's Bismillah found - the file is used whole and no separate Bismillah is shown`);
+        console.warn(`NOTE: ${key}: no pause after ${who}'s Bismillah found - the file is used whole and no separate Bismillah is shown`);
       }
     }
     const to = Math.min(m.durationSec, m.speechEnd + TAIL);
@@ -159,17 +165,17 @@ async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS
     t += p.to - p.from;
   }
   const durMs = Math.round(t * 1000);
-  if (durMs > MAX_CAP_MS) throw new Error(`passage ${s}:${ayahStart}-${explicitEnd} is ${(durMs / 1000).toFixed(1)} s with al-Ajmi: over the ${MAX_CAP_MS / 1000} s hard cap`);
+  if (durMs > MAX_CAP_MS) throw new Error(`passage ${s}:${ayahStart}-${explicitEnd} is ${(durMs / 1000).toFixed(1)} s with ${who}: over the ${MAX_CAP_MS / 1000} s hard cap`);
   const timeline = {
     bismillah, ayahLevel: true, partEndsMidAyah: false, surah: s,
     surahNameArabic: (SURAH_NAMES[String(s)] || {}).ar || chapterInfo.chapter.name_arabic,
     surahNameEnglish: (SURAH_NAMES[String(s)] || {}).en || chapterInfo.chapter.name_simple,
-    translationId: TRANSLATION_ID, reciterId: AJMI_ID, audioUrl: 'file://' + clip, audioSource: 'alquran.cloud ar.ahmedajamy',
+    translationId: TRANSLATION_ID, reciterId: ghamdi ? GHAMDI_ID : AJMI_ID, audioUrl: 'file://' + clip, audioSource: ghamdi ? 'quranicaudio.com sa3d_al-ghaamidi (Quran.com audio 13)' : 'alquran.cloud ar.ahmedajamy',
     explicitRange: true, ayahStart, ayahEnd: explicitEnd, clipStartSec: 0, clipEndSec: t, durationSec: t,
     softCapExceeded: false, requestedLeadInMs: 200, availableLeadInMs: LEAD * 1000, fadeInMs: 15, stoppedBySurahEnd: false, ayahs,
   };
   fs.writeFileSync(outFile, JSON.stringify(timeline, null, 2));
-  console.log(`Timeline (al-Ajmi, per ayah): surah ${s} ayahs ${ayahStart}-${explicitEnd}, duration ${t.toFixed(3)}s${bismillah ? ', Bismillah from his ayah-1 file' : ''}`);
+  console.log(`Timeline (${who}, per ayah): surah ${s} ayahs ${ayahStart}-${explicitEnd}, duration ${t.toFixed(3)}s${bismillah ? ', Bismillah from his ayah-1 file' : ''}`);
 }
 
 async function main() {
@@ -184,7 +190,7 @@ async function main() {
   const WORD_START = process.env.WORD_START ? parseInt(process.env.WORD_START, 10) : null;
   const WORD_END = process.env.WORD_END ? parseInt(process.env.WORD_END, 10) : null;
 
-  if (parseInt(reciterId, 10) === 900) return ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS });
+  if ([900, 13].includes(parseInt(reciterId, 10))) return ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS, reciterId: parseInt(reciterId, 10) });
 
   const chapterInfo = await getJson(`https://api.quran.com/api/v4/chapters/${surah}?language=en`);
   const audioInfo = await getJson(`https://api.qurancdn.com/api/qdc/audio/reciters/${reciterId}/audio_files?chapter=${surah}&segments=true`);

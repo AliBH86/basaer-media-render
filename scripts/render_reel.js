@@ -483,7 +483,7 @@ async function main() {
     const base = b.fromMs - leadMs;
     b.wordTimings = b.wordTimingsAbs.map((w) => ({ wordIndex: w.wordIndex, startMs: w.startMs - base, endMs: w.endMs - base }));
     b.durationMs = offMs;
-    bismillahInfo = { source: timeline.ayahLevel ? 'reciter ' + timeline.reciterId + ' own ayah-1 file (alquran.cloud)' : 'reciter ' + timeline.reciterId + ' Al-Fatiha 1:1', clipSec: round3(bDurSec), withPauseSec: round3(bLen) };
+    bismillahInfo = { source: timeline.ayahLevel ? 'reciter ' + timeline.reciterId + ' own ayah-1 file' : 'reciter ' + timeline.reciterId + ' Al-Fatiha 1:1', clipSec: round3(bDurSec), withPauseSec: round3(bLen) };
     console.log('Bismillah:', JSON.stringify(bismillahInfo));
     fs.writeFileSync(timelinePath, JSON.stringify(timeline, null, 2));
   }
