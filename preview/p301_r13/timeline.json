@@ -1,0 +1,252 @@
+{
+  "bismillah": {
+    "audioUrl": "file:///tmp/ajmi-xjML9t/ghamdi_5_1_ayah.wav",
+    "fromMs": 0,
+    "toMs": 9027,
+    "words": [
+      "بِسْمِ",
+      "ٱللَّهِ",
+      "ٱلرَّحْمَـٰنِ",
+      "ٱلرَّحِيمِ"
+    ],
+    "wordTimingsAbs": [
+      {
+        "wordIndex": 0,
+        "startMs": 0,
+        "endMs": 1505
+      },
+      {
+        "wordIndex": 1,
+        "startMs": 1505,
+        "endMs": 3260
+      },
+      {
+        "wordIndex": 2,
+        "startMs": 3260,
+        "endMs": 6520
+      },
+      {
+        "wordIndex": 3,
+        "startMs": 6520,
+        "endMs": 9027
+      }
+    ],
+    "wordTimings": [
+      {
+        "wordIndex": 0,
+        "startMs": 0,
+        "endMs": 1505
+      },
+      {
+        "wordIndex": 1,
+        "startMs": 1505,
+        "endMs": 3260
+      },
+      {
+        "wordIndex": 2,
+        "startMs": 3260,
+        "endMs": 6520
+      },
+      {
+        "wordIndex": 3,
+        "startMs": 6520,
+        "endMs": 9027
+      }
+    ],
+    "durationMs": 9477
+  },
+  "ayahLevel": true,
+  "partEndsMidAyah": false,
+  "surah": 5,
+  "surahNameArabic": "المائدة",
+  "surahNameEnglish": "Al-Ma'idah",
+  "translationId": 20,
+  "reciterId": 13,
+  "audioUrl": "file:///tmp/ajmi-xjML9t/clip.mp3",
+  "audioSource": "quranicaudio.com sa3d_al-ghaamidi (Quran.com audio 13)",
+  "explicitRange": true,
+  "ayahStart": 1,
+  "ayahEnd": 1,
+  "clipStartSec": 0,
+  "clipEndSec": 23.976802999999997,
+  "durationSec": 33.454007000000004,
+  "softCapExceeded": false,
+  "requestedLeadInMs": 200,
+  "availableLeadInMs": 150,
+  "fadeInMs": 15,
+  "stoppedBySurahEnd": false,
+  "ayahs": [
+    {
+      "number": 1,
+      "arabicWords": [
+        "يَـٰٓأَيُّهَا",
+        "ٱلَّذِينَ",
+        "ءَامَنُوٓا۟",
+        "أَوْفُوا۟",
+        "بِٱلْعُقُودِ ۚ",
+        "أُحِلَّتْ",
+        "لَكُم",
+        "بَهِيمَةُ",
+        "ٱلْأَنْعَـٰمِ",
+        "إِلَّا",
+        "مَا",
+        "يُتْلَىٰ",
+        "عَلَيْكُمْ",
+        "غَيْرَ",
+        "مُحِلِّى",
+        "ٱلصَّيْدِ",
+        "وَأَنتُمْ",
+        "حُرُمٌ ۗ",
+        "إِنَّ",
+        "ٱللَّهَ",
+        "يَحْكُمُ",
+        "مَا",
+        "يُرِيدُ"
+      ],
+      "translation": "O you who have believed, fulfill [all] contracts. Lawful for you are the animals of grazing livestock except for that which is recited to you [in this Qur’ān] - hunting not being permitted while you are in the state of iḥrām. Indeed, Allāh ordains what He intends.",
+      "ayahStartMs": 9477,
+      "ayahEndMs": 33454,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 9627,
+          "endMs": 11235
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 11235,
+          "endMs": 12348
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 12348,
+          "endMs": 13709
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 13709,
+          "endMs": 14822
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 14822,
+          "endMs": 16553
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 16553,
+          "endMs": 17667
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 17667,
+          "endMs": 18285
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 18285,
+          "endMs": 19398
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 19398,
+          "endMs": 21006
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 21006,
+          "endMs": 21748
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 21748,
+          "endMs": 22119
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 22119,
+          "endMs": 23109
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 23109,
+          "endMs": 24346
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 24346,
+          "endMs": 25088
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 25088,
+          "endMs": 26077
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 26077,
+          "endMs": 27191
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 27191,
+          "endMs": 28304
+        },
+        {
+          "wordIndex": 17,
+          "startMs": 28304,
+          "endMs": 29293
+        },
+        {
+          "wordIndex": 18,
+          "startMs": 29293,
+          "endMs": 29912
+        },
+        {
+          "wordIndex": 19,
+          "startMs": 29912,
+          "endMs": 30777
+        },
+        {
+          "wordIndex": 20,
+          "startMs": 30777,
+          "endMs": 31767
+        },
+        {
+          "wordIndex": 21,
+          "startMs": 31767,
+          "endMs": 32138
+        },
+        {
+          "wordIndex": 22,
+          "startMs": 32138,
+          "endMs": 33004
+        }
+      ],
+      "pages": [
+        [
+          0,
+          11
+        ],
+        [
+          12,
+          22
+        ]
+      ],
+      "showTranslation": false
+    }
+  ],
+  "fadeOutMs": 100,
+  "restScreens": [
+    {
+      "overlayIndex": 27,
+      "startSec": 9.627,
+      "endSec": 9.627,
+      "kind": "ayah",
+      "ayah": 1,
+      "from": 0,
+      "to": 11,
+      "hideEnglish": true
+    }
+  ]
+}

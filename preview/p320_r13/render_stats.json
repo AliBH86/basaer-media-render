@@ -1,0 +1,569 @@
+{
+  "elapsedSec": 193.181,
+  "requestedStyle": "footage",
+  "actualStyle": "footage",
+  "bismillah": null,
+  "ayahLevel": true,
+  "partEndsMidAyah": false,
+  "surah": 5,
+  "surahNameArabic": "المائدة",
+  "surahNameEnglish": "Al-Ma'idah",
+  "translationId": 20,
+  "reciterId": 13,
+  "audioUrl": "file:///tmp/ajmi-eNkP0x/clip.mp3",
+  "audioSource": "quranicaudio.com sa3d_al-ghaamidi (Quran.com audio 13)",
+  "explicitRange": true,
+  "ayahStart": 42,
+  "ayahEnd": 43,
+  "clipStartSec": 0,
+  "clipEndSec": 43.54,
+  "durationSec": 43.54,
+  "softCapExceeded": false,
+  "requestedLeadInMs": 200,
+  "availableLeadInMs": 140,
+  "fadeInMs": 15,
+  "stoppedBySurahEnd": false,
+  "ayahs": [
+    {
+      "number": 42,
+      "arabicWords": [
+        "سَمَّـٰعُونَ",
+        "لِلْكَذِبِ",
+        "أَكَّـٰلُونَ",
+        "لِلسُّحْتِ ۚ",
+        "فَإِن",
+        "جَآءُوكَ",
+        "فَٱحْكُم",
+        "بَيْنَهُمْ",
+        "أَوْ",
+        "أَعْرِضْ",
+        "عَنْهُمْ ۖ",
+        "وَإِن",
+        "تُعْرِضْ",
+        "عَنْهُمْ",
+        "فَلَن",
+        "يَضُرُّوكَ",
+        "شَيْـًٔا ۖ",
+        "وَإِنْ",
+        "حَكَمْتَ",
+        "فَٱحْكُم",
+        "بَيْنَهُم",
+        "بِٱلْقِسْطِ ۚ",
+        "إِنَّ",
+        "ٱللَّهَ",
+        "يُحِبُّ",
+        "ٱلْمُقْسِطِينَ"
+      ],
+      "translation": "[They are] avid listeners to falsehood, devourers of [what is] unlawful. So if they come to you, [O Muḥammad], judge between them or turn away from them. And if you turn away from them - never will they harm you at all. And if you judge, judge between them with justice. Indeed, Allāh loves those who act justly.",
+      "ayahStartMs": 0,
+      "ayahEndMs": 27020,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 150,
+          "endMs": 1572
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 1572,
+          "endMs": 2756
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 2756,
+          "endMs": 4178
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 4178,
+          "endMs": 5600
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 5600,
+          "endMs": 6192
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 6192,
+          "endMs": 7259
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 7259,
+          "endMs": 8206
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 8206,
+          "endMs": 9391
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 9391,
+          "endMs": 9865
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 9865,
+          "endMs": 10813
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 10813,
+          "endMs": 11998
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 11998,
+          "endMs": 12590
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 12590,
+          "endMs": 13538
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 13538,
+          "endMs": 14486
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 14486,
+          "endMs": 15078
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 15078,
+          "endMs": 16263
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 16263,
+          "endMs": 17447
+        },
+        {
+          "wordIndex": 17,
+          "startMs": 17447,
+          "endMs": 18158
+        },
+        {
+          "wordIndex": 18,
+          "startMs": 18158,
+          "endMs": 19106
+        },
+        {
+          "wordIndex": 19,
+          "startMs": 19106,
+          "endMs": 20054
+        },
+        {
+          "wordIndex": 20,
+          "startMs": 20054,
+          "endMs": 21120
+        },
+        {
+          "wordIndex": 21,
+          "startMs": 21120,
+          "endMs": 22660
+        },
+        {
+          "wordIndex": 22,
+          "startMs": 22660,
+          "endMs": 23253
+        },
+        {
+          "wordIndex": 23,
+          "startMs": 23253,
+          "endMs": 24082
+        },
+        {
+          "wordIndex": 24,
+          "startMs": 24082,
+          "endMs": 24911
+        },
+        {
+          "wordIndex": 25,
+          "startMs": 24911,
+          "endMs": 26570
+        }
+      ],
+      "pages": [
+        [
+          0,
+          10
+        ],
+        [
+          11,
+          21
+        ],
+        [
+          22,
+          25
+        ]
+      ],
+      "showTranslation": false
+    },
+    {
+      "number": 43,
+      "arabicWords": [
+        "وَكَيْفَ",
+        "يُحَكِّمُونَكَ",
+        "وَعِندَهُمُ",
+        "ٱلتَّوْرَىٰةُ",
+        "فِيهَا",
+        "حُكْمُ",
+        "ٱللَّهِ",
+        "ثُمَّ",
+        "يَتَوَلَّوْنَ",
+        "مِن",
+        "بَعْدِ",
+        "ذَٰلِكَ ۚ",
+        "وَمَآ",
+        "أُو۟لَـٰٓئِكَ",
+        "بِٱلْمُؤْمِنِينَ"
+      ],
+      "translation": "But how is it that they come to you for judgement while they have the Torah, in which is the judgement of Allāh? Then they turn away, [even] after that; but those are not [in fact] believers.",
+      "ayahStartMs": 27020,
+      "ayahEndMs": 43540,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 27170,
+          "endMs": 28106
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 28106,
+          "endMs": 29745
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 29745,
+          "endMs": 31033
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 31033,
+          "endMs": 32555
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 32555,
+          "endMs": 33257
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 33257,
+          "endMs": 33959
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 33959,
+          "endMs": 34779
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 34779,
+          "endMs": 35364
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 35364,
+          "endMs": 36886
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 36886,
+          "endMs": 37237
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 37237,
+          "endMs": 37939
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 37939,
+          "endMs": 38993
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 38993,
+          "endMs": 39695
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 39695,
+          "endMs": 41217
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 41217,
+          "endMs": 43090
+        }
+      ],
+      "pages": [
+        [
+          0,
+          14
+        ]
+      ],
+      "showTranslation": true
+    }
+  ],
+  "fadeOutMs": 100,
+  "restScreens": [
+    {
+      "overlayIndex": 41,
+      "startSec": 0,
+      "endSec": 0.15,
+      "kind": "ayah",
+      "ayah": 42,
+      "from": 0,
+      "to": 10,
+      "hideEnglish": true
+    },
+    {
+      "overlayIndex": 42,
+      "startSec": 27.17,
+      "endSec": 27.17,
+      "kind": "ayah",
+      "ayah": 43,
+      "from": 0,
+      "to": 14,
+      "hideEnglish": false
+    }
+  ],
+  "reciterName": "Saad Al-Ghamdi",
+  "reciterNameArabic": "سعد الغامدي",
+  "fileBytes": 16731640,
+  "fileDurationSec": 43.56,
+  "audioLevels": {
+    "first50ms": {
+      "meanDb": -91,
+      "maxDb": -91
+    },
+    "first100ms": {
+      "meanDb": -91,
+      "maxDb": -91
+    },
+    "first250ms": {
+      "meanDb": -24.5,
+      "maxDb": -8.8
+    },
+    "last300ms": {
+      "meanDb": -36.1,
+      "maxDb": -21.1
+    },
+    "last250ms": {
+      "meanDb": -36.9,
+      "maxDb": -25.2
+    },
+    "last50ms": {
+      "meanDb": -52.6,
+      "maxDb": -36.5
+    }
+  },
+  "sourceLevels": {
+    "beforeCut100ms": null,
+    "afterCut100ms": null,
+    "startsAtFileBeginning": true,
+    "startCutInSilence": null,
+    "endCutInSilence": null
+  },
+  "audioCut": {
+    "start": {
+      "cutOffsetMs": 128,
+      "levelDb": -46.4
+    },
+    "end": {
+      "extendedMs": 0,
+      "fadeOutMs": 100,
+      "levelAtApiEndDb": -30,
+      "speechDb": -23,
+      "reason": "the source recording ends while the voice still sounds: extended to the file end (max 250 ms) with a 100 ms fade"
+    }
+  },
+  "envelope": {
+    "startFinal": [
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -35,
+      -22,
+      -15,
+      -12,
+      -10,
+      -9,
+      -13,
+      -10,
+      -5,
+      -5,
+      -5,
+      -5,
+      -5,
+      -5,
+      -10,
+      -10,
+      -9,
+      -8,
+      -9,
+      -9,
+      -9,
+      -10,
+      -9,
+      -9,
+      -10,
+      -8,
+      -9,
+      -9,
+      -9,
+      -9,
+      -9,
+      -9,
+      -10,
+      -10,
+      -10,
+      -10,
+      -10,
+      -9,
+      -9,
+      -11,
+      -11,
+      -11,
+      -11,
+      -12,
+      -7,
+      -8,
+      -8,
+      -8,
+      -8,
+      -7,
+      -7,
+      -5,
+      -4,
+      -3
+    ],
+    "startSource": [
+      -34,
+      -34,
+      -36,
+      -35,
+      -40,
+      -39,
+      -25,
+      -19,
+      -15,
+      -12,
+      -10,
+      -9,
+      -12,
+      -10,
+      -5,
+      -5,
+      -5,
+      -4,
+      -5,
+      -5,
+      -10,
+      -10,
+      -9,
+      -8,
+      -9,
+      -9,
+      -9,
+      -10,
+      -9,
+      -9,
+      -9,
+      -8,
+      -9,
+      -10,
+      -9,
+      -10,
+      -10,
+      -9,
+      -10,
+      -10,
+      -10,
+      -10,
+      -10,
+      -9,
+      -9,
+      -11,
+      -11,
+      -10,
+      -11,
+      -11,
+      -7,
+      -8,
+      -8,
+      -8,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3
+    ],
+    "endFinal": [
+      -25,
+      -30,
+      -30,
+      -29,
+      -30,
+      -29,
+      -31,
+      -30,
+      -29,
+      -29,
+      -30,
+      -33,
+      -43,
+      -51
+    ],
+    "endSource": [
+      -24,
+      -25,
+      -29,
+      -29,
+      -29,
+      -30,
+      -29,
+      -30,
+      -30,
+      -29,
+      -28,
+      -26,
+      -30,
+      -36
+    ],
+    "tailSource": [],
+    "stepMs": 20
+  },
+  "voiceOnset": {
+    "apiFirstWordMs": 150,
+    "noiseFloorDb": -36,
+    "speechPeakDb": -3,
+    "thresholdDb": -24,
+    "applied": true,
+    "voiceOnsetMsInSource": 140,
+    "trimmedMs": 0,
+    "leadInBeforeOnsetMs": 140,
+    "firstWordMsBefore": 150,
+    "firstWordMsAfter": 150
+  },
+  "naturalEnd": {
+    "extendedMs": 0,
+    "fadeOutMs": 100,
+    "levelAtApiEndDb": -30,
+    "speechDb": -23,
+    "reason": "the source recording ends while the voice still sounds: extended to the file end (max 250 ms) with a 100 ms fade"
+  },
+  "splitCuts": null
+}

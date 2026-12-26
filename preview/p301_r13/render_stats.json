@@ -1,0 +1,434 @@
+{
+  "elapsedSec": 128.847,
+  "requestedStyle": "footage",
+  "actualStyle": "footage",
+  "bismillah": {
+    "source": "reciter 13 own ayah-1 file",
+    "clipSec": 9.027,
+    "withPauseSec": 9.477
+  },
+  "ayahLevel": true,
+  "partEndsMidAyah": false,
+  "surah": 5,
+  "surahNameArabic": "المائدة",
+  "surahNameEnglish": "Al-Ma'idah",
+  "translationId": 20,
+  "reciterId": 13,
+  "audioUrl": "file:///tmp/ajmi-xjML9t/clip.mp3",
+  "audioSource": "quranicaudio.com sa3d_al-ghaamidi (Quran.com audio 13)",
+  "explicitRange": true,
+  "ayahStart": 1,
+  "ayahEnd": 1,
+  "clipStartSec": 0,
+  "clipEndSec": 23.976802999999997,
+  "durationSec": 33.454007000000004,
+  "softCapExceeded": false,
+  "requestedLeadInMs": 200,
+  "availableLeadInMs": 150,
+  "fadeInMs": 15,
+  "stoppedBySurahEnd": false,
+  "ayahs": [
+    {
+      "number": 1,
+      "arabicWords": [
+        "يَـٰٓأَيُّهَا",
+        "ٱلَّذِينَ",
+        "ءَامَنُوٓا۟",
+        "أَوْفُوا۟",
+        "بِٱلْعُقُودِ ۚ",
+        "أُحِلَّتْ",
+        "لَكُم",
+        "بَهِيمَةُ",
+        "ٱلْأَنْعَـٰمِ",
+        "إِلَّا",
+        "مَا",
+        "يُتْلَىٰ",
+        "عَلَيْكُمْ",
+        "غَيْرَ",
+        "مُحِلِّى",
+        "ٱلصَّيْدِ",
+        "وَأَنتُمْ",
+        "حُرُمٌ ۗ",
+        "إِنَّ",
+        "ٱللَّهَ",
+        "يَحْكُمُ",
+        "مَا",
+        "يُرِيدُ"
+      ],
+      "translation": "O you who have believed, fulfill [all] contracts. Lawful for you are the animals of grazing livestock except for that which is recited to you [in this Qur’ān] - hunting not being permitted while you are in the state of iḥrām. Indeed, Allāh ordains what He intends.",
+      "ayahStartMs": 9477,
+      "ayahEndMs": 33454,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 9627,
+          "endMs": 11235
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 11235,
+          "endMs": 12348
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 12348,
+          "endMs": 13709
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 13709,
+          "endMs": 14822
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 14822,
+          "endMs": 16553
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 16553,
+          "endMs": 17667
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 17667,
+          "endMs": 18285
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 18285,
+          "endMs": 19398
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 19398,
+          "endMs": 21006
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 21006,
+          "endMs": 21748
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 21748,
+          "endMs": 22119
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 22119,
+          "endMs": 23109
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 23109,
+          "endMs": 24346
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 24346,
+          "endMs": 25088
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 25088,
+          "endMs": 26077
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 26077,
+          "endMs": 27191
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 27191,
+          "endMs": 28304
+        },
+        {
+          "wordIndex": 17,
+          "startMs": 28304,
+          "endMs": 29293
+        },
+        {
+          "wordIndex": 18,
+          "startMs": 29293,
+          "endMs": 29912
+        },
+        {
+          "wordIndex": 19,
+          "startMs": 29912,
+          "endMs": 30777
+        },
+        {
+          "wordIndex": 20,
+          "startMs": 30777,
+          "endMs": 31767
+        },
+        {
+          "wordIndex": 21,
+          "startMs": 31767,
+          "endMs": 32138
+        },
+        {
+          "wordIndex": 22,
+          "startMs": 32138,
+          "endMs": 33004
+        }
+      ],
+      "pages": [
+        [
+          0,
+          11
+        ],
+        [
+          12,
+          22
+        ]
+      ],
+      "showTranslation": false
+    }
+  ],
+  "fadeOutMs": 100,
+  "restScreens": [
+    {
+      "overlayIndex": 27,
+      "startSec": 9.627,
+      "endSec": 9.627,
+      "kind": "ayah",
+      "ayah": 1,
+      "from": 0,
+      "to": 11,
+      "hideEnglish": true
+    }
+  ],
+  "reciterName": "Saad Al-Ghamdi",
+  "reciterNameArabic": "سعد الغامدي",
+  "fileBytes": 15723736,
+  "fileDurationSec": 33.482993,
+  "audioLevels": {
+    "first50ms": {
+      "meanDb": -90.3,
+      "maxDb": -78.3
+    },
+    "first100ms": {
+      "meanDb": -85.5,
+      "maxDb": -73.4
+    },
+    "first250ms": {
+      "meanDb": -26.6,
+      "maxDb": -4.9
+    },
+    "last300ms": {
+      "meanDb": -32.4,
+      "maxDb": -16.2
+    },
+    "last250ms": {
+      "meanDb": -32.4,
+      "maxDb": -16.2
+    },
+    "last50ms": {
+      "meanDb": -40.7,
+      "maxDb": -27.7
+    }
+  },
+  "sourceLevels": {
+    "beforeCut100ms": null,
+    "afterCut100ms": null,
+    "startsAtFileBeginning": true,
+    "startCutInSilence": null,
+    "endCutInSilence": null
+  },
+  "audioCut": {
+    "start": {
+      "cutOffsetMs": 133,
+      "levelDb": -45
+    },
+    "end": {
+      "extendedMs": 0,
+      "fadeOutMs": 100,
+      "levelAtApiEndDb": -24,
+      "speechDb": -19,
+      "reason": "the source recording ends while the voice still sounds: extended to the file end (max 250 ms) with a 100 ms fade"
+    }
+  },
+  "envelope": {
+    "startFinal": [
+      -90,
+      -90,
+      -84,
+      -78,
+      -81,
+      -76,
+      -75,
+      -75,
+      -54,
+      -23,
+      -7,
+      -7,
+      -6,
+      -8,
+      -14,
+      -17,
+      -14,
+      -17,
+      -10,
+      -10,
+      -10,
+      -9,
+      -8,
+      -9,
+      -9,
+      -16,
+      -18,
+      -11,
+      -8,
+      -7,
+      -8,
+      -15,
+      -14,
+      -18,
+      -17,
+      -9,
+      -9,
+      -13,
+      -13,
+      -11,
+      -10,
+      -8,
+      -10,
+      -9,
+      -10,
+      -6,
+      -6,
+      -3,
+      -2,
+      -4,
+      -5,
+      -4,
+      -7,
+      -9,
+      -15,
+      -20,
+      -19,
+      -17,
+      -14,
+      -11
+    ],
+    "startSource": [
+      -31,
+      -33,
+      -33,
+      -35,
+      -37,
+      -34,
+      -35,
+      -13,
+      -11,
+      -9,
+      -7,
+      -5,
+      -5,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -2,
+      -1,
+      -3,
+      -3,
+      -2,
+      -2,
+      -3,
+      -2,
+      -3,
+      -5,
+      -3,
+      -2,
+      -1,
+      -2,
+      -1,
+      -2,
+      -2,
+      -1,
+      -2,
+      -3,
+      -5,
+      -5,
+      -4,
+      -5,
+      -3,
+      -3,
+      -5,
+      -3,
+      -5,
+      -3,
+      -4,
+      -5
+    ],
+    "endFinal": [
+      -25,
+      -24,
+      -24,
+      -23,
+      -24,
+      -23,
+      -25,
+      -24,
+      -27,
+      -30,
+      -28,
+      -30,
+      -30,
+      -42
+    ],
+    "endSource": [
+      -27,
+      -24,
+      -27,
+      -24,
+      -26,
+      -23,
+      -22,
+      -25,
+      -24,
+      -29,
+      -28,
+      -27,
+      -24,
+      -24
+    ],
+    "tailSource": [],
+    "stepMs": 20
+  },
+  "voiceOnset": {
+    "apiFirstWordMs": 150,
+    "noiseFloorDb": -35,
+    "speechPeakDb": -1,
+    "thresholdDb": -23,
+    "applied": true,
+    "voiceOnsetMsInSource": 150,
+    "trimmedMs": 0,
+    "leadInBeforeOnsetMs": 150,
+    "firstWordMsBefore": 150,
+    "firstWordMsAfter": 150
+  },
+  "naturalEnd": {
+    "extendedMs": 0,
+    "fadeOutMs": 100,
+    "levelAtApiEndDb": -24,
+    "speechDb": -19,
+    "reason": "the source recording ends while the voice still sounds: extended to the file end (max 250 ms) with a 100 ms fade"
+  },
+  "splitCuts": null
+}

@@ -1,0 +1,343 @@
+{
+  "bismillah": null,
+  "ayahLevel": true,
+  "partEndsMidAyah": false,
+  "surah": 5,
+  "surahNameArabic": "المائدة",
+  "surahNameEnglish": "Al-Ma'idah",
+  "translationId": 20,
+  "reciterId": 13,
+  "audioUrl": "file:///tmp/ajmi-nNxCys/clip.mp3",
+  "audioSource": "quranicaudio.com sa3d_al-ghaamidi (Quran.com audio 13)",
+  "explicitRange": true,
+  "ayahStart": 9,
+  "ayahEnd": 11,
+  "clipStartSec": 0,
+  "clipEndSec": 43.16,
+  "durationSec": 43.16,
+  "softCapExceeded": false,
+  "requestedLeadInMs": 200,
+  "availableLeadInMs": 120,
+  "fadeInMs": 15,
+  "stoppedBySurahEnd": false,
+  "ayahs": [
+    {
+      "number": 9,
+      "arabicWords": [
+        "وَعَدَ",
+        "ٱللَّهُ",
+        "ٱلَّذِينَ",
+        "ءَامَنُوا۟",
+        "وَعَمِلُوا۟",
+        "ٱلصَّـٰلِحَـٰتِ ۙ",
+        "لَهُم",
+        "مَّغْفِرَةٌ",
+        "وَأَجْرٌ",
+        "عَظِيمٌ"
+      ],
+      "translation": "Allāh has promised those who believe and do righteous deeds [that] for them there is forgiveness and great reward.",
+      "ayahStartMs": 0,
+      "ayahEndMs": 10180,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 150,
+          "endMs": 782
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 782,
+          "endMs": 1519
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 1519,
+          "endMs": 2466
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 2466,
+          "endMs": 3519
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 3519,
+          "endMs": 4677
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 4677,
+          "endMs": 6466
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 6466,
+          "endMs": 6993
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 6993,
+          "endMs": 8151
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 8151,
+          "endMs": 8993
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 8993,
+          "endMs": 9730
+        }
+      ],
+      "pages": [
+        [
+          0,
+          9
+        ]
+      ],
+      "showTranslation": true
+    },
+    {
+      "number": 10,
+      "arabicWords": [
+        "وَٱلَّذِينَ",
+        "كَفَرُوا۟",
+        "وَكَذَّبُوا۟",
+        "بِـَٔايَـٰتِنَآ",
+        "أُو۟لَـٰٓئِكَ",
+        "أَصْحَـٰبُ",
+        "ٱلْجَحِيمِ"
+      ],
+      "translation": "But those who disbelieve and deny Our signs - those are the companions of Hellfire.",
+      "ayahStartMs": 10180,
+      "ayahEndMs": 20040,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 10330,
+          "endMs": 11588
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 11588,
+          "endMs": 12616
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 12616,
+          "endMs": 13988
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 13988,
+          "endMs": 15817
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 15817,
+          "endMs": 17304
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 17304,
+          "endMs": 18447
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 18447,
+          "endMs": 19590
+        }
+      ],
+      "pages": [
+        [
+          0,
+          6
+        ]
+      ],
+      "showTranslation": true
+    },
+    {
+      "number": 11,
+      "arabicWords": [
+        "يَـٰٓأَيُّهَا",
+        "ٱلَّذِينَ",
+        "ءَامَنُوا۟",
+        "ٱذْكُرُوا۟",
+        "نِعْمَتَ",
+        "ٱللَّهِ",
+        "عَلَيْكُمْ",
+        "إِذْ",
+        "هَمَّ",
+        "قَوْمٌ",
+        "أَن",
+        "يَبْسُطُوٓا۟",
+        "إِلَيْكُمْ",
+        "أَيْدِيَهُمْ",
+        "فَكَفَّ",
+        "أَيْدِيَهُمْ",
+        "عَنكُمْ ۖ",
+        "وَٱتَّقُوا۟",
+        "ٱللَّهَ ۚ",
+        "وَعَلَى",
+        "ٱللَّهِ",
+        "فَلْيَتَوَكَّلِ",
+        "ٱلْمُؤْمِنُونَ"
+      ],
+      "translation": "O you who have believed, remember the favor of Allāh upon you when a people determined to extend their hands [in aggression] against you, but He withheld their hands from you; and fear Allāh. And upon Allāh let the believers rely.",
+      "ayahStartMs": 20040,
+      "ayahEndMs": 43160,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 20190,
+          "endMs": 21584
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 21584,
+          "endMs": 22549
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 22549,
+          "endMs": 23622
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 23622,
+          "endMs": 24694
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 24694,
+          "endMs": 25552
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 25552,
+          "endMs": 26303
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 26303,
+          "endMs": 27375
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 27375,
+          "endMs": 27804
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 27804,
+          "endMs": 28340
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 28340,
+          "endMs": 28984
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 28984,
+          "endMs": 29305
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 29305,
+          "endMs": 30592
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 30592,
+          "endMs": 31664
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 31664,
+          "endMs": 32951
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 32951,
+          "endMs": 33702
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 33702,
+          "endMs": 34989
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 34989,
+          "endMs": 35954
+        },
+        {
+          "wordIndex": 17,
+          "startMs": 35954,
+          "endMs": 37134
+        },
+        {
+          "wordIndex": 18,
+          "startMs": 37134,
+          "endMs": 38099
+        },
+        {
+          "wordIndex": 19,
+          "startMs": 38099,
+          "endMs": 38849
+        },
+        {
+          "wordIndex": 20,
+          "startMs": 38849,
+          "endMs": 39600
+        },
+        {
+          "wordIndex": 21,
+          "startMs": 39600,
+          "endMs": 41209
+        },
+        {
+          "wordIndex": 22,
+          "startMs": 41209,
+          "endMs": 42710
+        }
+      ],
+      "pages": [
+        [
+          0,
+          11
+        ],
+        [
+          12,
+          22
+        ]
+      ],
+      "showTranslation": false
+    }
+  ],
+  "fadeOutMs": 40,
+  "restScreens": [
+    {
+      "overlayIndex": 40,
+      "startSec": 0,
+      "endSec": 0.15,
+      "kind": "ayah",
+      "ayah": 9,
+      "from": 0,
+      "to": 9,
+      "hideEnglish": false
+    },
+    {
+      "overlayIndex": 41,
+      "startSec": 20.19,
+      "endSec": 20.19,
+      "kind": "ayah",
+      "ayah": 11,
+      "from": 0,
+      "to": 11,
+      "hideEnglish": true
+    }
+  ]
+}

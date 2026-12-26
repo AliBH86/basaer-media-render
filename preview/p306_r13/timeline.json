@@ -1,0 +1,360 @@
+{
+  "bismillah": null,
+  "ayahLevel": true,
+  "partEndsMidAyah": false,
+  "surah": 5,
+  "surahNameArabic": "المائدة",
+  "surahNameEnglish": "Al-Ma'idah",
+  "translationId": 20,
+  "reciterId": 13,
+  "audioUrl": "file:///tmp/ajmi-BCL0xa/clip.mp3",
+  "audioSource": "quranicaudio.com sa3d_al-ghaamidi (Quran.com audio 13)",
+  "explicitRange": true,
+  "ayahStart": 7,
+  "ayahEnd": 8,
+  "clipStartSec": 0.07,
+  "clipEndSec": 45.76,
+  "durationSec": 45.69,
+  "softCapExceeded": false,
+  "requestedLeadInMs": 200,
+  "availableLeadInMs": 150,
+  "fadeInMs": 15,
+  "stoppedBySurahEnd": false,
+  "ayahs": [
+    {
+      "number": 7,
+      "arabicWords": [
+        "وَٱذْكُرُوا۟",
+        "نِعْمَةَ",
+        "ٱللَّهِ",
+        "عَلَيْكُمْ",
+        "وَمِيثَـٰقَهُ",
+        "ٱلَّذِى",
+        "وَاثَقَكُم",
+        "بِهِۦٓ",
+        "إِذْ",
+        "قُلْتُمْ",
+        "سَمِعْنَا",
+        "وَأَطَعْنَا ۖ",
+        "وَٱتَّقُوا۟",
+        "ٱللَّهَ ۚ",
+        "إِنَّ",
+        "ٱللَّهَ",
+        "عَلِيمٌ",
+        "بِذَاتِ",
+        "ٱلصُّدُورِ"
+      ],
+      "translation": "And remember the favor of Allāh upon you and His covenant with which He bound you when you said, \"We hear and we obey\"; and fear Allāh. Indeed, Allāh is Knowing of that within the breasts.",
+      "ayahStartMs": 0,
+      "ayahEndMs": 18110,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 150,
+          "endMs": 1374
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 1374,
+          "endMs": 2237
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 2237,
+          "endMs": 2992
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 2992,
+          "endMs": 4071
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 4071,
+          "endMs": 5473
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 5473,
+          "endMs": 6228
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 6228,
+          "endMs": 7306
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 7306,
+          "endMs": 7953
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 7953,
+          "endMs": 8385
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 8385,
+          "endMs": 9247
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 9247,
+          "endMs": 10218
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 10218,
+          "endMs": 11620
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 11620,
+          "endMs": 12807
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 12807,
+          "endMs": 13777
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 13777,
+          "endMs": 14317
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 14317,
+          "endMs": 15072
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 15072,
+          "endMs": 15827
+        },
+        {
+          "wordIndex": 17,
+          "startMs": 15827,
+          "endMs": 16581
+        },
+        {
+          "wordIndex": 18,
+          "startMs": 16581,
+          "endMs": 17660
+        }
+      ],
+      "pages": [
+        [
+          0,
+          11
+        ],
+        [
+          12,
+          18
+        ]
+      ],
+      "showTranslation": false
+    },
+    {
+      "number": 8,
+      "arabicWords": [
+        "يَـٰٓأَيُّهَا",
+        "ٱلَّذِينَ",
+        "ءَامَنُوا۟",
+        "كُونُوا۟",
+        "قَوَّٰمِينَ",
+        "لِلَّهِ",
+        "شُهَدَآءَ",
+        "بِٱلْقِسْطِ ۖ",
+        "وَلَا",
+        "يَجْرِمَنَّكُمْ",
+        "شَنَـَٔانُ",
+        "قَوْمٍ",
+        "عَلَىٰٓ",
+        "أَلَّا",
+        "تَعْدِلُوا۟ ۚ",
+        "ٱعْدِلُوا۟",
+        "هُوَ",
+        "أَقْرَبُ",
+        "لِلتَّقْوَىٰ ۖ",
+        "وَٱتَّقُوا۟",
+        "ٱللَّهَ ۚ",
+        "إِنَّ",
+        "ٱللَّهَ",
+        "خَبِيرٌ",
+        "بِمَا",
+        "تَعْمَلُونَ"
+      ],
+      "translation": "O you who have believed, be persistently standing firm for Allāh, witnesses in justice, and do not let the hatred of a people prevent you from being just. Be just; that is nearer to righteousness. And fear Allāh; indeed, Allāh is [fully] Aware of what you do.",
+      "ayahStartMs": 18110,
+      "ayahEndMs": 45690,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 18260,
+          "endMs": 19759
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 19759,
+          "endMs": 20797
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 20797,
+          "endMs": 21950
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 21950,
+          "endMs": 22872
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 22872,
+          "endMs": 24140
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 24140,
+          "endMs": 24947
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 24947,
+          "endMs": 26100
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 26100,
+          "endMs": 27599
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 27599,
+          "endMs": 28176
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 28176,
+          "endMs": 29905
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 29905,
+          "endMs": 31058
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 31058,
+          "endMs": 31750
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 31750,
+          "endMs": 32557
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 32557,
+          "endMs": 33249
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 33249,
+          "endMs": 34748
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 34748,
+          "endMs": 35901
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 35901,
+          "endMs": 36362
+        },
+        {
+          "wordIndex": 17,
+          "startMs": 36362,
+          "endMs": 37284
+        },
+        {
+          "wordIndex": 18,
+          "startMs": 37284,
+          "endMs": 38899
+        },
+        {
+          "wordIndex": 19,
+          "startMs": 38899,
+          "endMs": 40167
+        },
+        {
+          "wordIndex": 20,
+          "startMs": 40167,
+          "endMs": 41205
+        },
+        {
+          "wordIndex": 21,
+          "startMs": 41205,
+          "endMs": 41781
+        },
+        {
+          "wordIndex": 22,
+          "startMs": 41781,
+          "endMs": 42588
+        },
+        {
+          "wordIndex": 23,
+          "startMs": 42588,
+          "endMs": 43395
+        },
+        {
+          "wordIndex": 24,
+          "startMs": 43395,
+          "endMs": 43972
+        },
+        {
+          "wordIndex": 25,
+          "startMs": 43972,
+          "endMs": 45240
+        }
+      ],
+      "pages": [
+        [
+          0,
+          14
+        ],
+        [
+          15,
+          25
+        ]
+      ],
+      "showTranslation": false
+    }
+  ],
+  "fadeOutMs": 100,
+  "restScreens": [
+    {
+      "overlayIndex": 45,
+      "startSec": 0,
+      "endSec": 0.15,
+      "kind": "ayah",
+      "ayah": 7,
+      "from": 0,
+      "to": 11,
+      "hideEnglish": true
+    },
+    {
+      "overlayIndex": 46,
+      "startSec": 18.26,
+      "endSec": 18.26,
+      "kind": "ayah",
+      "ayah": 8,
+      "from": 0,
+      "to": 14,
+      "hideEnglish": true
+    }
+  ]
+}

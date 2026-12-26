@@ -1,0 +1,426 @@
+{
+  "bismillah": null,
+  "ayahLevel": true,
+  "partEndsMidAyah": false,
+  "surah": 5,
+  "surahNameArabic": "المائدة",
+  "surahNameEnglish": "Al-Ma'idah",
+  "translationId": 20,
+  "reciterId": 13,
+  "audioUrl": "file:///tmp/ajmi-sqS478/clip.mp3",
+  "audioSource": "quranicaudio.com sa3d_al-ghaamidi (Quran.com audio 13)",
+  "explicitRange": true,
+  "ayahStart": 85,
+  "ayahEnd": 88,
+  "clipStartSec": 0,
+  "clipEndSec": 55.54,
+  "durationSec": 55.54,
+  "softCapExceeded": false,
+  "requestedLeadInMs": 200,
+  "availableLeadInMs": 140,
+  "fadeInMs": 15,
+  "stoppedBySurahEnd": false,
+  "ayahs": [
+    {
+      "number": 85,
+      "arabicWords": [
+        "فَأَثَـٰبَهُمُ",
+        "ٱللَّهُ",
+        "بِمَا",
+        "قَالُوا۟",
+        "جَنَّـٰتٍ",
+        "تَجْرِى",
+        "مِن",
+        "تَحْتِهَا",
+        "ٱلْأَنْهَـٰرُ",
+        "خَـٰلِدِينَ",
+        "فِيهَا ۚ",
+        "وَذَٰلِكَ",
+        "جَزَآءُ",
+        "ٱلْمُحْسِنِينَ"
+      ],
+      "translation": "So Allāh rewarded them for what they said with gardens [in Paradise] beneath which rivers flow, wherein they abide eternally. And that is the reward of doers of good.",
+      "ayahStartMs": 0,
+      "ayahEndMs": 15960,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 150,
+          "endMs": 1870
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 1870,
+          "endMs": 2730
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 2730,
+          "endMs": 3345
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 3345,
+          "endMs": 4328
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 4328,
+          "endMs": 5434
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 5434,
+          "endMs": 6294
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 6294,
+          "endMs": 6663
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 6663,
+          "endMs": 7769
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 7769,
+          "endMs": 9366
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 9366,
+          "endMs": 10718
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 10718,
+          "endMs": 11701
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 11701,
+          "endMs": 12807
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 12807,
+          "endMs": 13790
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 13790,
+          "endMs": 15510
+        }
+      ],
+      "pages": [
+        [
+          0,
+          13
+        ]
+      ],
+      "showTranslation": true
+    },
+    {
+      "number": 86,
+      "arabicWords": [
+        "وَٱلَّذِينَ",
+        "كَفَرُوا۟",
+        "وَكَذَّبُوا۟",
+        "بِـَٔايَـٰتِنَآ",
+        "أُو۟لَـٰٓئِكَ",
+        "أَصْحَـٰبُ",
+        "ٱلْجَحِيمِ"
+      ],
+      "translation": "But those who disbelieved and denied Our signs - they are the companions of Hellfire.",
+      "ayahStartMs": 15960,
+      "ayahEndMs": 26400,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 16110,
+          "endMs": 17446
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 17446,
+          "endMs": 18540
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 18540,
+          "endMs": 19997
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 19997,
+          "endMs": 21941
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 21941,
+          "endMs": 23520
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 23520,
+          "endMs": 24735
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 24735,
+          "endMs": 25950
+        }
+      ],
+      "pages": [
+        [
+          0,
+          6
+        ]
+      ],
+      "showTranslation": true
+    },
+    {
+      "number": 87,
+      "arabicWords": [
+        "يَـٰٓأَيُّهَا",
+        "ٱلَّذِينَ",
+        "ءَامَنُوا۟",
+        "لَا",
+        "تُحَرِّمُوا۟",
+        "طَيِّبَـٰتِ",
+        "مَآ",
+        "أَحَلَّ",
+        "ٱللَّهُ",
+        "لَكُمْ",
+        "وَلَا",
+        "تَعْتَدُوٓا۟ ۚ",
+        "إِنَّ",
+        "ٱللَّهَ",
+        "لَا",
+        "يُحِبُّ",
+        "ٱلْمُعْتَدِينَ"
+      ],
+      "translation": "O you who have believed, do not prohibit the good things which Allāh has made lawful to you and do not transgress. Indeed, Allāh does not like transgressors.",
+      "ayahStartMs": 26400,
+      "ayahEndMs": 42500,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 26550,
+          "endMs": 28021
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 28021,
+          "endMs": 29039
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 29039,
+          "endMs": 30170
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 30170,
+          "endMs": 30510
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 30510,
+          "endMs": 31868
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 31868,
+          "endMs": 33112
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 33112,
+          "endMs": 33565
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 33565,
+          "endMs": 34357
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 34357,
+          "endMs": 35149
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 35149,
+          "endMs": 35827
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 35827,
+          "endMs": 36393
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 36393,
+          "endMs": 37977
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 37977,
+          "endMs": 38543
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 38543,
+          "endMs": 39335
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 39335,
+          "endMs": 39674
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 39674,
+          "endMs": 40466
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 40466,
+          "endMs": 42050
+        }
+      ],
+      "pages": [
+        [
+          0,
+          16
+        ]
+      ],
+      "showTranslation": true
+    },
+    {
+      "number": 88,
+      "arabicWords": [
+        "وَكُلُوا۟",
+        "مِمَّا",
+        "رَزَقَكُمُ",
+        "ٱللَّهُ",
+        "حَلَـٰلًا",
+        "طَيِّبًا ۚ",
+        "وَٱتَّقُوا۟",
+        "ٱللَّهَ",
+        "ٱلَّذِىٓ",
+        "أَنتُم",
+        "بِهِۦ",
+        "مُؤْمِنُونَ"
+      ],
+      "translation": "And eat of what Allāh has provided for you [which is] lawful and good. And fear Allāh, in whom you are believers.",
+      "ayahStartMs": 42500,
+      "ayahEndMs": 55540,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 42650,
+          "endMs": 43781
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 43781,
+          "endMs": 44535
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 44535,
+          "endMs": 45791
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 45791,
+          "endMs": 46671
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 46671,
+          "endMs": 47802
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 47802,
+          "endMs": 49058
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 49058,
+          "endMs": 50441
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 50441,
+          "endMs": 51320
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 51320,
+          "endMs": 52326
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 52326,
+          "endMs": 53079
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 53079,
+          "endMs": 53708
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 53708,
+          "endMs": 55090
+        }
+      ],
+      "pages": [
+        [
+          0,
+          11
+        ]
+      ],
+      "showTranslation": true
+    }
+  ],
+  "fadeOutMs": 100,
+  "restScreens": [
+    {
+      "overlayIndex": 50,
+      "startSec": 0,
+      "endSec": 0.15,
+      "kind": "ayah",
+      "ayah": 85,
+      "from": 0,
+      "to": 13,
+      "hideEnglish": false
+    },
+    {
+      "overlayIndex": 51,
+      "startSec": 26.55,
+      "endSec": 26.55,
+      "kind": "ayah",
+      "ayah": 87,
+      "from": 0,
+      "to": 16,
+      "hideEnglish": false
+    },
+    {
+      "overlayIndex": 52,
+      "startSec": 42.65,
+      "endSec": 42.65,
+      "kind": "ayah",
+      "ayah": 88,
+      "from": 0,
+      "to": 11,
+      "hideEnglish": false
+    }
+  ]
+}
