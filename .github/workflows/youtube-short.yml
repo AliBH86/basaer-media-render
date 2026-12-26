@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {part: "301", rec: "13"}
+          - {part: "351", rec: "13"}
     steps:
       # Public repo (2026-10-21): the n8n return link and the YouTube upload link are read from the event file (never written
       # into a printed command) and masked, so they never appear in the public run log.
@@ -115,4 +115,4 @@ jobs:
         with: {pattern: "pv-*", merge-multiple: true, path: preview}
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f preview && git commit -qm "TEST ONLY: previews" && git push origin HEAD:claude/test-reciter-swap-out301 --force
+          git add -f preview && git commit -qm "TEST ONLY: previews" && git push origin HEAD:claude/test-reciter-swap-out351 --force
