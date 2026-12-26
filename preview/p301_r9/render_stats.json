@@ -1,0 +1,516 @@
+{
+  "elapsedSec": 149.642,
+  "requestedStyle": "footage",
+  "actualStyle": "footage",
+  "bismillah": {
+    "source": "reciter 9 Al-Fatiha 1:1",
+    "clipSec": 5.04,
+    "withPauseSec": 5.49
+  },
+  "partEndsMidAyah": false,
+  "surah": 5,
+  "surahNameArabic": "المائدة",
+  "surahNameEnglish": "Al-Ma'idah",
+  "translationId": 20,
+  "reciterId": 9,
+  "audioUrl": "https://download.quranicaudio.com/qdc/siddiq_minshawi/murattal/5.mp3",
+  "explicitRange": true,
+  "ayahStart": 1,
+  "ayahEnd": 1,
+  "clipStartSec": 0.64,
+  "clipEndSec": 32.21,
+  "durationSec": 37.06,
+  "softCapExceeded": false,
+  "requestedLeadInMs": 200,
+  "availableLeadInMs": 150,
+  "fadeInMs": 15,
+  "stoppedBySurahEnd": false,
+  "ayahs": [
+    {
+      "number": 1,
+      "arabicWords": [
+        "يَـٰٓأَيُّهَا",
+        "ٱلَّذِينَ",
+        "ءَامَنُوٓا۟",
+        "أَوْفُوا۟",
+        "بِٱلْعُقُودِ ۚ",
+        "أُحِلَّتْ",
+        "لَكُم",
+        "بَهِيمَةُ",
+        "ٱلْأَنْعَـٰمِ",
+        "إِلَّا",
+        "مَا",
+        "يُتْلَىٰ",
+        "عَلَيْكُمْ",
+        "غَيْرَ",
+        "مُحِلِّى",
+        "ٱلصَّيْدِ",
+        "وَأَنتُمْ",
+        "حُرُمٌ ۗ",
+        "إِنَّ",
+        "ٱللَّهَ",
+        "يَحْكُمُ",
+        "مَا",
+        "يُرِيدُ"
+      ],
+      "translation": "O you who have believed, fulfill [all] contracts. Lawful for you are the animals of grazing livestock except for that which is recited to you [in this Qur’ān] - hunting not being permitted while you are in the state of iḥrām. Indeed, Allāh ordains what He intends.",
+      "ayahStartMs": 5490,
+      "ayahEndMs": 37060,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 5640,
+          "endMs": 8270
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 8270,
+          "endMs": 9470
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 9470,
+          "endMs": 11570
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 11570,
+          "endMs": 12620
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 12620,
+          "endMs": 14270
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 14290,
+          "endMs": 16710
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 16710,
+          "endMs": 18020
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 18020,
+          "endMs": 19300
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 19300,
+          "endMs": 20770
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 20770,
+          "endMs": 21590
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 21590,
+          "endMs": 22020
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 22020,
+          "endMs": 23120
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 23120,
+          "endMs": 24370
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 24370,
+          "endMs": 25090
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 25090,
+          "endMs": 26080
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 26080,
+          "endMs": 27170
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 27170,
+          "endMs": 29210
+        },
+        {
+          "wordIndex": 17,
+          "startMs": 29210,
+          "endMs": 29840
+        },
+        {
+          "wordIndex": 18,
+          "startMs": 29860,
+          "endMs": 32400
+        },
+        {
+          "wordIndex": 19,
+          "startMs": 32400,
+          "endMs": 33530
+        },
+        {
+          "wordIndex": 20,
+          "startMs": 33530,
+          "endMs": 34610
+        },
+        {
+          "wordIndex": 21,
+          "startMs": 34610,
+          "endMs": 35120
+        },
+        {
+          "wordIndex": 22,
+          "startMs": 35120,
+          "endMs": 36235
+        }
+      ],
+      "pages": [
+        [
+          0,
+          11
+        ],
+        [
+          12,
+          22
+        ]
+      ],
+      "showTranslation": false
+    }
+  ],
+  "fadeOutMs": 40,
+  "restScreens": [
+    {
+      "overlayIndex": 27,
+      "startSec": 0,
+      "endSec": 0.02,
+      "kind": "bismillah"
+    },
+    {
+      "overlayIndex": 28,
+      "startSec": 4.545,
+      "endSec": 5.64,
+      "kind": "ayah",
+      "ayah": 1,
+      "from": 0,
+      "to": 11,
+      "hideEnglish": true
+    }
+  ],
+  "reciterName": "Mohamed Siddiq Al-Minshawi",
+  "reciterNameArabic": "محمد صديق المنشاوي",
+  "fileBytes": 15688173,
+  "fileDurationSec": 37.081995,
+  "audioLevels": {
+    "first50ms": {
+      "meanDb": -90.3,
+      "maxDb": -80.8
+    },
+    "first100ms": {
+      "meanDb": -90.3,
+      "maxDb": -80.8
+    },
+    "first250ms": {
+      "meanDb": -90.3,
+      "maxDb": -80.8
+    },
+    "last300ms": {
+      "meanDb": -56.6,
+      "maxDb": -41.1
+    },
+    "last250ms": {
+      "meanDb": -57.7,
+      "maxDb": -43.2
+    },
+    "last50ms": {
+      "meanDb": -91,
+      "maxDb": -78.3
+    }
+  },
+  "sourceLevels": {
+    "beforeCut100ms": {
+      "meanDb": -79.2,
+      "maxDb": -68.7
+    },
+    "afterCut100ms": {
+      "meanDb": -61.4,
+      "maxDb": -49.8
+    },
+    "startsAtFileBeginning": false,
+    "startCutInSilence": true,
+    "endCutInSilence": true
+  },
+  "audioCut": {
+    "start": {
+      "cutOffsetMs": 138,
+      "levelDb": -79.5
+    },
+    "end": {
+      "extendedMs": 0,
+      "fadeOutMs": 40,
+      "levelAtApiEndDb": -56,
+      "reason": "already quiet at the ayah end"
+    }
+  },
+  "envelope": {
+    "startFinal": [
+      -84,
+      -84,
+      -90,
+      -84,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -90,
+      -66,
+      -28,
+      -19,
+      -18,
+      -19,
+      -19,
+      -20,
+      -26,
+      -25,
+      -25,
+      -28,
+      -28,
+      -25,
+      -18,
+      -15,
+      -14,
+      -14,
+      -15,
+      -12,
+      -11,
+      -11,
+      -10,
+      -10,
+      -12,
+      -12,
+      -12,
+      -12,
+      -13,
+      -11,
+      -10,
+      -10,
+      -10,
+      -9,
+      -10,
+      -4,
+      -4,
+      -3,
+      -4,
+      -3,
+      -3
+    ],
+    "startSource": [
+      -75,
+      -76,
+      -75,
+      -73,
+      -75,
+      -75,
+      -76,
+      -26,
+      -18,
+      -15,
+      -12,
+      -11,
+      -9,
+      -6,
+      -6,
+      -6,
+      -5,
+      -6,
+      -6,
+      -6,
+      -5,
+      -5,
+      -5,
+      -6,
+      -5,
+      -5,
+      -4,
+      -5,
+      -5,
+      -5,
+      -5,
+      -6,
+      -6,
+      -6,
+      -5,
+      -4,
+      -5,
+      -5,
+      -6,
+      -4,
+      -4,
+      -5,
+      -6,
+      -6,
+      -5,
+      -5,
+      -6,
+      -6,
+      -7,
+      -5,
+      -5,
+      -5,
+      -5,
+      -5,
+      -4,
+      -4,
+      -4,
+      -4,
+      -4
+    ],
+    "endFinal": [
+      -48,
+      -45,
+      -51,
+      -49,
+      -50,
+      -51,
+      -52,
+      -50,
+      -52,
+      -53,
+      -51,
+      -55,
+      -84,
+      -90
+    ],
+    "endSource": [
+      -46,
+      -46,
+      -47,
+      -49,
+      -50,
+      -51,
+      -52,
+      -50,
+      -50,
+      -52,
+      -51,
+      -51,
+      -56,
+      -90
+    ],
+    "tailSource": [
+      -53,
+      -54,
+      -56,
+      -55,
+      -56,
+      -57,
+      -60,
+      -62,
+      -60,
+      -60,
+      -62,
+      -62,
+      -62,
+      -62,
+      -62,
+      -64,
+      -63,
+      -67,
+      -65,
+      -69,
+      -67,
+      -69,
+      -67,
+      -68,
+      -69,
+      -70,
+      -69,
+      -69,
+      -70,
+      -71,
+      -71,
+      -71,
+      -70,
+      -71,
+      -73,
+      -73,
+      -73,
+      -75,
+      -30,
+      -27,
+      -17,
+      -13,
+      -10,
+      -8,
+      -7,
+      -7,
+      -9,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -6,
+      -6,
+      -6,
+      -5,
+      -6,
+      -7,
+      -6,
+      -7,
+      -5,
+      -5,
+      -5,
+      -6,
+      -5,
+      -6,
+      -6,
+      -5,
+      -6,
+      -5,
+      -5,
+      -4,
+      -5,
+      -5
+    ],
+    "stepMs": 20
+  },
+  "voiceOnset": {
+    "apiFirstWordMs": 0,
+    "noiseFloorDb": -69,
+    "speechPeakDb": -4,
+    "thresholdDb": -29,
+    "applied": true,
+    "voiceOnsetMsInSource": 790,
+    "trimmedMs": 640,
+    "leadInBeforeOnsetMs": 150,
+    "firstWordMsBefore": 0,
+    "firstWordMsAfter": 150
+  },
+  "naturalEnd": {
+    "extendedMs": 0,
+    "fadeOutMs": 40,
+    "levelAtApiEndDb": -56,
+    "reason": "already quiet at the ayah end"
+  },
+  "splitCuts": null
+}
