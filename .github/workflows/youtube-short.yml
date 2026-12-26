@@ -29,9 +29,6 @@ jobs:
           - {part: "320", rec: "13"}
           - {part: "325", rec: "13"}
           - {part: "336", rec: "13"}
-          - {part: "301", rec: "9"}
-          - {part: "320", rec: "9"}
-          - {part: "325", rec: "9"}
     steps:
       # Public repo (2026-10-21): the n8n return link and the YouTube upload link are read from the event file (never written
       # into a printed command) and masked, so they never appear in the public run log.
@@ -109,7 +106,7 @@ jobs:
           ffmpeg -nostdin -loglevel error -y -i "$V" -vf scale=720:-2 -c:v libx264 -crf 25 -preset fast -c:a aac -b:a 128k -movflags +faststart pv/$N/$N.mp4
           ffmpeg -nostdin -loglevel error -y -i "$V" -vf "fps=1/2,crop=1080:900:0:300,scale=360:-2,tile=6x5" -frames:v 1 -q:v 3 pv/$N/tile.jpg
           ffmpeg -nostdin -loglevel error -y -i "$V" -ac 1 -ar 16000 /tmp/v.wav
-          python scripts/studio_transcribe.py /tmp/v.wav medium pv/$N/heard.json || true
+          python scripts/hear.py /tmp/v.wav pv/$N/heard.json || true
           cp out/*.json pv/$N/; ffprobe -v error -show_entries format=duration,size -of csv=p=0 "$V" > pv/$N/probe.txt
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
@@ -125,4 +122,4 @@ jobs:
         with: {pattern: "pv-*", merge-multiple: true, path: preview}
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f preview && git commit -qm "TEST ONLY: previews" && git push origin HEAD:claude/test-reciter-swap-out --force
+          git add -f preview && git commit -qm "TEST ONLY: previews" && git push origin HEAD:claude/test-reciter-swap-out13 --force
