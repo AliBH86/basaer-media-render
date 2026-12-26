@@ -126,7 +126,8 @@ async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS
     const file = ghamdi ? own[n] : `${dir}/a${n}.mp3`;
     if (!ghamdi) run(`curl -sSL --fail -o "${file}" "${urls[key]}"`);
     const m = measure(file);
-    let from = Math.max(0, m.speechStart - LEAD);
+    // Al-Ghamdi's pieces are cut from one recording: joined whole, his own pauses and echo stay exactly as recited.
+    let from = ghamdi ? 0 : Math.max(0, m.speechStart - LEAD);
     if (n === 1 && ![1, 9].includes(s)) {
       const p = bismillahCut(file, m, bismSec);
       if (p) {
@@ -143,7 +144,7 @@ async function ajmiTimeline({ surah, ayahStart, explicitEnd, outFile, MAX_CAP_MS
         console.warn(`NOTE: ${key}: no pause after ${who}'s Bismillah found - the file is used whole and no separate Bismillah is shown`);
       }
     }
-    const to = Math.min(m.durationSec, m.speechEnd + TAIL);
+    const to = ghamdi ? m.durationSec : Math.min(m.durationSec, m.speechEnd + TAIL);
     pieces.push({ n, file, from, to });
   }
   const clip = `${dir}/clip.mp3`;

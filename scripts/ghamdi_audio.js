@@ -1,20 +1,26 @@
 // Saad Al-Ghamdi (Quran.com audio id 13), for the YouTube Shorts (owner, 2026-12-26: YouTube blocks Hani Ar-Rifai).
 // Quran.com has his recitation of all 114 surahs with a start/end time for every ayah, but no word times, so his Shorts
 // show the text per ayah without the word-by-word highlight, like al-Ajmi (scripts/fetch_timeline.js, ajmiTimeline).
-// The API's ayah times are rounded, so every cut is moved to the middle of his real pause nearest to it. If there is no
-// pause near enough, the render stops: an ayah is never cut inside a word.
+// The API's ayah times are exact (checked 2026-12-26 on 24 ayahs of Al-Ma'idah: each falls on the quietest moment, right
+// before the next ayah starts). His recordings carry an echo, so the pauses are not silent: every cut must be at least
+// 12 dB below the recitation around it, otherwise the render stops. An ayah is never cut inside a word.
 const { execSync } = require('child_process');
 const path = require('path');
 const { getJson } = require('./ajmi_audio');
 
 const GHAMDI_ID = 13;
-const MAX_MOVE_SEC = 1.2;
+const MOVE_SEC = 0.12, MIN_DIP_DB = 12, SR = 8000, STEP = 0.02;
 
-function pauses(file, db, min) {
-  const out = execSync(`ffmpeg -nostdin -hide_banner -i "${file}" -af silencedetect=noise=${db}dB:d=${min} -f null - 2>&1`, { shell: '/bin/bash', encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  const s = [...out.matchAll(/silence_start: (-?[\d.]+)/g)].map((m) => Number(m[1]));
-  const e = [...out.matchAll(/silence_end: ([\d.]+)/g)].map((m) => Number(m[1]));
-  return s.map((x, i) => [Math.max(0, x), e[i]]).filter((x) => x[1] !== undefined);
+// Loudness (RMS, dBFS) of a file in 20 ms steps.
+function envelope(file) {
+  const pcm = execSync(`ffmpeg -nostdin -loglevel error -i "${file}" -ac 1 -ar ${SR} -f s16le -`, { maxBuffer: 256 * 1024 * 1024 });
+  const n = Math.round(SR * STEP), out = [];
+  for (let i = 0; (i + n) * 2 <= pcm.length; i += n) {
+    let e = 0;
+    for (let j = 0; j < n; j++) { const v = pcm.readInt16LE((i + j) * 2) / 32768; e += v * v; }
+    out.push(10 * Math.log10(Math.max(e / n, 1e-9)));
+  }
+  return out;
 }
 
 // One WAV per ayah (from..to) in dir; returns { ayahNumber: file }.
@@ -26,16 +32,20 @@ async function ayahFiles(surah, from, to, dir) {
   execSync(`curl -sSL --fail -o "${mp3}" "${af.audio_url}"`);
   const w0 = Math.max(0, t(from).timestamp_from / 1000 - 3), w1 = t(to).timestamp_to / 1000 + 3;
   execSync(`ffmpeg -nostdin -loglevel error -y -ss ${w0} -to ${w1} -i "${mp3}" -vn -map 0:a:0 -ar 44100 -ac 2 "${win}"`);
-  const passes = [pauses(win, -35, 0.25), pauses(win, -30, 0.12)];
+  const env = envelope(win);
   const snap = (sec, what) => {
-    for (const ps of passes) {
-      const best = ps.map(([a, b]) => ({ a, b, d: sec < a ? a - sec : sec > b ? sec - b : 0 })).sort((x, y) => x.d - y.d)[0];
-      if (best && best.d <= MAX_MOVE_SEC) { console.log(`Al-Ghamdi cut ${what}: API ${(w0 + sec).toFixed(2)} s -> ${(w0 + (best.a + best.b) / 2).toFixed(2)} s (pause ${(best.b - best.a).toFixed(2)} s)`); return (best.a + best.b) / 2; }
-    }
-    throw new Error(`Al-Ghamdi ${what}: no pause within ${MAX_MOVE_SEC} s of the API time`);
+    const k = Math.round(sec / STEP), m = Math.round(MOVE_SEC / STEP), r = Math.round(1.5 / STEP);
+    let best = -1;
+    for (let i = Math.max(1, k - m); i <= Math.min(env.length - 2, k + m); i++) if (best < 0 || env[i] < env[best]) best = i;
+    const near = env.slice(Math.max(0, k - r), k + r).sort((x, y) => y - x), speech = near[Math.floor(near.length * 0.2)];
+    if (best < 0 || speech - env[best] < MIN_DIP_DB) throw new Error(`Al-Ghamdi ${what}: no pause at the API time ${(w0 + sec).toFixed(2)} s`);
+    const t = (best + 0.5) * STEP;
+    console.log(`Al-Ghamdi cut ${what}: API ${(w0 + sec).toFixed(2)} s -> ${(w0 + t).toFixed(2)} s, ${(speech - env[best]).toFixed(0)} dB below his voice`);
+    return t;
   };
   const cuts = { [from]: from === 1 ? 0 : snap(t(from).timestamp_from / 1000 - w0, `before ${surah}:${from}`) };
   for (let n = from; n <= to; n++) cuts[n + 1] = n === last ? null : snap(t(n).timestamp_to / 1000 - w0, `after ${surah}:${n}`);
+  if (from !== 1) cuts[from] = Math.max(0, cuts[from] - 0.1); // a short lead-in before his first word (the renderer fades it in)
   const files = {};
   for (let n = from; n <= to; n++) {
     if (cuts[n + 1] !== null && cuts[n + 1] - cuts[n] < 0.5) throw new Error(`Al-Ghamdi ${surah}:${n}: two cuts fell in the same pause`);
