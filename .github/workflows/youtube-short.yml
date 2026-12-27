@@ -17,6 +17,10 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions: {contents: write}
+    strategy:
+      fail-fast: false
+      matrix: {start: ['344', '624']}
     steps:
       # Public repo (2026-10-21): the n8n return link and the YouTube upload link are read from the event file (never written
       # into a printed command) and masked, so they never appear in the public run log.
@@ -55,7 +59,7 @@ jobs:
 
       - name: Pick the Khatm part
         id: pick
-        run: node scripts/pick_short.js "${{ github.event.inputs.startPart }}" out
+        run: node scripts/pick_short.js "${{ matrix.start }}" out
 
       - name: Render the Short
         env:
@@ -85,45 +89,12 @@ jobs:
         run: |
           node scripts/render_reel.js "${{ steps.pick.outputs.surah }}" "${{ steps.pick.outputs.ayahStart }}" "${{ steps.pick.outputs.reciterId }}" "footage" out "${{ steps.pick.outputs.ayahEnd }}"
 
-      - name: Upload the Short to R2
-        env:
-          R2_BASAER_ENDPOINT: ${{ secrets.R2_BASAER_ENDPOINT }}
-          R2_BASAER_ACCESS_KEY_ID: ${{ secrets.R2_BASAER_ACCESS_KEY_ID }}
-          R2_BASAER_SECRET_ACCESS_KEY: ${{ secrets.R2_BASAER_SECRET_ACCESS_KEY }}
-          R2_BASAER_PUBLIC_BASE: https://basaer-media.ahbrandsbh.com
+      - name: Stills and reports on a throwaway branch
         run: |
-          REEL_FILE=$(ls out/reel_*.mp4)
-          node scripts/upload_r2.js "$REEL_FILE" "basaer/youtube/shorts/short-${{ steps.pick.outputs.khatmPart }}-${{ github.run_id }}.mp4" video/mp4 out reelUrl
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "$REEL_FILE"
-          cat out/uploads.json
-
-      - name: Upload artifacts (7-day retention)
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: youtube-short-outputs
-          path: out/
-          retention-days: 7
-
-      - name: Notify n8n (resumeUrl callback, only if provided)
-        if: ${{ github.event.inputs.resumeUrl != '' }}
-        run: |
-          node -e "
-            const fs = require('fs');
-            const uploads = JSON.parse(fs.readFileSync('out/uploads.json', 'utf8'));
-            const s = JSON.parse(fs.readFileSync('out/render_stats.json', 'utf8'));
-            const pick = JSON.parse(fs.readFileSync('out/short_pick.json', 'utf8'));
-            const stats = { surah: s.surah, ayahStart: s.ayahStart, ayahEnd: s.ayahEnd, surahNameArabic: s.surahNameArabic, surahNameEnglish: s.surahNameEnglish, reciterName: s.reciterName, reciterNameArabic: s.reciterNameArabic, fileDurationSec: s.fileDurationSec };
-            fs.writeFileSync('out/callback_payload.json', JSON.stringify({ ...uploads, stats, pick, runId: '${{ github.run_id }}' }));
-          "
-          curl -sS -X POST "$RESUME_URL" -H "Content-Type: application/json" -d @out/callback_payload.json
-
-      - name: Notify n8n of a FAILED render (only if provided)
-        if: ${{ failure() && github.event.inputs.resumeUrl != '' }}
-        run: |
-          node -e "
-            const fs = require('fs');
-            let pick = {}; try { pick = JSON.parse(fs.readFileSync('out/short_pick.json', 'utf8')); } catch (e) {}
-            fs.writeFileSync('out/failure_payload.json', JSON.stringify({ failed: true, pick, runId: '${{ github.run_id }}', runUrl: 'https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}' }));
-          "
-          curl -sS -X POST "$RESUME_URL" -H "Content-Type: application/json" -d @out/failure_payload.json
+          V=$(ls out/reel_*.mp4); mkdir -p preview/${{ matrix.start }}
+          ffmpeg -nostdin -loglevel error -y -i "$V" -vf "fps=1/3,crop=1080:900:0:300,scale=400:-2,tile=5x4" -frames:v 1 -q:v 3 preview/${{ matrix.start }}/tile.jpg
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$V" > preview/${{ matrix.start }}/probe.txt
+          ffmpeg -nostdin -i "$V" -af volumedetect -vn -f null - 2>&1 | grep mean_volume >> preview/${{ matrix.start }}/probe.txt
+          cp out/integrity_report.json out/short_pick.json preview/${{ matrix.start }}/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f preview && git commit -qm "TEST ONLY" && git push origin HEAD:claude/test-minshawi-${{ matrix.start }} --force
