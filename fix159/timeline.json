@@ -1,0 +1,552 @@
+{
+  "bismillah": null,
+  "partEndsMidAyah": true,
+  "surah": 2,
+  "surahNameArabic": "البقرة",
+  "surahNameEnglish": "Al-Baqarah",
+  "translationId": 20,
+  "reciterId": 97,
+  "audioUrl": "https://download.quranicaudio.com/quran/yasser_ad-dussary//002.mp3",
+  "explicitRange": true,
+  "ayahStart": 282,
+  "ayahEnd": 282,
+  "clipStartSec": 6946.4,
+  "clipEndSec": 7020.2,
+  "durationSec": 73.8,
+  "softCapExceeded": false,
+  "requestedLeadInMs": 200,
+  "availableLeadInMs": 150,
+  "fadeInMs": 0,
+  "stoppedBySurahEnd": false,
+  "ayahs": [
+    {
+      "number": 282,
+      "arabicWords": [
+        "يَـٰٓأَيُّهَا",
+        "ٱلَّذِينَ",
+        "ءَامَنُوٓا۟",
+        "إِذَا",
+        "تَدَايَنتُم",
+        "بِدَيْنٍ",
+        "إِلَىٰٓ",
+        "أَجَلٍ",
+        "مُّسَمًّى",
+        "فَٱكْتُبُوهُ ۚ",
+        "وَلْيَكْتُب",
+        "بَّيْنَكُمْ",
+        "كَاتِبٌ",
+        "بِٱلْعَدْلِ ۚ",
+        "وَلَا",
+        "يَأْبَ",
+        "كَاتِبٌ",
+        "أَن",
+        "يَكْتُبَ",
+        "كَمَا",
+        "عَلَّمَهُ",
+        "ٱللَّهُ ۚ",
+        "فَلْيَكْتُبْ",
+        "وَلْيُمْلِلِ",
+        "ٱلَّذِى",
+        "عَلَيْهِ",
+        "ٱلْحَقُّ",
+        "وَلْيَتَّقِ",
+        "ٱللَّهَ",
+        "رَبَّهُۥ",
+        "وَلَا",
+        "يَبْخَسْ",
+        "مِنْهُ",
+        "شَيْـًٔا ۚ",
+        "فَإِن",
+        "كَانَ",
+        "ٱلَّذِى",
+        "عَلَيْهِ",
+        "ٱلْحَقُّ",
+        "سَفِيهًا",
+        "أَوْ",
+        "ضَعِيفًا",
+        "أَوْ",
+        "لَا",
+        "يَسْتَطِيعُ",
+        "أَن",
+        "يُمِلَّ",
+        "هُوَ",
+        "فَلْيُمْلِلْ",
+        "وَلِيُّهُۥ",
+        "بِٱلْعَدْلِ ۚ",
+        "وَٱسْتَشْهِدُوا۟",
+        "شَهِيدَيْنِ",
+        "مِن",
+        "رِّجَالِكُمْ ۖ",
+        "فَإِن",
+        "لَّمْ",
+        "يَكُونَا",
+        "رَجُلَيْنِ",
+        "فَرَجُلٌ",
+        "وَٱمْرَأَتَانِ",
+        "مِمَّن",
+        "تَرْضَوْنَ",
+        "مِنَ",
+        "ٱلشُّهَدَآءِ",
+        "أَن",
+        "تَضِلَّ",
+        "إِحْدَىٰهُمَا",
+        "فَتُذَكِّرَ",
+        "إِحْدَىٰهُمَا",
+        "ٱلْأُخْرَىٰ ۚ",
+        "وَلَا",
+        "يَأْبَ",
+        "ٱلشُّهَدَآءُ",
+        "إِذَا",
+        "مَا",
+        "دُعُوا۟ ۚ",
+        "وَلَا",
+        "تَسْـَٔمُوٓا۟",
+        "أَن",
+        "تَكْتُبُوهُ",
+        "صَغِيرًا",
+        "أَوْ",
+        "كَبِيرًا",
+        "إِلَىٰٓ",
+        "أَجَلِهِۦ ۚ",
+        "ذَٰلِكُمْ",
+        "أَقْسَطُ",
+        "عِندَ",
+        "ٱللَّهِ",
+        "وَأَقْوَمُ",
+        "لِلشَّهَـٰدَةِ",
+        "وَأَدْنَىٰٓ",
+        "أَلَّا",
+        "تَرْتَابُوٓا۟ ۖ",
+        "إِلَّآ",
+        "أَن",
+        "تَكُونَ",
+        "تِجَـٰرَةً",
+        "حَاضِرَةً",
+        "تُدِيرُونَهَا",
+        "بَيْنَكُمْ",
+        "فَلَيْسَ",
+        "عَلَيْكُمْ",
+        "جُنَاحٌ",
+        "أَلَّا",
+        "تَكْتُبُوهَا ۗ",
+        "وَأَشْهِدُوٓا۟",
+        "إِذَا",
+        "تَبَايَعْتُمْ ۚ",
+        "وَلَا",
+        "يُضَآرَّ",
+        "كَاتِبٌ",
+        "وَلَا",
+        "شَهِيدٌ ۚ",
+        "وَإِن",
+        "تَفْعَلُوا۟",
+        "فَإِنَّهُۥ",
+        "فُسُوقٌ",
+        "بِكُمْ ۗ",
+        "وَٱتَّقُوا۟",
+        "ٱللَّهَ ۖ",
+        "وَيُعَلِّمُكُمُ",
+        "ٱللَّهُ ۗ",
+        "وَٱللَّهُ",
+        "بِكُلِّ",
+        "شَىْءٍ",
+        "عَلِيمٌ"
+      ],
+      "translation": "O you who have believed, when you contract a debt for a specified term, write it down. And let a scribe write [it] between you in justice. Let no scribe refuse to write as Allāh has taught him. So let him write and let the one who has the obligation [i.e., the debtor] dictate. And let him fear Allāh, his Lord, and not leave anything out of it. But if the one who has the obligation is of limited understanding or weak or unable to dictate himself, then let his guardian dictate in justice. And bring to witness two witnesses from among your men. And if there are not two men [available], then a man and two women from those whom you accept as witnesses - so that if one of them [i.e., the women] errs, then the other can remind her. And let not the witnesses refuse when they are called upon. And do not be [too] weary to write it, whether it is small or large, for its [specified] term. That is more just in the sight of Allāh and stronger as evidence and more likely to prevent doubt between you, except when it is an immediate transaction which you conduct among yourselves. For [then] there is no blame upon you if you do not write it. And take witnesses when you conclude a contract. Let no scribe be harmed or any witness. For if you do so, indeed, it is [grave] disobedience in you. And fear Allāh. And Allāh teaches you. And Allāh is Knowing of all things.",
+      "ayahStartMs": 0,
+      "ayahEndMs": 73800,
+      "wordTimings": [
+        {
+          "wordIndex": 0,
+          "startMs": 200,
+          "endMs": 3320
+        },
+        {
+          "wordIndex": 1,
+          "startMs": 3320,
+          "endMs": 4100
+        },
+        {
+          "wordIndex": 2,
+          "startMs": 4100,
+          "endMs": 6120
+        },
+        {
+          "wordIndex": 3,
+          "startMs": 6120,
+          "endMs": 6580
+        },
+        {
+          "wordIndex": 4,
+          "startMs": 6580,
+          "endMs": 9140
+        },
+        {
+          "wordIndex": 5,
+          "startMs": 9140,
+          "endMs": 10100
+        },
+        {
+          "wordIndex": 6,
+          "startMs": 10100,
+          "endMs": 11700
+        },
+        {
+          "wordIndex": 7,
+          "startMs": 11700,
+          "endMs": 12700
+        },
+        {
+          "wordIndex": 8,
+          "startMs": 12700,
+          "endMs": 14500
+        },
+        {
+          "wordIndex": 9,
+          "startMs": 14500,
+          "endMs": 16960
+        },
+        {
+          "wordIndex": 10,
+          "startMs": 16960,
+          "endMs": 17980
+        },
+        {
+          "wordIndex": 11,
+          "startMs": 17980,
+          "endMs": 18860
+        },
+        {
+          "wordIndex": 12,
+          "startMs": 18860,
+          "endMs": 20780
+        },
+        {
+          "wordIndex": 13,
+          "startMs": 20780,
+          "endMs": 22060
+        },
+        {
+          "wordIndex": 14,
+          "startMs": 22060,
+          "endMs": 22560
+        },
+        {
+          "wordIndex": 15,
+          "startMs": 22560,
+          "endMs": 23140
+        },
+        {
+          "wordIndex": 16,
+          "startMs": 23140,
+          "endMs": 24120
+        },
+        {
+          "wordIndex": 17,
+          "startMs": 24120,
+          "endMs": 24580
+        },
+        {
+          "wordIndex": 18,
+          "startMs": 24580,
+          "endMs": 25360
+        },
+        {
+          "wordIndex": 19,
+          "startMs": 25360,
+          "endMs": 25900
+        },
+        {
+          "wordIndex": 20,
+          "startMs": 25900,
+          "endMs": 26800
+        },
+        {
+          "wordIndex": 21,
+          "startMs": 26800,
+          "endMs": 29440
+        },
+        {
+          "wordIndex": 22,
+          "startMs": 29440,
+          "endMs": 30520
+        },
+        {
+          "wordIndex": 23,
+          "startMs": 30520,
+          "endMs": 31500
+        },
+        {
+          "wordIndex": 24,
+          "startMs": 31500,
+          "endMs": 32200
+        },
+        {
+          "wordIndex": 25,
+          "startMs": 32200,
+          "endMs": 32860
+        },
+        {
+          "wordIndex": 26,
+          "startMs": 32860,
+          "endMs": 33600
+        },
+        {
+          "wordIndex": 27,
+          "startMs": 33600,
+          "endMs": 34640
+        },
+        {
+          "wordIndex": 28,
+          "startMs": 34640,
+          "endMs": 35380
+        },
+        {
+          "wordIndex": 29,
+          "startMs": 35380,
+          "endMs": 36220
+        },
+        {
+          "wordIndex": 30,
+          "startMs": 36220,
+          "endMs": 36720
+        },
+        {
+          "wordIndex": 31,
+          "startMs": 36720,
+          "endMs": 37460
+        },
+        {
+          "wordIndex": 32,
+          "startMs": 37460,
+          "endMs": 38000
+        },
+        {
+          "wordIndex": 33,
+          "startMs": 38000,
+          "endMs": 39360
+        },
+        {
+          "wordIndex": 34,
+          "startMs": 39360,
+          "endMs": 40340
+        },
+        {
+          "wordIndex": 35,
+          "startMs": 40340,
+          "endMs": 40900
+        },
+        {
+          "wordIndex": 36,
+          "startMs": 40900,
+          "endMs": 41580
+        },
+        {
+          "wordIndex": 37,
+          "startMs": 41580,
+          "endMs": 42260
+        },
+        {
+          "wordIndex": 38,
+          "startMs": 42260,
+          "endMs": 43020
+        },
+        {
+          "wordIndex": 39,
+          "startMs": 43020,
+          "endMs": 44000
+        },
+        {
+          "wordIndex": 40,
+          "startMs": 44000,
+          "endMs": 44280
+        },
+        {
+          "wordIndex": 41,
+          "startMs": 44280,
+          "endMs": 45260
+        },
+        {
+          "wordIndex": 42,
+          "startMs": 45260,
+          "endMs": 45580
+        },
+        {
+          "wordIndex": 43,
+          "startMs": 45580,
+          "endMs": 45920
+        },
+        {
+          "wordIndex": 44,
+          "startMs": 45920,
+          "endMs": 47080
+        },
+        {
+          "wordIndex": 45,
+          "startMs": 47080,
+          "endMs": 47600
+        },
+        {
+          "wordIndex": 46,
+          "startMs": 47600,
+          "endMs": 48360
+        },
+        {
+          "wordIndex": 47,
+          "startMs": 48360,
+          "endMs": 48720
+        },
+        {
+          "wordIndex": 48,
+          "startMs": 48720,
+          "endMs": 49760
+        },
+        {
+          "wordIndex": 49,
+          "startMs": 49760,
+          "endMs": 50800
+        },
+        {
+          "wordIndex": 50,
+          "startMs": 50800,
+          "endMs": 52140
+        },
+        {
+          "wordIndex": 51,
+          "startMs": 52140,
+          "endMs": 53400
+        },
+        {
+          "wordIndex": 52,
+          "startMs": 53400,
+          "endMs": 54480
+        },
+        {
+          "wordIndex": 53,
+          "startMs": 54480,
+          "endMs": 54780
+        },
+        {
+          "wordIndex": 54,
+          "startMs": 54780,
+          "endMs": 56300
+        },
+        {
+          "wordIndex": 55,
+          "startMs": 56300,
+          "endMs": 56800
+        },
+        {
+          "wordIndex": 56,
+          "startMs": 56800,
+          "endMs": 57120
+        },
+        {
+          "wordIndex": 57,
+          "startMs": 57120,
+          "endMs": 58080
+        },
+        {
+          "wordIndex": 58,
+          "startMs": 58080,
+          "endMs": 58960
+        },
+        {
+          "wordIndex": 59,
+          "startMs": 58960,
+          "endMs": 60120
+        },
+        {
+          "wordIndex": 60,
+          "startMs": 60120,
+          "endMs": 61400
+        },
+        {
+          "wordIndex": 61,
+          "startMs": 61400,
+          "endMs": 62800
+        },
+        {
+          "wordIndex": 62,
+          "startMs": 62800,
+          "endMs": 63680
+        },
+        {
+          "wordIndex": 63,
+          "startMs": 63680,
+          "endMs": 63980
+        },
+        {
+          "wordIndex": 64,
+          "startMs": 63980,
+          "endMs": 67820
+        },
+        {
+          "wordIndex": 65,
+          "startMs": 67820,
+          "endMs": 68600
+        },
+        {
+          "wordIndex": 66,
+          "startMs": 68600,
+          "endMs": 69400
+        },
+        {
+          "wordIndex": 67,
+          "startMs": 69400,
+          "endMs": 70580
+        },
+        {
+          "wordIndex": 68,
+          "startMs": 70580,
+          "endMs": 71760
+        },
+        {
+          "wordIndex": 69,
+          "startMs": 71760,
+          "endMs": 72800
+        },
+        {
+          "wordIndex": 70,
+          "startMs": 72800,
+          "endMs": 73800
+        }
+      ],
+      "wordRange": [
+        0,
+        70
+      ],
+      "pages": [
+        [
+          0,
+          13
+        ],
+        [
+          14,
+          31
+        ],
+        [
+          32,
+          49
+        ],
+        [
+          50,
+          70
+        ]
+      ],
+      "showTranslation": false
+    }
+  ],
+  "fadeOutMs": 60,
+  "restScreens": [
+    {
+      "overlayIndex": 71,
+      "startSec": 0,
+      "endSec": 0.2,
+      "kind": "ayah",
+      "ayah": 282,
+      "from": 0,
+      "to": 13,
+      "hideEnglish": true
+    }
+  ]
+}
