@@ -1,0 +1,46 @@
+name: TEST ONLY - new look, data and sound checks
+# Test branch only: no storage upload, no n8n callback, no secrets, nothing published.
+on: { push: { branches: [claude/new-look-auto], paths: [".github/new-look-run.json"] } }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.m.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "m=$(jq -c .parts .github/new-look-run.json)" >> "$GITHUB_OUTPUT"
+  prep:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { part: "${{ fromJson(needs.plan.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          (pip install --quiet faster-whisper; pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install --quiet git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git) > /tmp/pip.log 2>&1 &
+          sudo apt-get update -y > /dev/null && sudo apt-get install -y ffmpeg > /dev/null; wait
+      - name: Usual renderer, plain background
+        env: { KHATM: "1", SOFT_CAP_SEC: "75", MAX_CAP_SEC: "95", TOTAL_BUDGET_SEC: "1200", BG_BUDGET_SEC: "300", BISMILLAH: "auto", TRANSLATION_ID: "20", TRANSLATION_NAME: "Saheeh International", WAVE: "0" }
+        run: |
+          mkdir -p out && export CHROME_BIN=$(command -v google-chrome)
+          node scripts/render_reel.js ${{ matrix.part.surah }} ${{ matrix.part.from }} ${{ matrix.part.reciter }} mist out ${{ matrix.part.to }}
+      - name: Word times and checks from the sound
+        run: |
+          python scripts/look/prepare.py out/reel_*.mp4 out/timeline.json out/render_stats.json look
+          ffmpeg -nostdin -loglevel error -y -i out/reel_*.mp4 -vn -c:a copy look/audio.m4a; cp out/render_stats.json out/integrity_report.json look/; rm -f look/*.wav
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "look-${{ matrix.part.id }}", path: look, retention-days: 7 }
+  collect:
+    needs: prep
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: d }
+      - run: |
+          git init -q o && cp -r d/* o/ && cd o && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "TEST ONLY: look data" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/new-look-auto-out --force
