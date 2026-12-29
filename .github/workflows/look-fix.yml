@@ -1,0 +1,70 @@
+name: Part 159 fix - give the usual Reel its last word back
+# Owner's OK 2026-12-29 ("Do both"). Renders and checks a corrected copy. Reads footage from storage; writes nothing to storage, n8n or Instagram.
+on: { push: { branches: [claude/look-fix-159] } }
+permissions: { contents: write }
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          (pip install --quiet faster-whisper; pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install --quiet git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git) > /tmp/pip.log 2>&1 &
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg; wait
+      - name: Word times from the sound
+        run: |
+          curl -sSfL "https://download.quranicaudio.com/quran/yasser_ad-dussary//002.mp3" -o /tmp/full.mp3
+          ffmpeg -nostdin -loglevel error -y -ss 6946.4 -t 73.8 -i /tmp/full.mp3 -ac 1 -ar 16000 /tmp/rec.wav
+          python scripts/series_align.py /tmp/rec.wav fix159/ph.json fix159/aligned.json
+          python - <<'P'
+          import json
+          w=json.load(open('fix159/aligned.json'))['words']; D=73.8; W=[]
+          for i,x in enumerate(w): W.append(dict(wordIndex=i,startMs=max(0,int(x['start']*1000)),endMs=int((w[i+1]['start'] if i+1<len(w) else D)*1000)))
+          json.dump(dict(clipStartSec=6946.4,clipEndSec=7020.2,words=W),open('fix159/times.json','w'))
+          P
+      - name: Render (same settings as the live job)
+        env:
+          R2_BASAER_ENDPOINT: ${{ secrets.R2_BASAER_ENDPOINT }}
+          R2_BASAER_ACCESS_KEY_ID: ${{ secrets.R2_BASAER_ACCESS_KEY_ID }}
+          R2_BASAER_SECRET_ACCESS_KEY: ${{ secrets.R2_BASAER_SECRET_ACCESS_KEY }}
+          KHATM: "1"
+          FOOTAGE_STYLE: warm
+          SOFT_CAP_SEC: "75"
+          MAX_CAP_SEC: "95"
+          TOTAL_BUDGET_SEC: "1200"
+          BG_BUDGET_SEC: "300"
+          BISMILLAH: "auto"
+          WORD_START: "1"
+          WORD_END: "71"
+          PART_LABEL: "1/2"
+          TRANSLATION_ID: "20"
+          TRANSLATION_NAME: "Saheeh International"
+          FOOTAGE_ARC: "falls,cGold,lake,forest,sea,valley,dawn,stream,skyDusk,cLight,snow,leaves,dusk,cSea,day,field,cSun,desert,sky,cDawn,seaNight,cClouds,birds,cNight,rain,cDusk"
+          FOOTAGE_ARC_ROTATE: "1"
+          FIX_TIMES: fix159/times.json
+        run: |
+          mkdir -p out && export CHROME_BIN=$(command -v google-chrome) && node scripts/verify_text.js --selftest
+          node scripts/render_reel.js 2 282 97 footage out 282
+          node scripts/r2_download.js fix159/old.mp4 "https://basaer-media.ahbrandsbh.com/basaer/reels/pending/reel-52148958367.mp4"
+          cp out/reel_2_282.mp4 fix159/fixed.mp4; cp out/timeline.json out/integrity_report.json out/render_stats.json fix159/
+      - name: Listen to the end of both
+        run: |
+          for f in old fixed; do ffmpeg -nostdin -loglevel error -y -sseof -6 -i fix159/$f.mp4 -ac 1 -ar 16000 /tmp/$f.wav; ffmpeg -nostdin -loglevel error -y -i fix159/$f.mp4 -vf "fps=1/6,scale=270:-2,tile=13x1" -frames:v 1 fix159/$f.jpg; ffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv=p=0 fix159/$f.mp4; done
+          ffmpeg -nostdin -loglevel error -y -i fix159/fixed.mp4 -ac 1 -ar 16000 /tmp/all.wav
+          python - <<'P'
+          import json,subprocess
+          from faster_whisper import WhisperModel
+          m=WhisperModel("large-v3",device="cpu",compute_type="int8"); o={}
+          def go(k,f,s=0):
+              g,_=m.transcribe(f,language="ar",word_timestamps=True,vad_filter=False,beam_size=5,condition_on_previous_text=False,temperature=0); o[k]=[(w.word.strip(),round(w.start+s,2),round(w.probability,2)) for q in g for w in q.words]
+          go('old end','/tmp/old.wav'); go('fixed end','/tmp/fixed.wav')
+          for s in range(0,72,10):
+              subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-ss',str(s),'-t','13','-i','/tmp/all.wav','/tmp/p.wav'],check=True); go(f'at {s}','/tmp/p.wav',s)
+          json.dump(o,open('fix159/heard.json','w'),ensure_ascii=False); print(o['old end'],o['fixed end'])
+          P
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f fix159/old.mp4; git checkout -q --orphan look-out && git rm -rfq --cached . && git add -f fix159 && git commit -qm "Part 159 fix: checked copy" && git push origin HEAD:claude/look-fix-159-out --force

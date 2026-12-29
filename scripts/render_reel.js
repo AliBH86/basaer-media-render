@@ -425,6 +425,13 @@ async function main() {
   const endInfo = adjustEnd(timeline, chapterPath);
   const splitCuts = snapSplitCuts(timeline, chapterPath);
   if (splitCuts) console.log('Split cuts:', JSON.stringify(splitCuts));
+  if (process.env.FIX_TIMES) { // part 159 only: the published word times run early for 2:282, so the clip lost its last word
+    const f = JSON.parse(fs.readFileSync(process.env.FIX_TIMES, 'utf8'));
+    if (Math.abs(f.clipStartSec - timeline.clipStartSec) > 0.02) throw new Error(`FIX_TIMES is for a clip that starts at ${f.clipStartSec}, not ${timeline.clipStartSec}`);
+    timeline.clipEndSec = f.clipEndSec; timeline.durationSec = round3(f.clipEndSec - timeline.clipStartSec); timeline.fadeOutMs = 60;
+    const a = timeline.ayahs[0]; a.wordTimings = f.words; a.ayahEndMs = Math.round(timeline.durationSec * 1000);
+    console.log('FIX_TIMES applied, new length', timeline.durationSec);
+  }
   fs.writeFileSync(timelinePath, JSON.stringify(timeline, null, 2)); // the guard and the stills read this file
   console.log('Voice onset:', JSON.stringify(onsetInfo));
   console.log('Natural end:', JSON.stringify(endInfo));
