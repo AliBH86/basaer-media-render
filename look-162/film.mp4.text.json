@@ -1,0 +1,157 @@
+[
+ {
+  "ayah": 284,
+  "first": 0,
+  "last": 6,
+  "arabic": [
+   "لِّلَّهِ",
+   "مَا",
+   "فِى",
+   "ٱلسَّمَـٰوَٰتِ",
+   "وَمَا",
+   "فِى",
+   "ٱلْأَرْضِ ۗ"
+  ],
+  "english": "To Allāh belongs whatever is in the heavens and whatever is in the earth.",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 284,
+  "first": 7,
+  "last": 16,
+  "arabic": [
+   "وَإِن",
+   "تُبْدُوا۟",
+   "مَا",
+   "فِىٓ",
+   "أَنفُسِكُمْ",
+   "أَوْ",
+   "تُخْفُوهُ",
+   "يُحَاسِبْكُم",
+   "بِهِ",
+   "ٱللَّهُ ۖ"
+  ],
+  "english": "Whether you show what is within yourselves or conceal it, Allāh will bring you to account for it.",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 284,
+  "first": 17,
+  "last": 19,
+  "arabic": [
+   "فَيَغْفِرُ",
+   "لِمَن",
+   "يَشَآءُ"
+  ],
+  "english": "Then He will forgive whom He wills",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 284,
+  "first": 20,
+  "last": 22,
+  "arabic": [
+   "وَيُعَذِّبُ",
+   "مَن",
+   "يَشَآءُ ۗ"
+  ],
+  "english": "and punish whom He wills,",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 284,
+  "first": 23,
+  "last": 27,
+  "arabic": [
+   "وَٱللَّهُ",
+   "عَلَىٰ",
+   "كُلِّ",
+   "شَىْءٍ",
+   "قَدِيرٌ"
+  ],
+  "english": "and Allāh is over all things competent.",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 285,
+  "first": 0,
+  "last": 7,
+  "arabic": [
+   "ءَامَنَ",
+   "ٱلرَّسُولُ",
+   "بِمَآ",
+   "أُنزِلَ",
+   "إِلَيْهِ",
+   "مِن",
+   "رَّبِّهِۦ",
+   "وَٱلْمُؤْمِنُونَ ۚ"
+  ],
+  "english": "The Messenger has believed in what was revealed to him from his Lord, and [so have] the believers.",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 285,
+  "first": 8,
+  "last": 13,
+  "arabic": [
+   "كُلٌّ",
+   "ءَامَنَ",
+   "بِٱللَّهِ",
+   "وَمَلَـٰٓئِكَتِهِۦ",
+   "وَكُتُبِهِۦ",
+   "وَرُسُلِهِۦ"
+  ],
+  "english": "All of them have believed in Allāh and His angels and His books and His messengers,",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 285,
+  "first": 14,
+  "last": 19,
+  "arabic": [
+   "لَا",
+   "نُفَرِّقُ",
+   "بَيْنَ",
+   "أَحَدٍ",
+   "مِّن",
+   "رُّسُلِهِۦ ۚ"
+  ],
+  "english": "[saying], \"We make no distinction between any of His messengers.\"",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 285,
+  "first": 20,
+  "last": 22,
+  "arabic": [
+   "وَقَالُوا۟",
+   "سَمِعْنَا",
+   "وَأَطَعْنَا ۖ"
+  ],
+  "english": "And they say, \"We hear and we obey.",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 285,
+  "first": 23,
+  "last": 26,
+  "arabic": [
+   "غُفْرَانَكَ",
+   "رَبَّنَا",
+   "وَإِلَيْكَ",
+   "ٱلْمَصِيرُ"
+  ],
+  "english": "[We seek] Your forgiveness, our Lord, and to You is the [final] destination.\"",
+  "size": 92,
+  "lines": 1
+ }
+]

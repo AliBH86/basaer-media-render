@@ -1,0 +1,144 @@
+[
+ {
+  "ayah": 0,
+  "first": 0,
+  "last": 3,
+  "arabic": [
+   "بِسْمِ",
+   "ٱللَّهِ",
+   "ٱلرَّحْمَـٰنِ",
+   "ٱلرَّحِيمِ"
+  ],
+  "english": "",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 1,
+  "first": 0,
+  "last": 0,
+  "arabic": [
+   "الٓمٓ"
+  ],
+  "english": "Alif, Lām, Meem.",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 2,
+  "first": 0,
+  "last": 6,
+  "arabic": [
+   "ٱللَّهُ",
+   "لَآ",
+   "إِلَـٰهَ",
+   "إِلَّا",
+   "هُوَ",
+   "ٱلْحَىُّ",
+   "ٱلْقَيُّومُ"
+  ],
+  "english": "Allāh - there is no deity except Him, the Ever-Living, the Self-Sustaining.",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 3,
+  "first": 0,
+  "last": 7,
+  "arabic": [
+   "نَزَّلَ",
+   "عَلَيْكَ",
+   "ٱلْكِتَـٰبَ",
+   "بِٱلْحَقِّ",
+   "مُصَدِّقًا",
+   "لِّمَا",
+   "بَيْنَ",
+   "يَدَيْهِ"
+  ],
+  "english": "He has sent down upon you, [O Muḥammad], the Book in truth, confirming what was before it.",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 3,
+  "first": 8,
+  "last": 10,
+  "arabic": [
+   "وَأَنزَلَ",
+   "ٱلتَّوْرَىٰةَ",
+   "وَٱلْإِنجِيلَ"
+  ],
+  "english": "And He revealed the Torah and the Gospel",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 4,
+  "first": 0,
+  "last": 5,
+  "arabic": [
+   "مِن",
+   "قَبْلُ",
+   "هُدًى",
+   "لِّلنَّاسِ",
+   "وَأَنزَلَ",
+   "ٱلْفُرْقَانَ ۗ"
+  ],
+  "english": "Before, as guidance for the people. And He revealed the Criterion [i.e., the Qur’ān].",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 4,
+  "first": 6,
+  "last": 13,
+  "arabic": [
+   "إِنَّ",
+   "ٱلَّذِينَ",
+   "كَفَرُوا۟",
+   "بِـَٔايَـٰتِ",
+   "ٱللَّهِ",
+   "لَهُمْ",
+   "عَذَابٌ",
+   "شَدِيدٌ ۗ"
+  ],
+  "english": "Indeed, those who disbelieve in the verses of Allāh will have a severe punishment,",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 4,
+  "first": 14,
+  "last": 17,
+  "arabic": [
+   "وَٱللَّهُ",
+   "عَزِيزٌ",
+   "ذُو",
+   "ٱنتِقَامٍ"
+  ],
+  "english": "and Allāh is Exalted in Might, the Owner of Retribution.",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 5,
+  "first": 0,
+  "last": 10,
+  "arabic": [
+   "إِنَّ",
+   "ٱللَّهَ",
+   "لَا",
+   "يَخْفَىٰ",
+   "عَلَيْهِ",
+   "شَىْءٌ",
+   "فِى",
+   "ٱلْأَرْضِ",
+   "وَلَا",
+   "فِى",
+   "ٱلسَّمَآءِ"
+  ],
+  "english": "Indeed, from Allāh nothing is hidden in the earth nor in the heaven.",
+  "size": 84,
+  "lines": 2
+ }
+]

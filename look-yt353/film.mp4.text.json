@@ -1,0 +1,114 @@
+[
+ {
+  "ayah": 15,
+  "first": 0,
+  "last": 8,
+  "arabic": [
+   "قُلْ",
+   "إِنِّىٓ",
+   "أَخَافُ",
+   "إِنْ",
+   "عَصَيْتُ",
+   "رَبِّى",
+   "عَذَابَ",
+   "يَوْمٍ",
+   "عَظِيمٍ"
+  ],
+  "english": "Say, \"Indeed I fear, if I should disobey my Lord, the punishment of a tremendous Day.\"",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 16,
+  "first": 0,
+  "last": 5,
+  "arabic": [
+   "مَّن",
+   "يُصْرَفْ",
+   "عَنْهُ",
+   "يَوْمَئِذٍ",
+   "فَقَدْ",
+   "رَحِمَهُۥ ۚ"
+  ],
+  "english": "He from whom it is averted that Day - [Allāh] has granted him mercy.",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 16,
+  "first": 6,
+  "last": 8,
+  "arabic": [
+   "وَذَٰلِكَ",
+   "ٱلْفَوْزُ",
+   "ٱلْمُبِينُ"
+  ],
+  "english": "And that is the clear attainment.",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 17,
+  "first": 0,
+  "last": 8,
+  "arabic": [
+   "وَإِن",
+   "يَمْسَسْكَ",
+   "ٱللَّهُ",
+   "بِضُرٍّ",
+   "فَلَا",
+   "كَاشِفَ",
+   "لَهُۥٓ",
+   "إِلَّا",
+   "هُوَ ۖ"
+  ],
+  "english": "And if Allāh should touch you with adversity, there is no remover of it except Him.",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 17,
+  "first": 9,
+  "last": 16,
+  "arabic": [
+   "وَإِن",
+   "يَمْسَسْكَ",
+   "بِخَيْرٍ",
+   "فَهُوَ",
+   "عَلَىٰ",
+   "كُلِّ",
+   "شَىْءٍ",
+   "قَدِيرٌ"
+  ],
+  "english": "And if He touches you with good - then He is over all things competent.",
+  "size": 84,
+  "lines": 2
+ },
+ {
+  "ayah": 18,
+  "first": 0,
+  "last": 3,
+  "arabic": [
+   "وَهُوَ",
+   "ٱلْقَاهِرُ",
+   "فَوْقَ",
+   "عِبَادِهِۦ ۚ"
+  ],
+  "english": "And He is the subjugator over His servants.",
+  "size": 92,
+  "lines": 1
+ },
+ {
+  "ayah": 18,
+  "first": 4,
+  "last": 6,
+  "arabic": [
+   "وَهُوَ",
+   "ٱلْحَكِيمُ",
+   "ٱلْخَبِيرُ"
+  ],
+  "english": "And He is the Wise, the Aware.",
+  "size": 92,
+  "lines": 1
+ }
+]
