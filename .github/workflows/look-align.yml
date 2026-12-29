@@ -11,12 +11,12 @@ jobs:
       - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg && ffmpeg -nostdin -loglevel error -y -i look158/audio.m4a -ac 1 -ar 16000 look158/rec.wav
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install --quiet faster-whisper && STUDIO_VAD=0 python scripts/studio_transcribe.py look158/rec.wav large-v3 look158/heard.json
+      - run: pip install --quiet faster-whisper && for r in "3 14" "38 22" "46 15" "62 17"; do set -- $r; ffmpeg -nostdin -loglevel error -y -ss $1 -t $2 -i look158/rec.wav look158/p.wav; STUDIO_VAD=0 python scripts/studio_transcribe.py look158/p.wav large-v3 look158/heard_$1.json; done
       - run: |
           pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git
-          python scripts/series_align.py look158/rec.wav look158/phrases.json look158/aligned.json
+          for v in A B C D; do python scripts/series_align.py look158/rec.wav look158/phrases_$v.json look158/aligned_$v.json; done
         continue-on-error: true
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm look158/rec.wav; git checkout -q --orphan look-out && git rm -rfq --cached . && git add -f look158 && git commit -qm "TEST ONLY: word times" && git push origin HEAD:claude/look-align-158-out --force
+          rm look158/*.wav; git checkout -q --orphan look-out && git rm -rfq --cached . && git add -f look158 && git commit -qm "TEST ONLY: word times" && git push origin HEAD:claude/look-align-158-out --force
