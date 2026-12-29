@@ -1,0 +1,22 @@
+name: TEST ONLY - word times check, part 158
+# Test branch only: numbers only, no secrets, no storage, no n8n, nothing published.
+on: { push: { branches: [claude/look-align-158] } }
+permissions: { contents: write }
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg && ffmpeg -nostdin -loglevel error -y -i look158/audio.m4a -ac 1 -ar 16000 look158/rec.wav
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install --quiet faster-whisper && STUDIO_VAD=0 python scripts/studio_transcribe.py look158/rec.wav large-v3 look158/heard.json
+      - run: |
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git
+          python scripts/series_align.py look158/rec.wav look158/phrases.json look158/aligned.json
+        continue-on-error: true
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm look158/rec.wav; git checkout -q --orphan look-out && git rm -rfq --cached . && git add -f look158 && git commit -qm "TEST ONLY: word times" && git push origin HEAD:claude/look-align-158-out --force
