@@ -1,0 +1,51 @@
+name: TEST ONLY - look data, part 160
+# Test branch only: no storage upload, no n8n callback, no secrets, nothing published.
+on: { push: { branches: [claude/look-data-160] } }
+permissions: { contents: write }
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          (pip install --quiet faster-whisper; pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install --quiet git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git) > /tmp/pip.log 2>&1 &
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg; wait
+      - name: Live renderer on 2:282 words 72-128, Al-Dosari
+        env: { KHATM: "1", SOFT_CAP_SEC: "75", MAX_CAP_SEC: "95", TOTAL_BUDGET_SEC: "1200", BG_BUDGET_SEC: "300", BISMILLAH: "auto", TRANSLATION_ID: "20", TRANSLATION_NAME: "Saheeh International", WAVE: "0", WORD_START: "72", WORD_END: "128", PART_LABEL: "2/2" }
+        run: |
+          mkdir -p out d160 && export CHROME_BIN=$(command -v google-chrome)
+          node scripts/render_reel.js 2 282 97 mist out 282
+          ffmpeg -nostdin -loglevel error -y -i out/reel_2_282.mp4 -vn -c:a copy d160/audio.m4a
+          cp out/timeline.json out/integrity_report.json out/render_stats.json d160/
+          curl -sSf "https://api.quran.com/api/v4/verses/by_key/2:282?language=en&words=true&translations=20&fields=text_uthmani&word_fields=text_uthmani" -o d160/api_282.json
+      - name: Word times from the sound
+        run: |
+          ffmpeg -nostdin -loglevel error -y -i d160/audio.m4a -ac 1 -ar 16000 d160/rec.wav
+          python - <<'P'
+          import json
+          t=json.load(open('d160/timeline.json')); a=t['ayahs'][0]; f,l=a['wordRange']; P=[]
+          for k,w in enumerate(a['wordTimings']): P.append(dict(i=k,text=a['arabicWords'][w['wordIndex']].split(' ')[0],word=w['wordIndex'],api=[w['startMs']/1000,w['endMs']/1000]))
+          json.dump(dict(phrases=P),open('d160/ph_api.json','w'),ensure_ascii=False)
+          json.dump(dict(phrases=[dict(i=k,text=a['arabicWords'][k].split(' ')[0],word=k) for k in range(f,l+1)]),open('d160/ph_once.json','w'),ensure_ascii=False)
+          P
+          for v in api once; do python scripts/series_align.py d160/rec.wav d160/ph_$v.json d160/al_$v.json || true; done
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 d160/rec.wav | cut -d. -f1)
+          for s in $(seq 0 8 $D); do ffmpeg -nostdin -loglevel error -y -ss $s -t 13 -i d160/rec.wav d160/p$s.wav; done
+          python - <<'P'
+          import glob,json,re
+          from faster_whisper import WhisperModel
+          m=WhisperModel("large-v3",device="cpu",compute_type="int8"); o={}
+          for f in sorted(glob.glob('d160/p*.wav')):
+              s=int(re.findall(r'\d+',f)[-1]); g,_=m.transcribe(f,language="ar",word_timestamps=True,vad_filter=False,beam_size=5,condition_on_previous_text=False,temperature=0)
+              o[s]=[(w.word.strip(),round(w.start+s,2),round(w.probability,2)) for q in g for w in q.words]
+          json.dump(o,open('d160/heard.json','w'),ensure_ascii=False)
+          P
+          rm d160/*.wav
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f d160/*.wav; git checkout -q --orphan look-out && git rm -rfq --cached . && git add -f d160 && git commit -qm "TEST ONLY: look data" && git push origin HEAD:claude/look-data-160-out --force
