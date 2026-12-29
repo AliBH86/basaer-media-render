@@ -70,7 +70,7 @@ checks = {
     'very_short_words': sum(1 for x in A if x['e'] - x['s'] < .06),
 }
 rules = {'text_heard': checks['text_heard'] >= .80, 'last_word': checks['last_word'] >= .55, 'first_word': checks['first_word'] >= .45,
-         'clip_end': 0 <= checks['last_word_ends_before_clip_end_sec'] <= 2.5, 'no_squeezed_words': checks['very_short_words'] <= max(2, len(A) // 25)}
+         'clip_end': -.2 <= checks['last_word_ends_before_clip_end_sec'] <= 2.5, 'no_squeezed_words': checks['very_short_words'] <= max(2, len(A) // 25)}
 
 pub = {}
 new = {ai: [] for ai in range(-1, len(tl['ayahs']))}

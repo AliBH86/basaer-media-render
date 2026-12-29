@@ -16,7 +16,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       # Public repo (2026-10-21): the n8n return link and the YouTube upload link are read from the event file (never written
       # into a printed command) and masked, so they never appear in the public run log.
@@ -84,6 +84,23 @@ jobs:
           CTA: "1"
         run: |
           node scripts/render_reel.js "${{ steps.pick.outputs.surah }}" "${{ steps.pick.outputs.ayahStart }}" "${{ steps.pick.outputs.reciterId }}" "footage" out "${{ steps.pick.outputs.ayahEnd }}"
+
+      # New look (cut-paper scenes, data/look/switch.json). Off = this step ends at once and nothing changes. On = the finished
+      # usual file is replaced only if every check passes; otherwise the usual one goes out.
+      - name: New look (only when switched on)
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          WORD_START: ${{ steps.pick.outputs.wordStart }}
+          WORD_END: ${{ steps.pick.outputs.wordEnd }}
+          PART_LABEL: ${{ steps.pick.outputs.partLabel }}
+          HANDLE: "@Basaermedia_bh"
+          CTA: "1"
+        run: |
+          if [ "$(jq -r .shorts data/look/switch.json)" = true ]; then
+            bash scripts/look/install.sh
+          fi
+          bash scripts/look/run.sh shorts out
 
       - name: Upload the Short to R2
         env:

@@ -1,0 +1,262 @@
+{
+ "part": 353,
+ "surah": 6,
+ "from": 15,
+ "to": 18,
+ "channel": "shorts",
+ "phrases": [
+  {
+   "a": 15,
+   "w": [
+    0,
+    8
+   ],
+   "en": "Say, \"Indeed I fear, if I should disobey my Lord, the punishment of a tremendous Day.\"",
+   "scene": 0
+  },
+  {
+   "a": 16,
+   "w": [
+    0,
+    5
+   ],
+   "en": "He from whom it is averted that Day - [Allāh] has granted him mercy.",
+   "scene": 1
+  },
+  {
+   "a": 16,
+   "w": [
+    6,
+    8
+   ],
+   "en": "And that is the clear attainment.",
+   "scene": 2
+  },
+  {
+   "a": 17,
+   "w": [
+    0,
+    8
+   ],
+   "en": "And if Allāh should touch you with adversity, there is no remover of it except Him.",
+   "scene": 3
+  },
+  {
+   "a": 17,
+   "w": [
+    9,
+    16
+   ],
+   "en": "And if He touches you with good - then He is over all things competent.",
+   "scene": 4
+  },
+  {
+   "a": 18,
+   "w": [
+    0,
+    3
+   ],
+   "en": "And He is the subjugator over His servants.",
+   "scene": 5
+  },
+  {
+   "a": 18,
+   "w": [
+    4,
+    6
+   ],
+   "en": "And He is the Wise, the Aware.",
+   "scene": 6
+  }
+ ],
+ "scenes": [
+  {
+   "about": "a tremendous Day, landscape only",
+   "place": "dunes",
+   "pal": "ember",
+   "at": {
+    "v": 2
+   },
+   "sky": [
+    {
+     "k": "sun",
+     "x": 540,
+     "y": 1040,
+     "r": 120,
+     "set": 0.5,
+     "dur": 8
+    },
+    {
+     "k": "wind"
+    }
+   ]
+  },
+  {
+   "about": "mercy: rain on dry land",
+   "place": "plain",
+   "pal": "mint",
+   "at": {
+    "v": 5
+   },
+   "sky": [
+    {
+     "k": "clouds",
+     "n": 6,
+     "y": 950
+    },
+    {
+     "k": "rain",
+     "at": 0
+    }
+   ],
+   "things": [
+    {
+     "k": "grass",
+     "y": 1480,
+     "at": "16:3",
+     "n": 46
+    },
+    {
+     "k": "flowers",
+     "y": 1580,
+     "at": "16:4",
+     "n": 20,
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "about": "attainment: an open door",
+   "place": "village",
+   "pal": "gold",
+   "at": {
+    "v": 4,
+    "n": 3
+   },
+   "things": [
+    {
+     "k": "door",
+     "x": 540,
+     "y": 1650,
+     "s": 1.0,
+     "at": "16:6"
+    }
+   ],
+   "sky": [
+    {
+     "k": "birds",
+     "y": 940
+    }
+   ]
+  },
+  {
+   "about": "hardship",
+   "place": "canyon",
+   "pal": "storm",
+   "things": [
+    {
+     "k": "bareTree",
+     "x": 540,
+     "y": 1690,
+     "s": 1.2
+    },
+    {
+     "k": "crack",
+     "at": "17:3"
+    }
+   ],
+   "sky": [
+    {
+     "k": "clouds",
+     "n": 8,
+     "y": 960
+    },
+    {
+     "k": "wind"
+    }
+   ]
+  },
+  {
+   "about": "good",
+   "place": "garden",
+   "pal": "morning",
+   "at": {
+    "v": 2
+   },
+   "things": [
+    {
+     "k": "basket",
+     "x": 330,
+     "y": 1690,
+     "s": 1.2,
+     "at": "17:11"
+    },
+    {
+     "k": "basket",
+     "x": 720,
+     "y": 1730,
+     "s": 1.35,
+     "at": "17:12",
+     "fill": [
+      "#7a3d22",
+      "#8f4a28"
+     ]
+    }
+   ],
+   "sky": [
+    {
+     "k": "sun",
+     "x": 540,
+     "y": 990,
+     "rays": 1
+    },
+    {
+     "k": "birds",
+     "y": 930
+    }
+   ]
+  },
+  {
+   "about": "majesty",
+   "place": "mountains",
+   "pal": "night",
+   "at": {
+    "v": 5
+   },
+   "sky": [
+    {
+     "k": "stars",
+     "n": 170
+    }
+   ]
+  },
+  {
+   "about": "wisdom: a calm sea at first light",
+   "place": "sea",
+   "pal": "dawn",
+   "sky": [
+    {
+     "k": "sun",
+     "x": 700,
+     "y": 1020,
+     "rise": 0.2,
+     "dur": 5
+    },
+    {
+     "k": "birds",
+     "y": 950,
+     "n": 7
+    }
+   ],
+   "things": [
+    {
+     "k": "dhow",
+     "x": 200,
+     "y": 1260,
+     "s": 0.8,
+     "v": 30
+    }
+   ]
+  }
+ ]
+}

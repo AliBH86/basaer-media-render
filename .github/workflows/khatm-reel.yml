@@ -53,7 +53,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       # Public repo (2026-10-21): the n8n return link and the YouTube upload link are read from the event file (never written
       # into a printed command) and masked, so they never appear in the public run log.
@@ -115,6 +115,22 @@ jobs:
         run: |
           mkdir -p out
           node scripts/render_reel.js "${{ github.event.inputs.surah }}" "${{ github.event.inputs.ayahStart }}" "${{ github.event.inputs.reciterId }}" "${{ github.event.inputs.style || 'gradient' }}" out "${{ github.event.inputs.ayahEnd }}"
+
+      # New look (cut-paper scenes, data/look/switch.json). Off = this step ends at once and nothing changes. On = the finished
+      # usual file is replaced only if every check passes; otherwise the usual one goes out.
+      - name: New look (only when switched on)
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          WORD_START: ${{ github.event.inputs.wordStart }}
+          WORD_END: ${{ github.event.inputs.wordEnd }}
+          PART_LABEL: ${{ github.event.inputs.partLabel }}
+          HANDLE: ${{ github.event.inputs.handle }}
+        run: |
+          if [ "$(jq -r .reels data/look/switch.json)" = true ]; then
+            bash scripts/look/install.sh
+          fi
+          bash scripts/look/run.sh reels out
 
       - name: Extract the 4 review stills
         run: |

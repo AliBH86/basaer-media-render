@@ -17,23 +17,30 @@ jobs:
     strategy: { fail-fast: false, matrix: { part: "${{ fromJson(needs.plan.outputs.m) }}" } }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
       - run: |
-          (pip install --quiet faster-whisper; pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install --quiet git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git) > /tmp/pip.log 2>&1 &
-          sudo apt-get update -y > /dev/null && sudo apt-get install -y ffmpeg > /dev/null; wait
+          sudo apt-get update -y > /dev/null && sudo apt-get install -y ffmpeg > /dev/null
+          (time bash scripts/look/install.sh) > /tmp/pip.log 2>&1 &
+          wait $! || { tail -20 /tmp/pip.log; exit 1; }
       - name: Usual renderer, plain background
-        env: { KHATM: "1", SOFT_CAP_SEC: "75", MAX_CAP_SEC: "95", TOTAL_BUDGET_SEC: "1200", BG_BUDGET_SEC: "300", BISMILLAH: "auto", TRANSLATION_ID: "20", TRANSLATION_NAME: "Saheeh International", WAVE: "0" }
+        env: { KHATM: "1", SOFT_CAP_SEC: "75", MAX_CAP_SEC: "95", TOTAL_BUDGET_SEC: "1200", BG_BUDGET_SEC: "300", BISMILLAH: "auto", TRANSLATION_ID: "20", TRANSLATION_NAME: "Saheeh International", WAVE: "0", WORD_START: "${{ matrix.part.ws }}", WORD_END: "${{ matrix.part.we }}", PART_LABEL: "${{ matrix.part.label }}" }
         run: |
           mkdir -p out && export CHROME_BIN=$(command -v google-chrome)
           node scripts/render_reel.js ${{ matrix.part.surah }} ${{ matrix.part.from }} ${{ matrix.part.reciter }} mist out ${{ matrix.part.to }}
-      - name: Word times and checks from the sound
+      - name: Switched off, nothing may change
         run: |
-          python scripts/look/prepare.py out/reel_*.mp4 out/timeline.json out/render_stats.json look
-          ffmpeg -nostdin -loglevel error -y -i out/reel_*.mp4 -vn -c:a copy look/audio.m4a; cp out/render_stats.json out/integrity_report.json look/; rm -f look/*.wav
+          A=$(sha256sum out/reel_*.mp4); bash scripts/look/run.sh ${{ matrix.part.ch }} out; B=$(sha256sum out/reel_*.mp4)
+          [ "$A" = "$B" ] && [ "$(jq -r .used out/look_status.json)" = false ] && echo "SWITCHED OFF: FILE UNCHANGED"
+      - name: Switched on (test only)
+        env: { LOOK_FORCE: "1", WORD_START: "${{ matrix.part.ws }}", WORD_END: "${{ matrix.part.we }}", PART_LABEL: "${{ matrix.part.label }}", HANDLE: "${{ matrix.part.handle }}", CTA: "${{ matrix.part.cta }}" }
+        run: |
+          [ -n "${{ matrix.part.stub }}" ] && cp data/look/plans/${{ matrix.part.stub }}.json "data/look/plans/${{ matrix.part.key }}.json"
+          A=$(sha256sum out/reel_*.mp4); time bash scripts/look/run.sh ${{ matrix.part.ch }} out; B=$(sha256sum out/reel_*.mp4); cat out/look_status.json
+          U=$(jq -r .used out/look_status.json); [ "$U" = "${{ matrix.part.expect }}" ] || { echo "UNEXPECTED RESULT"; exit 1; }
+          if [ "$U" = false ]; then [ "$A" = "$B" ] && echo "USUAL FILE UNTOUCHED"; else [ "$A" != "$B" ]; fi
+          rm -f out/look/usual.mp4; cp out/reel_*.mp4 out/look/result.mp4; cp out/look_status.json out/look/
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "look-${{ matrix.part.id }}", path: look, retention-days: 7 }
+        with: { name: "look-${{ matrix.part.id }}", path: out/look, retention-days: 7 }
   collect:
     needs: prep
     if: always()
