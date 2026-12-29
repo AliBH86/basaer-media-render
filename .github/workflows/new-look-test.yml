@@ -20,7 +20,7 @@ jobs:
       - run: |
           sudo apt-get update -y > /dev/null && sudo apt-get install -y ffmpeg > /dev/null
           (time bash scripts/look/install.sh) > /tmp/pip.log 2>&1 &
-          wait $! || { tail -20 /tmp/pip.log; exit 1; }
+          wait $! || { tail -20 /tmp/pip.log; exit 1; }; tail -60 /tmp/pip.log
       - name: Usual renderer, plain background
         env: { KHATM: "1", SOFT_CAP_SEC: "75", MAX_CAP_SEC: "95", TOTAL_BUDGET_SEC: "1200", BG_BUDGET_SEC: "300", BISMILLAH: "auto", TRANSLATION_ID: "20", TRANSLATION_NAME: "Saheeh International", WAVE: "0", WORD_START: "${{ matrix.part.ws }}", WORD_END: "${{ matrix.part.we }}", PART_LABEL: "${{ matrix.part.label }}" }
         run: |

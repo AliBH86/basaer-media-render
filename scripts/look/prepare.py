@@ -55,7 +55,9 @@ from faster_whisper import WhisperModel
 wm = WhisperModel(os.environ.get('LOOK_WHISPER', 'large-v3'), device='cpu', compute_type='int8')
 def hear(a, b):
     p = os.path.join(out, 'p.wav'); subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', f'{a:.2f}', '-t', f'{b - a:.2f}', '-i', wav, p], check=True)
-    g, _ = wm.transcribe(p, language='ar', word_timestamps=True, vad_filter=False, beam_size=5, condition_on_previous_text=False, temperature=0)
+    import wave, numpy as np
+    with wave.open(p) as f: x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(np.float32) / 32768
+    g, _ = wm.transcribe(x, language='ar', word_timestamps=True, vad_filter=False, beam_size=5, condition_on_previous_text=False, temperature=0)
     return [dict(w=w.word.strip(), t=round(w.start + a, 2), p=round(w.probability, 2)) for q in g for w in q.words]
 heard = {'whole': hear(0, dur), 'end': hear(max(0, dur - 7), dur), 'start': hear(0, min(dur, 7))}
 

@@ -353,10 +353,10 @@ def person(a,P,t,D,o,cue):
     if cur['L']: G.arm(ik((-24,-725),cur['L'],215,205,1),86,48,cm(r1,'#000000',.18),sk)
     standing(G,r1,r2,cur['b'],hem); hxy=(12+cur['b']*.9,-905+cur['b']*.35 if not woman else -885+cur['b']*.35); (head_woman(G,hxy[0]+8,hxy[1],sk,cl_,tilt=n) if woman else head_man(G,*hxy,sk,cl_,'#e6dbc4',tilt=n,sway=6*math.sin(t*1.8+ph),agal='#1f1b1a' if o.get('agal',1) else None)); who=='elder' and beard(G,*hxy,n,'#efeae0'); o.get('beard') and beard(G,*hxy,n,'#4a382c')
     d=math.hypot(cur['R'][0]-14,cur['R'][1]+735); l=cl(d*.62,150,225); h=G.arm(ik((14+cur['b']*.5,-735),cur['R'],l+8,l,1),92,50,arm,sk); hold and item(a,hold,h[0]+(10*face if hold!='purse' else 0)*s,h[1]-4*s,s,t,o)
-def rows(a,P,t,D,o,cue):                                                      # rows of ordinary people praying together, seen from the side
+def rows(a,P,t,D,o,cue):                                                      # rows of ordinary people praying together, seen from the side: men only, or women only, never side by side
     for r in range(o.get('rows',2)):
         n=o.get('n',4)
-        for i in range(n): person(a,P,t,D,dict(who=('man' if (r+o.get('w',0))%2==0 else 'woman'),x=o.get('x',150)+i*o.get('gap',245)-r*50,y=o.get('y',1560)+r*170,s=o.get('s',.56)+.08*r,robe=(i*3+r*5+o.get('robe',0)),skin=i,mode='pray',bow=o.get('bow',1.),prostrate=o.get('prostrate',4.),face=o.get('face',1)),cue)
+        for i in range(n): person(a,P,t,D,dict(who=('woman' if o.get('women') else 'man'),x=o.get('x',150)+i*o.get('gap',245)-r*50,y=o.get('y',1560)+r*170,s=o.get('s',.56)+.08*r,robe=(i*3+r*5+o.get('robe',0)),skin=i,mode='pray',bow=o.get('bow',1.),prostrate=o.get('prostrate',4.),face=o.get('face',1)),cue)
 # ---------- one scene ----------
 def scene(S,t,D,cues=None):
     P=PAL[S['pal']]; cues=cues or {}
