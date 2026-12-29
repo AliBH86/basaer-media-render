@@ -14,21 +14,22 @@ jobs:
       - run: |
           (pip install --quiet faster-whisper; pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install --quiet git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git) > /tmp/pip.log 2>&1 &
           sudo apt-get update -y && sudo apt-get install -y ffmpeg; wait
-      - run: |
-          curl -sSfL "https://download.quranicaudio.com/quran/yasser_ad-dussary//002.mp3" -o /tmp/full.mp3
-          ffmpeg -nostdin -loglevel error -y -ss 7013.108 -t 82.74200000000019 -i /tmp/full.mp3 -c:a flac d160/source_wide.flac
-          ffprobe -v error -show_entries stream=sample_rate,channels,bit_rate /tmp/full.mp3
-          ffmpeg -nostdin -loglevel error -y -i d160/source_wide.flac -ac 1 -ar 16000 d160/rec.wav
-          python scripts/series_align.py d160/rec.wav d160/ph_wide.json d160/al_wide.json
+      - name: Usual renderer on part 159 (words 1-71), same as the live one
+        env: { KHATM: "1", SOFT_CAP_SEC: "75", MAX_CAP_SEC: "95", TOTAL_BUDGET_SEC: "1200", BG_BUDGET_SEC: "300", BISMILLAH: "auto", TRANSLATION_ID: "20", TRANSLATION_NAME: "Saheeh International", WAVE: "0", WORD_START: "1", WORD_END: "71", PART_LABEL: "1/2" }
+        run: |
+          mkdir -p out d160 && export CHROME_BIN=$(command -v google-chrome)
+          node scripts/render_reel.js 2 282 97 mist out 282
+          ffmpeg -nostdin -loglevel error -y -i out/reel_2_282.mp4 -vn -c:a copy d160/audio159.m4a
+          cp out/timeline.json d160/timeline159.json; cp out/render_stats.json d160/stats159.json
+          ffmpeg -nostdin -loglevel error -y -sseof -9 -i d160/audio159.m4a -ac 1 -ar 16000 a.wav; ffmpeg -nostdin -loglevel error -y -sseof -4 -i d160/audio159.m4a -ac 1 -ar 16000 b.wav; ffmpeg -nostdin -loglevel error -y -t 8 -i d160/audio159.m4a -ac 1 -ar 16000 c.wav
           python - <<'P'
-          import json,subprocess
+          import json
           from faster_whisper import WhisperModel
           m=WhisperModel("large-v3",device="cpu",compute_type="int8"); o={}
-          for s,t in ((0,7.2),(2,5.2),(5.9,1.35),(5.9,4),(66,8.8),(70,6),(72,8)):
-              subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-ss',str(s),'-t',str(t),'-i','d160/rec.wav','p.wav'],check=True)
-              g,_=m.transcribe('p.wav',language="ar",word_timestamps=True,vad_filter=False,beam_size=5,condition_on_previous_text=False,temperature=0)
-              o[f'{s}+{t}']=[(w.word.strip(),round(w.start+s,2),round(w.probability,2)) for q in g for w in q.words]
-          json.dump(o,open('d160/heard_wide.json','w'),ensure_ascii=False)
+          for f in "abc":
+              g,_=m.transcribe(f+'.wav',language="ar",word_timestamps=True,vad_filter=False,beam_size=5,condition_on_previous_text=False,temperature=0)
+              o[f]=[(w.word.strip(),round(w.start,2),round(w.probability,2)) for q in g for w in q.words]
+          json.dump(o,open('d160/heard159.json','w'),ensure_ascii=False)
           P
       - if: always()
         run: |
