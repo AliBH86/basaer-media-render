@@ -1,0 +1,22 @@
+name: New look, part 159 fixed - put the corrected video in storage
+# Owner's OK 2026-12-29 ("Do both"). Adds new files to storage only: nothing existing is replaced, nothing is published.
+on: { push: { branches: [claude/look-upload-159] } }
+permissions: { contents: read }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          R2_BASAER_ENDPOINT: ${{ secrets.R2_BASAER_ENDPOINT }}
+          R2_BASAER_ACCESS_KEY_ID: ${{ secrets.R2_BASAER_ACCESS_KEY_ID }}
+          R2_BASAER_SECRET_ACCESS_KEY: ${{ secrets.R2_BASAER_SECRET_ACCESS_KEY }}
+          R2_BASAER_PUBLIC_BASE: https://basaer-media.ahbrandsbh.com
+        run: |
+          mkdir -p out
+          node scripts/upload_r2.js look159/reel.mp4 "basaer/reels/pending/reel-${{ github.run_id }}.mp4" video/mp4 out reelUrl
+          cat out/uploads.json
+          node scripts/r2_download.js out/back.mp4 "$(jq -r .reelUrl out/uploads.json)"
+          sha256sum look159/reel.mp4 out/back.mp4
+          cmp look159/reel.mp4 out/back.mp4 && echo "STORED COPY IS IDENTICAL"
