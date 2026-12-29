@@ -1,6 +1,6 @@
-name: New look, part 158 - put the approved video in storage
-# Owner's OK 2026-12-29 ("Post it Dec 30, 7 PM"). Adds new files to storage only: nothing existing is replaced, nothing is published.
-on: { push: { branches: [claude/look-upload-158] } }
+name: New look, part 160 - put the approved video in storage
+# Owner's OK 2026-12-29 ("Do both"). Adds new files to storage only: nothing existing is replaced, nothing is published.
+on: { push: { branches: [claude/look-upload-160] } }
 permissions: { contents: read }
 jobs:
   upload:
@@ -15,9 +15,9 @@ jobs:
           R2_BASAER_PUBLIC_BASE: https://basaer-media.ahbrandsbh.com
         run: |
           mkdir -p out
-          node scripts/upload_r2.js look158/reel.mp4 "basaer/reels/pending/reel-${{ github.run_id }}.mp4" video/mp4 out reelUrl
-          for p in start mid1 mid2 end; do node scripts/upload_r2.js look158/frame_$p.png "basaer/reels/stills/frame_$p-${{ github.run_id }}.png" image/png out "frame${p^}Url"; done
+          node scripts/upload_r2.js look160/reel.mp4 "basaer/reels/pending/reel-${{ github.run_id }}.mp4" video/mp4 out reelUrl
+          for p in start mid1 mid2 end; do node scripts/upload_r2.js look160/frame_$p.png "basaer/reels/stills/frame_$p-${{ github.run_id }}.png" image/png out "frame${p^}Url"; done
           cat out/uploads.json
           node scripts/r2_download.js out/back.mp4 "$(jq -r .reelUrl out/uploads.json)"
-          sha256sum look158/reel.mp4 out/back.mp4
-          cmp look158/reel.mp4 out/back.mp4 && echo "STORED COPY IS IDENTICAL"
+          sha256sum look160/reel.mp4 out/back.mp4
+          cmp look160/reel.mp4 out/back.mp4 && echo "STORED COPY IS IDENTICAL"
